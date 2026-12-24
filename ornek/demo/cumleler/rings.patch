@@ -1,0 +1,21 @@
+--- kod/ana/sayfa.css
++++ kod/ana/sayfa.css
+@@ -15,2 +15,3 @@
+ .tirmik path { fill: none; stroke: var(--tirmik); stroke-width: 1.2 }
++.tirmik .tur { fill: var(--kum) }
+ .kuruldu .taslar { display: block; padding: 0; min-height: 0 }
+--- kod/ana/sayfa.js
++++ kod/ana/sayfa.js
+@@ -253,2 +253,7 @@
+ 
++// Three raked rings around a stone, largest first; the ground fill hides the straight lines under them.
++function halkalar({ a, b, bicim, x, y }) {
++  return [27, 18, 9].map(r => svg("path", { class: "tur", d: yol(bicim.nokta.map(([u, v]) => [x + u * (a + r), y + v * a * (b + r) / b])) }));
++}
++
+ let imza = "", yerler = null;
+@@ -267,3 +272,3 @@
+   zemin.setAttribute("height", H);
+-  zemin.replaceChildren(svg("path", { d: cizgiler(taslar, W, H).map(c => "M" + c.map(([x, y]) => x + " " + y.toFixed(1)).join("L")).join("") }));
++  zemin.replaceChildren(svg("path", { d: cizgiler(taslar, W, H).map(c => "M" + c.map(([x, y]) => x + " " + y.toFixed(1)).join("L")).join("") }), ...taslar.flatMap(halkalar));
+ }

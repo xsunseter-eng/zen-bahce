@@ -11,9 +11,9 @@ You describe it, your own coding agent writes the code, and you make the call.</
 
 <p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="The same home page in eight looks, from sand and night to 1998, terminal and newspaper"></p>
+<p align="center"><img src="belgeler/gorsel/cumle.gif" width="860" alt="A sentence is typed into the home page recipe: turn the garden into a still pond. The current page and the candidate are compared, the candidate is accepted, and the stones have become lily pads"><br><sub>Recorded on the real desk. The agent's part is cut: Claude Code had made this pond beforehand, from the same sentence.</sub></p>
 
-<p align="center"><b><a href="https://xsunseter-eng.github.io/zen-bahce/">▶ Open the live demo</a></b><br><sub>No sign-up. Read, move the figures, change the look. The desk and the agent run on your own computer.</sub></p>
+<p align="center"><b><a href="https://xsunseter-eng.github.io/zen-bahce/">▶ Open the live demo</a> · <a href="https://xsunseter-eng.github.io/zen-bahce/change-a-sentence/">Change a sentence yourself</a></b><br><sub>No sign-up. Try six ready-made sentences, move the figures, change the look. The desk and the agent run on your own computer.</sub></p>
 
 <p align="center">
 <a href="#install">Install</a> · <a href="#your-first-ten-minutes">First ten minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#pick-your-agent">Agents</a> · <a href="#limits">Limits</a> · <a href="CONTRIBUTING.md">Contribute</a>
@@ -44,6 +44,8 @@ The interface is English, with Turkish as a second language. [Changing it](#lang
 </tr></table>
 
 ## Eight looks, eight sentences
+
+<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="The same home page in eight looks, from sand and night to 1998, terminal and newspaper"></p>
 
 Same posts, same HTML. Each look was written as a sentence in the recipe. Click one to see it live:
 

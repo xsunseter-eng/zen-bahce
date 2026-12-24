@@ -1,0 +1,137 @@
+--- kod/ana/sayfa.css
++++ kod/ana/sayfa.css
+@@ -1,3 +1,3 @@
+ /* Bahçe: yer burada ayrılır, çizimi sayfa.js kurar */
+-.bahce { --kum: var(--zemin); --ad-rengi: var(--metin); container-type: inline-size; background: var(--kum) }
++.bahce { --kum: var(--metin); --ad-rengi: var(--zemin); container-type: inline-size; background: var(--kum) }
+ .kum { position: relative; height: min(108cqw, 360px) }
+@@ -14,3 +14,4 @@
+ .tirmik { position: absolute; inset: 0; display: block; pointer-events: none }
+-.tirmik path { fill: none; stroke: var(--tirmik); stroke-width: 1.2 }
++.tirmik path { fill: none; stroke: var(--ad-rengi); stroke-width: 1; opacity: .4 }
++.tirmik circle { fill: var(--ad-rengi) }
+ .kuruldu .taslar { display: block; padding: 0; min-height: 0 }
+@@ -20,6 +21,7 @@
+ .cakil { position: absolute; display: block; overflow: visible }
+-.cakil .golge { fill: var(--golge) }
+-.cakil .govde { fill: var(--tas); pointer-events: auto }
+-.cakil .yosun { fill: var(--yosun) }
+-.cakil .yosun-filiz { opacity: .5 }
++.cakil .govde { fill: var(--ad-rengi); pointer-events: auto }
++.cakil .govde.isik-tohum { opacity: .55 }
++.cakil .govde.isik-filiz { opacity: .8 }
++.cakil .hale { fill: var(--ad-rengi); opacity: 0 }
++.cakil .hale.isik-agac { opacity: .16 }
+ .cakil .halka { fill: none; stroke: none; stroke-width: 2.5 }
+@@ -46,3 +48,5 @@
+ 
+-[data-kiyafet="2006"] .bahce { --kum: var(--su) }
++/* Dark looks already have a night ground */
++:is([data-kiyafet="night"], [data-kiyafet="starry-98"], [data-kiyafet="terminal"]) .bahce { --kum: var(--zemin); --ad-rengi: var(--metin) }
++[data-kiyafet="2006"] .bahce { --kum: var(--serit-koyu) }
+ [data-kiyafet="2006"] .yan { background: var(--kod); border: 1px solid var(--cizgi); border-radius: var(--kose); padding: 1rem 1.2rem }
+--- kod/ana/sayfa.js
++++ kod/ana/sayfa.js
+@@ -1,2 +1,2 @@
+-// Dry garden: reads the post links in the HTML and builds their stones and the rake lines.
++// Night sky: reads the post links in the HTML and builds their stars and the constellation.
+ (() => {
+@@ -29,6 +29,5 @@
+ 
+-// A pebble of half-width 1; its shape comes only from the slug. Centred in its own box.
++// A four-pointed star of half-width 1; its tilt comes only from the slug. Centred in its own box.
+ function cakil(slug) {
+-  const r = zar(karma(slug)), basik = .41 + .12 * r(), egim = (r() - .5) * .2;
+-  const dalga = [[2, .05], [3, .05], [4, .018]].map(([k, g]) => [k, g * (.5 + r()), r() * TAM]);
++  const r = zar(karma(slug)), egim = (r() - .5) * .3;
+   const n = 56, p = [];
+@@ -36,5 +35,3 @@
+     const t = i / n * TAM, c = Math.cos(t), s = Math.sin(t);
+-    let m = (Math.abs(c) ** 2.4 + Math.abs(s) ** 2.4) ** (-1 / 2.4);
+-    for (const [k, g, f] of dalga) m *= 1 + g * Math.cos(k * t + f);
+-    const x = c * m, y = s * m * basik;
++    const m = (Math.abs(c) ** .42 + Math.abs(s) ** .42) ** (-1 / .42), x = c * m, y = s * m;
+     p.push([x * Math.cos(egim) - y * Math.sin(egim), x * Math.sin(egim) + y * Math.cos(egim)]);
+@@ -43,3 +40,3 @@
+   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), o = 2 / (x1 - x0);
+-  return { nokta: p.map(([x, y]) => [(x - (x0 + x1) / 2) * o, (y - (y0 + y1) / 2) * o]), b: (y1 - y0) / 2 * o, yosunZari: r() };
++  return { nokta: p.map(([x, y]) => [(x - (x0 + x1) / 2) * o, (y - (y0 + y1) / 2) * o]), b: (y1 - y0) / 2 * o };
+ }
+@@ -57,11 +54,2 @@
+ 
+-// Moss: a cushion three fifths as wide, shaped like the stone. Near the top edge, touching none.
+-function yosun(bicim, a) {
+-  const r = zar(Math.floor(bicim.yosunZari * 4294967296)), x = (r() - .5) * .08, f = r() * TAM, n = bicim.nokta.length;
+-  return bicim.nokta.map(([u, v], i) => {
+-    const m = .6 * (1 + .025 * Math.cos(3 * i / n * TAM + f));
+-    return [(x + u * m) * a, (v * m - .18 * bicim.b) * a];
+-  });
+-}
+-
+ // Post length -> 0..1. The ratio counts: if the longest is under four times the shortest, sizes differ less.
+@@ -164,4 +152,4 @@
+   const bicim = yazilar.map(y => cakil(y.slug)), t = boylar(yazilar.map(y => y.kelime));
+-  // Half-width of the smallest stone, relative to the garden. Stones are 3-7% wide on desktop, 10-20% on a phone.
+-  const taban = W * (.0475 - .031 * Math.min(1, Math.max(0, (W - 480) / 420)));
++  // Half-width of the smallest stone, relative to the garden. Stars are 3-6% wide on desktop, 8-18% on a phone.
++  const taban = W * (.042 - .027 * Math.min(1, Math.max(0, (W - 480) / 420)));
+   const kur = olcek => bicim.map((b, i) => olcu(b, taban * olcek * (1 + 1.1 * t[i]), yazilar[i].adEn, yazilar[i].adBoy));
+@@ -185,32 +173,13 @@
+ 
+-// Reach of the bend, up and down. It stops at the middle of an overlapping neighbour, so lines
+-// neither cross each other nor enter that stone.
+-function erimler(taslar) {
+-  return taslar.map(t => {
+-    let yukari = Math.min(YAYIL * t.ust, Math.max(t.y, SIKI * t.ust)), asagi = YAYIL * t.alt;
+-    for (const k of taslar) {
+-      if (k === t || Math.abs(k.x - t.x) >= k.A + t.A) continue;
+-      if (k.y < t.y) yukari = Math.min(yukari, t.y - k.y); else asagi = Math.min(asagi, k.y - t.y);
+-    }
+-    return { x: t.x, y: t.y, A: t.A, ust: t.ust, alt: t.alt, yukari, asagi };
+-  });
+-}
+-
+-function cizgiler(taslar, W, H) {
+-  const e = erimler(taslar), ara = Math.max(6, Math.round(H / (W < 640 ? 33 : 45)));
+-  const adet = Math.floor(H / ara), ilk = Math.floor((H - (adet - 1) * ara) / 2) + .5, sonuc = [];
+-  for (let k = 0; k < adet; k++) {
+-    const y0 = ilk + k * ara, etki = [];
+-    for (const t of e) {
+-      const d = y0 - t.y, R = d < 0 ? t.yukari : t.asagi, u = Math.abs(d) / R;
+-      if (u < 1) etki.push({ x: t.x, A: t.A, g: (d < 0 ? -t.ust : t.alt) * (1 - u) ** 2 });
+-    }
+-    const xs = new Set([0, W]);
+-    for (const t of etki) for (let i = 0, m = Math.ceil(t.A / 2); i <= m; i++) {
+-      const x = Math.round((t.x - t.A + 2 * t.A * i / m) * 10) / 10;
+-      if (x > 0 && x < W) xs.add(x);
+-    }
+-    sonuc.push([...xs].sort((a, b) => a - b).map(x => [x, etki.reduce((y, t) => y + t.g * can(x - t.x, t.A), y0)]));
++// Shortest set of lines that joins every star (Prim), with a gap at both ends
++function takim(t) {
++  const icte = t.slice(0, 1), dista = t.slice(1), d = [];
++  while (dista.length) {
++    let en = null;
++    for (const p of icte) dista.forEach((q, i) => { const u = Math.hypot(p.x - q.x, p.y - q.y); if (!en || u < en.u) en = { u, p, q, i } });
++    const { u, p, q, i } = en, pay = (p.a + 6) / u, son = 1 - (q.a + 6) / u, n = k => `${(p.x + (q.x - p.x) * k).toFixed(1)} ${(p.y + (q.y - p.y) * k).toFixed(1)}`;
++    if (son > pay) d.push(`M${n(pay)}L${n(son)}`);
++    icte.push(...dista.splice(i, 1));
+   }
+-  return sonuc;
++  return d.join("");
+ }
+@@ -238,7 +207,4 @@
+   const c = svg("svg", { class: "cakil", "aria-hidden": "true", width: 2 * (a + pay), height: 2 * (b + pay), viewBox: `${-a - pay} ${-b - pay} ${2 * (a + pay)} ${2 * (b + pay)}` },
+-    svg("path", { class: "golge", d, transform: `translate(${GOLGE} ${GOLGE})` }),
+-    svg("path", { class: "govde", d }));
+-  if (y.olgunluk === "filiz" || y.olgunluk === "agac") {
+-    c.append(svg("path", { class: "yosun yosun-" + y.olgunluk, d: yol(yosun(bicim, a)) }));
+-  }
++    svg("circle", { class: "hale isik-" + y.olgunluk, r: a * .42 }),
++    svg("path", { class: "govde isik-" + y.olgunluk, d }));
+   c.append(svg("path", { class: "halka", d: yol(p.map(q => [q[0] * (1 + 6 / a), q[1] * (1 + 6 / b)])) }));
+@@ -267,3 +233,4 @@
+   zemin.setAttribute("height", H);
+-  zemin.replaceChildren(svg("path", { d: cizgiler(taslar, W, H).map(c => "M" + c.map(([x, y]) => x + " " + y.toFixed(1)).join("L")).join("") }));
++  const r = zar(W), toz = Array.from({ length: Math.round(W * H / 2600) }, () => svg("circle", { cx: (r() * W).toFixed(1), cy: (r() * H).toFixed(1), r: (.4 + r() * r() * 1.3).toFixed(2), opacity: (.2 + .5 * r()).toFixed(2) }));
++  zemin.replaceChildren(...toz, svg("path", { d: takim(taslar) }));
+ }

@@ -1,0 +1,9 @@
+--- kod/ana/sayfa.js
++++ kod/ana/sayfa.js
+@@ -164,4 +164,4 @@
+   const bicim = yazilar.map(y => cakil(y.slug)), t = boylar(yazilar.map(y => y.kelime));
+-  // Half-width of the smallest stone, relative to the garden. Stones are 3-7% wide on desktop, 10-20% on a phone.
+-  const taban = W * (.0475 - .031 * Math.min(1, Math.max(0, (W - 480) / 420)));
++  // Half-width of the smallest stone, relative to the garden. Stones are 5-11% wide on desktop, 12-25% on a phone.
++  const taban = W * (.06 - .034 * Math.min(1, Math.max(0, (W - 480) / 420)));
+   const kur = olcek => bicim.map((b, i) => olcu(b, taban * olcek * (1 + 1.1 * t[i]), yazilar[i].adEn, yazilar[i].adBoy));

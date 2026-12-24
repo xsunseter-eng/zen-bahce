@@ -1,0 +1,30 @@
+--- kod/site/degiskenler.css
++++ kod/site/degiskenler.css
+@@ -4,9 +4,9 @@
+   color-scheme: light;
+-  --zemin: #dfe1dc;
+-  --yuzey: #eceeea;
+-  --metin: #20292b;
+-  --ikincil: #4a5759;
+-  --cizgi: #bcc2bc;
+-  --vurgu: #3f6425;
+-  --golge: #aab0a8;
++  --zemin: #f0dfc0;
++  --yuzey: #f8ecd6;
++  --metin: #33211a;
++  --ikincil: #6b4a38;
++  --cizgi: #d3b98f;
++  --vurgu: #8c2430;
++  --golge: #cdb288;
+   --seri-1: #b0421f;
+@@ -15,6 +15,6 @@
+   --seri-4: #7f4ab5;
+-  --tirmik: #bdc2ba;
+-  --tas: #566164;
+-  --yosun: #7d9a5a;
+-  --kod: #e9ebe6;
++  --tirmik: #d9bf93;
++  --tas: #6e4a3a;
++  --yosun: #d9772b;
++  --kod: #f5e6cb;
+   --yt-baslik: "Schibsted Grotesk Variable", system-ui, sans-serif;

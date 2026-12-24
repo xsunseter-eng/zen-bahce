@@ -1,0 +1,18 @@
+--- kod/ana/sayfa.css
++++ kod/ana/sayfa.css
+@@ -39,2 +39,5 @@
+ .iki h2 { font-size: 1.15rem; margin: 0 0 .9rem }
++.iki .kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.2rem; columns: auto }
++.iki .kartlar li { background: var(--yuzey); border: 1px solid var(--cizgi); border-radius: var(--kose); padding: 1.1rem 1.2rem; margin: 0; overflow: hidden }
++.kartlar img { display: block; width: calc(100% + 2.4rem); max-width: none; aspect-ratio: 16 / 9; object-fit: cover; margin: -1.1rem -1.2rem 1rem }
+ .yan { display: grid; gap: 2.2rem }
+--- kod/ana/sayfa.html
++++ kod/ana/sayfa.html
+@@ -16,5 +16,6 @@
+     <h2 class="p-name">Son yazılar</h2>
+-    <ul class="liste">
++    <ul class="liste kartlar">
+ {{#yazilar}}
+       <li class="h-entry">
++        {{#kapak}}<img src="{{kapak}}" alt="" loading="lazy">{{/kapak}}
+         <a class="u-url p-name" href="{{url}}">{{baslik}}</a>

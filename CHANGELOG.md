@@ -2,6 +2,12 @@
 
 Notable changes, newest first.
 
+## Unreleased
+
+### Added
+- **[Change a sentence](https://xsunseter-eng.github.io/zen-bahce/change-a-sentence/)**, a page in the live demo: pick one of six sentences and see the home page before and after, with the recipe sentences and code lines that changed. The results were made beforehand by Claude Code; nothing is generated while you click.
+- A 15-second recording of the desk at the top of the README, also as MP4 (`belgeler/gorsel/cumle.mp4`).
+
 ## 0.2.0 (2026-12-24)
 
 First tagged release.

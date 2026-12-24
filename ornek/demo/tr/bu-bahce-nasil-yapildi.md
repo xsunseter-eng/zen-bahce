@@ -31,6 +31,8 @@ Figürler de kıyafet değiştirir. Figür “kiremit” ya da “mavi” demez,
 
 ## İsteyince ne oluyor?
 
+[Cümleyi değiştir](/cumleyi-degistir) sayfasında dene: altı cümle, her birinde sayfanın önceki ve sonraki hali.
+
 Bunlar bir bahçenin ajanından gerçekten istendi:
 
 | İstek | Değişen |

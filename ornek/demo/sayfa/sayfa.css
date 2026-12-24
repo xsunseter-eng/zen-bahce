@@ -1,0 +1,35 @@
+.deneme { max-width: 70rem; margin-inline: auto; padding: 2.4rem 1.5rem 4rem }
+.deneme h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 650; line-height: 1.12; margin: 0 }
+.deneme header p, .nasil { max-width: 44rem; line-height: 1.6 }
+.deneme-iki { display: grid; grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr); gap: 2.2rem; align-items: start; margin-top: 1.6rem }
+.cumleler { list-style: none; margin: 0; padding: 0; grid-column: 1; grid-row: 1 }
+.cumleler > li { border-left: 3px solid var(--cizgi); padding: .2rem 0 .2rem 1rem; margin-bottom: 1.3rem }
+.cumleler > li.secili { border-color: var(--vurgu) }
+.cumle { font-family: var(--yt-metin); font-size: 1.16rem; line-height: 1.4; color: var(--metin); text-decoration: none }
+.cumle:hover { text-decoration: underline }
+.olcu { font-size: .84rem; color: var(--ikincil); margin: .3rem 0 0 }
+.cumleler summary { cursor: pointer; font-size: .84rem; color: var(--vurgu); width: max-content; padding: .2rem 0 }
+.cumleler details { font-size: .88rem; line-height: 1.5 }
+.cumleler h2 { font-size: .88rem; margin: .8rem 0 .3rem }
+.cumleler del, .cumleler ins { display: block; text-decoration: none; padding: .35rem .6rem; margin-bottom: .3rem; background: var(--yuzey); border-left: 3px solid var(--seri-1) }
+.cumleler ins { border-color: var(--vurgu) }
+.cumleler pre { max-height: 20rem; overflow: auto; background: var(--yuzey); padding: .7rem; margin: 0; font: .78rem/1.5 var(--yt-kod) }
+
+.bak { display: none; grid-column: 2; grid-row: 1; position: sticky; top: 1rem }
+.canli .bak { display: block }
+.dugmeler { display: flex; gap: .4rem; margin-bottom: .6rem }
+.dugmeler a { padding: .4rem 1rem; border: 1px solid var(--cizgi); border-radius: var(--kose); color: var(--metin); background: var(--yuzey); text-decoration: none; font-size: .92rem }
+.dugmeler a[aria-pressed="true"] { border-color: var(--vurgu); background: var(--vurgu); color: var(--zemin) }
+.cerceve { position: relative; overflow: hidden; aspect-ratio: 4 / 3; max-height: calc(100svh - 6rem); width: 100%; border: 1px solid var(--cizgi); background: var(--zemin) }
+.cerceve iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--zemin) }
+.cerceve .yeni { opacity: 0; visibility: hidden }
+.cerceve .yeni.acik { opacity: 1; visibility: visible }
+@media (prefers-reduced-motion: no-preference) { .cerceve .yeni { transition: opacity .7s, visibility .7s } }
+
+@media (max-width: 56rem) {
+  .deneme { padding-top: 1.6rem }
+  .deneme-iki { grid-template-columns: minmax(0, 1fr); gap: 1.4rem }
+  .bak, .cumleler { grid-column: 1; grid-row: auto }
+  .bak { top: 0; z-index: 1; background: var(--zemin); padding: .5rem 0 }
+  .cerceve { aspect-ratio: auto; height: 46svh }
+}

@@ -31,6 +31,8 @@ Figures change clothes too. A figure never says “brick” or “blue”; it sa
 
 ## What happens when you ask
 
+Try it on [Change a sentence](/change-a-sentence): six sentences, each with the page before and after.
+
 These were real requests to one garden's agent, made in Turkish:
 
 | Request | What changed |

@@ -11,9 +11,9 @@ Sen anlatırsın, ajanın kodunu yazar, karar yine senin olur.</p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
-<p align="center"><img src="belgeler/gorsel/tr/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
+<p align="center"><img src="belgeler/gorsel/tr/cumle.gif" width="860" alt="Ana sayfa tarifine bir cümle yazılıyor: bahçe durgun bir gölet olsun. Şimdiki sayfa ile aday karşılaştırılıyor, aday kabul ediliyor ve taşlar nilüfer yaprağına dönüyor"><br><sub>Gerçek masada çekildi. Ajanın çalıştığı bölüm kesildi: bu göleti Claude Code aynı cümleden önceden yapmıştı.</sub></p>
 
-<p align="center"><b><a href="https://xsunseter-eng.github.io/zen-bahce/tr/">▶ Canlı demoyu aç</a></b><br><sub>Kayıt yok. Oku, figürleri oynat, kıyafeti değiştir. Yazı masası ve ajan kendi bilgisayarında çalışır.</sub></p>
+<p align="center"><b><a href="https://xsunseter-eng.github.io/zen-bahce/tr/">▶ Canlı demoyu aç</a> · <a href="https://xsunseter-eng.github.io/zen-bahce/tr/cumleyi-degistir/">Cümleyi kendin değiştir</a></b><br><sub>Kayıt yok. Altı hazır cümleyi dene, figürleri oynat, kıyafeti değiştir. Yazı masası ve ajan kendi bilgisayarında çalışır.</sub></p>
 
 <p align="center">
 <a href="#beş-dakikada-kur">Kur</a> · <a href="#nasıl-çalışır">Nasıl çalışır</a> · <a href="#ajanını-seç">Ajanını seç</a> · <a href="#her-şeyi-düzenle">Düzenle</a> · <a href="PROMPT.tr.md">Hazır komutlar</a> · <a href="#pdf-rehberler">PDF rehberler</a>
@@ -42,6 +42,8 @@ Cümleyi değiştirirsin, sayfa değişir.
 </tr></table>
 
 ## Sekiz kıyafet, sekiz cümle
+
+<p align="center"><img src="belgeler/gorsel/tr/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
 
 Yazılar da HTML de aynı. Her kıyafet tarifte bir cümle olarak yazıldı. Tıkla, canlı gör:
 

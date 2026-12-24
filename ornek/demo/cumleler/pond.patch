@@ -1,0 +1,112 @@
+--- kod/ana/sayfa.css
++++ kod/ana/sayfa.css
+@@ -1,3 +1,3 @@
+ /* Bahçe: yer burada ayrılır, çizimi sayfa.js kurar */
+-.bahce { --kum: var(--zemin); --ad-rengi: var(--metin); container-type: inline-size; background: var(--kum) }
++.bahce { --kum: color-mix(in oklab, var(--seri-2) 24%, var(--zemin)); --yaprak: color-mix(in oklab, var(--yosun) 72%, var(--tas)); --dalga: color-mix(in oklab, var(--seri-2) 45%, var(--zemin)); --ad-rengi: var(--metin); container-type: inline-size; background: var(--kum) }
+ .kum { position: relative; height: min(108cqw, 360px) }
+@@ -14,3 +14,3 @@
+ .tirmik { position: absolute; inset: 0; display: block; pointer-events: none }
+-.tirmik path { fill: none; stroke: var(--tirmik); stroke-width: 1.2 }
++.tirmik ellipse { fill: none; stroke: var(--dalga); stroke-width: 1.3 }
+ .kuruldu .taslar { display: block; padding: 0; min-height: 0 }
+@@ -20,6 +20,6 @@
+ .cakil { position: absolute; display: block; overflow: visible }
+-.cakil .golge { fill: var(--golge) }
+-.cakil .govde { fill: var(--tas); pointer-events: auto }
+-.cakil .yosun { fill: var(--yosun) }
+-.cakil .yosun-filiz { opacity: .5 }
++.cakil .golge { fill: var(--dalga) }
++.cakil .govde { fill: var(--yaprak); pointer-events: auto }
++.cakil .yosun { fill: color-mix(in oklab, var(--seri-1) 45%, var(--yuzey)) }
++.cakil .yosun-filiz { fill: color-mix(in oklab, var(--seri-1) 18%, var(--yuzey)) }
+ .cakil .halka { fill: none; stroke: none; stroke-width: 2.5 }
+@@ -46,2 +46,5 @@
+ 
++/* On dark looks the flower is lightened with the text colour */
++:is([data-kiyafet="night"], [data-kiyafet="starry-98"], [data-kiyafet="terminal"]) .cakil .yosun { fill: color-mix(in oklab, var(--seri-1) 50%, var(--metin)) }
++:is([data-kiyafet="night"], [data-kiyafet="starry-98"], [data-kiyafet="terminal"]) .cakil .yosun-filiz { fill: color-mix(in oklab, var(--seri-1) 20%, var(--metin)) }
+ [data-kiyafet="2006"] .bahce { --kum: var(--su) }
+--- kod/ana/sayfa.js
++++ kod/ana/sayfa.js
+@@ -1,2 +1,2 @@
+-// Dry garden: reads the post links in the HTML and builds their stones and the rake lines.
++// Pond: reads the post links in the HTML and builds their lily pads and the ripples.
+ (() => {
+@@ -29,10 +29,11 @@
+ 
+-// A pebble of half-width 1; its shape comes only from the slug. Centred in its own box.
++// A lily pad of half-width 1 with a notch; its shape comes only from the slug. Centred in its own box.
+ function cakil(slug) {
+-  const r = zar(karma(slug)), basik = .41 + .12 * r(), egim = (r() - .5) * .2;
+-  const dalga = [[2, .05], [3, .05], [4, .018]].map(([k, g]) => [k, g * (.5 + r()), r() * TAM]);
+-  const n = 56, p = [];
++  const r = zar(karma(slug)), basik = .46 + .1 * r(), egim = (r() - .5) * .2;
++  const dalga = [[2, .02], [3, .015]].map(([k, g]) => [k, g * (.5 + r()), r() * TAM]);
++  const n = 72, p = [], yarik = r() * TAM;
+   for (let i = 0; i < n; i++) {
+     const t = i / n * TAM, c = Math.cos(t), s = Math.sin(t);
+-    let m = (Math.abs(c) ** 2.4 + Math.abs(s) ** 2.4) ** (-1 / 2.4);
++    const uzak = Math.abs(Math.atan2(Math.sin(t - yarik), Math.cos(t - yarik)));
++    let m = uzak < .2 ? .12 + .88 * uzak / .2 : 1;
+     for (const [k, g, f] of dalga) m *= 1 + g * Math.cos(k * t + f);
+@@ -57,8 +58,8 @@
+ 
+-// Moss: a cushion three fifths as wide, shaped like the stone. Near the top edge, touching none.
++// Flower: eight petals in the middle of the leaf, seen as flat as the leaf itself.
+ function yosun(bicim, a) {
+-  const r = zar(Math.floor(bicim.yosunZari * 4294967296)), x = (r() - .5) * .08, f = r() * TAM, n = bicim.nokta.length;
+-  return bicim.nokta.map(([u, v], i) => {
+-    const m = .6 * (1 + .025 * Math.cos(3 * i / n * TAM + f));
+-    return [(x + u * m) * a, (v * m - .18 * bicim.b) * a];
++  const r = zar(Math.floor(bicim.yosunZari * 4294967296)), f = r() * TAM, n = 96;
++  return Array.from({ length: n }, (_, i) => {
++    const t = i / n * TAM, m = .26 + .22 * Math.abs(Math.cos(4 * t + f)) ** .6;
++    return [Math.cos(t) * m * a, (Math.sin(t) * m * .75 - .06) * a];
+   });
+@@ -185,34 +186,2 @@
+ 
+-// Reach of the bend, up and down. It stops at the middle of an overlapping neighbour, so lines
+-// neither cross each other nor enter that stone.
+-function erimler(taslar) {
+-  return taslar.map(t => {
+-    let yukari = Math.min(YAYIL * t.ust, Math.max(t.y, SIKI * t.ust)), asagi = YAYIL * t.alt;
+-    for (const k of taslar) {
+-      if (k === t || Math.abs(k.x - t.x) >= k.A + t.A) continue;
+-      if (k.y < t.y) yukari = Math.min(yukari, t.y - k.y); else asagi = Math.min(asagi, k.y - t.y);
+-    }
+-    return { x: t.x, y: t.y, A: t.A, ust: t.ust, alt: t.alt, yukari, asagi };
+-  });
+-}
+-
+-function cizgiler(taslar, W, H) {
+-  const e = erimler(taslar), ara = Math.max(6, Math.round(H / (W < 640 ? 33 : 45)));
+-  const adet = Math.floor(H / ara), ilk = Math.floor((H - (adet - 1) * ara) / 2) + .5, sonuc = [];
+-  for (let k = 0; k < adet; k++) {
+-    const y0 = ilk + k * ara, etki = [];
+-    for (const t of e) {
+-      const d = y0 - t.y, R = d < 0 ? t.yukari : t.asagi, u = Math.abs(d) / R;
+-      if (u < 1) etki.push({ x: t.x, A: t.A, g: (d < 0 ? -t.ust : t.alt) * (1 - u) ** 2 });
+-    }
+-    const xs = new Set([0, W]);
+-    for (const t of etki) for (let i = 0, m = Math.ceil(t.A / 2); i <= m; i++) {
+-      const x = Math.round((t.x - t.A + 2 * t.A * i / m) * 10) / 10;
+-      if (x > 0 && x < W) xs.add(x);
+-    }
+-    sonuc.push([...xs].sort((a, b) => a - b).map(x => [x, etki.reduce((y, t) => y + t.g * can(x - t.x, t.A), y0)]));
+-  }
+-  return sonuc;
+-}
+-
+ /* === Sayfa === */
+@@ -253,2 +222,5 @@
+ 
++// Rings that spread from a leaf and fade
++const dalgalar = ({ a, b, x, y }) => [1, 2, 3, 4, 5, 6].map(k => svg("ellipse", { cx: x, cy: y, rx: a + k * (9 + 2.5 * k), ry: b + k * (5 + 1.4 * k), opacity: (1 - k / 7).toFixed(2) }));
++
+ let imza = "", yerler = null;
+@@ -267,3 +239,3 @@
+   zemin.setAttribute("height", H);
+-  zemin.replaceChildren(svg("path", { d: cizgiler(taslar, W, H).map(c => "M" + c.map(([x, y]) => x + " " + y.toFixed(1)).join("L")).join("") }));
++  zemin.replaceChildren(...taslar.flatMap(dalgalar));
+ }
