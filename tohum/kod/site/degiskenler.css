@@ -1,6 +1,6 @@
-/* Sitenin bütün renkleri ve yazı tipleri. Figürler bu dosyayı canlı miras alır. */
+/* Every colour and font of the site. Figures inherit this file live. */
 :root {
-  --ad: "Kum";
+  --ad: "Sand";
   color-scheme: light;
   --zemin: #dfe1dc;
   --yuzey: #eceeea;
@@ -22,8 +22,8 @@
   --yt-kod: ui-monospace, "JetBrains Mono", monospace;
   --kose: 4px;
 }
-[data-kiyafet="gece"] {
-  --ad: "Gece";
+[data-kiyafet="night"] {
+  --ad: "Night";
   color-scheme: dark;
   --zemin: #14191a;
   --yuzey: #1d2425;
@@ -66,8 +66,9 @@
   --serit-yazi: #ffffff;
   --rozet-yazi: #2b1500;
 }
-[data-kiyafet="yildizli-98"] {
-  --ad: "Yıldızlı 98";
+[data-kiyafet="starry-98"] {
+  --ad: "Starry 98";
+  --serit-not: "THIS PAGE IS ALWAYS UNDER CONSTRUCTION";
   color-scheme: dark;
   --zemin: #04041a;
   --yuzey: #0b0b4a;
@@ -96,6 +97,7 @@
 }
 [data-kiyafet="terminal"] {
   --ad: "Terminal";
+  --istem: "reader@garden:~$ ";
   color-scheme: dark;
   --zemin: #050a06;
   --yuzey: #0a140c;
@@ -117,8 +119,8 @@
   --kose: 0px;
   --tarama: #00000040;
 }
-[data-kiyafet="pencere-95"] {
-  --ad: "Pencere 95";
+[data-kiyafet="window-95"] {
+  --ad: "Window 95";
   --zemin: #dcdcdc;
   --yuzey: #ffffff;
   --metin: #000000;
@@ -145,8 +147,8 @@
   --cubuk-son: #1184cf;
   --cubuk-yazi: #ffffff;
 }
-[data-kiyafet="gazete"] {
-  --ad: "Gazete";
+[data-kiyafet="newspaper"] {
+  --ad: "Newspaper";
   --zemin: #f3ecdc;
   --yuzey: #faf6ec;
   --metin: #1c1814;
@@ -166,8 +168,8 @@
   --yt-metin: "Source Serif 4 Variable", "Times New Roman", serif;
   --kose: 0px;
 }
-[data-kiyafet="seker-2002"] {
-  --ad: "Şeker 2002";
+[data-kiyafet="candy-2002"] {
+  --ad: "Candy 2002";
   --zemin: #f6e4ff;
   --yuzey: #fffaff;
   --metin: #3a2150;

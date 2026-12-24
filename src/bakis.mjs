@@ -3,18 +3,19 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 
 const TUS = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Enter: 13, Escape: 27, Tab: 9, Home: 36, End: 35, PageUp: 33, PageDown: 34, Space: 32 };
-const nokta = (s) => { const m = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(s ?? ""); if (!m) throw new Error(`Nokta x,y olmalı: ${s ?? "(yok)"}`); return { x: +m[1], y: +m[2] }; };
+const nokta = (s) => { const m = /^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$/.exec(s ?? ""); if (!m) throw new Error(`A point must be x,y: ${s ?? "(none)"}`); return { x: +m[1], y: +m[2] }; };
 
-/** "tıkla 300,420; sürükle 100,500 300,500; tuş ArrowRight*5; üstüne 90,90; bekle 800; çek" */
+const ADIM = { click: "tıkla", hover: "üstüne", drag: "sürükle", key: "tuş", wait: "bekle", shot: "çek" };
+/** "click 300,420; drag 100,500 300,500; key ArrowRight*5; hover 90,90; wait 800; shot" (Türkçe adları da geçerli) */
 export function adimlar(s) {
   return String(s ?? "").split(";").map((x) => x.trim()).filter(Boolean).slice(0, 40).map((x) => {
-    const [ne, a, b] = x.split(/\s+/);
+    const [ne0, a, b] = x.split(/\s+/), ne = ADIM[ne0] ?? ne0;
     if (ne === "tıkla" || ne === "üstüne") return { ne, a: nokta(a) };
     if (ne === "sürükle") return { ne, a: nokta(a), b: nokta(b) };
     if (ne === "bekle") return { ne, ms: Math.min(6000, Math.max(0, Number(a) || 0)) };
     if (ne === "çek") return { ne };
     const t = ne === "tuş" && /^(\w+)(?:\*(\d+))?$/.exec(a ?? ""); if (t && (TUS[t[1]] || /^[a-z0-9]$/i.test(t[1]))) return { ne, tus: t[1], kez: Math.min(100, Number(t[2]) || 1) };
-    throw new Error(`Bilinmeyen adım: ${x}. Olanlar: tıkla x,y · üstüne x,y · sürükle x,y x,y · tuş Ad*kez · bekle ms · çek`);
+    throw new Error(`Unknown step: ${x}. Available: click x,y · hover x,y · drag x,y x,y · key Name*times · wait ms · shot`);
   });
 }
 
@@ -22,13 +23,13 @@ export async function bakis({ chromium, kumsuz, profil, adres, en, boy, cerceve,
   const c = spawn(chromium, ["--headless", ...(kumsuz ? ["--no-sandbox"] : []), "--remote-debugging-pipe", "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1", "--disable-background-networking", "--no-first-run", "--disable-extensions", "--hide-scrollbars", "--mute-audio", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", `--user-data-dir=${profil}`, "about:blank"], { stdio: ["ignore", "ignore", "pipe", "pipe", "pipe"], detached: true });
   let hata = "", tampon = "", sira = 0; const bekleyen = new Map(), sorun = new Set(), cikti = [];
   const oldur = () => { try { process.kill(-c.pid, "SIGKILL"); } catch { /* kapanmış */ } };
-  const coktu = new Promise((_, x) => { c.on("error", x); c.on("exit", () => x(new Error(`Chromium kapandı: ${hata.slice(-300)}`))); }); coktu.catch(() => {});
+  const coktu = new Promise((_, x) => { c.on("error", x); c.on("exit", () => x(new Error(`Chromium closed: ${hata.slice(-300)}`))); }); coktu.catch(() => {});
   c.stderr.on("data", (b) => { hata = (hata + b).slice(-2000); }); c.stdio[3].on("error", () => {});
   const de = (method, params = {}, sessionId) => Promise.race([coktu, new Promise((ok, x) => { const id = ++sira; bekleyen.set(id, [ok, x]); c.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0"); })]);
   const dinle = (m) => {
     if (m.id) { const b = bekleyen.get(m.id); bekleyen.delete(m.id); return m.error ? b?.[1](new Error(m.error.message)) : b?.[0](m.result); }
     if (m.method === "Target.attachedToTarget" && m.params.targetInfo.type === "iframe") { const s = m.params.sessionId; for (const y of ["Runtime.enable", "Log.enable"]) de(y, {}, s).catch(() => {}); if (az) de("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }, s).catch(() => {}); de("Runtime.runIfWaitingForDebugger", {}, s).catch(() => {}); }
-    if (m.method === "Runtime.exceptionThrown") { const e = m.params.exceptionDetails; sorun.add(`${e.exception?.description?.split("\n")[0] ?? e.text} (satır ${e.lineNumber + 1})`); }
+    if (m.method === "Runtime.exceptionThrown") { const e = m.params.exceptionDetails; sorun.add(`${e.exception?.description?.split("\n")[0] ?? e.text} (line ${e.lineNumber + 1})`); }
     if (m.method === "Log.entryAdded" && m.params.entry.level === "error") sorun.add(m.params.entry.text.slice(0, 200));
     if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") sorun.add(m.params.args.map((a) => a.value ?? a.description ?? "").join(" ").slice(0, 200));
   };
@@ -43,7 +44,7 @@ export async function bakis({ chromium, kumsuz, profil, adres, en, boy, cerceve,
     await de("Page.navigate", { url: adres }, S); 
     for (let i = 0; ; i++) { // yavaş sunucuda bütün çerçeveler yüklenmeden çekme
       await dur(200); if (await js("!!window.hazir&&document.querySelectorAll('iframe').length>0&&window.hazir.size===document.querySelectorAll('iframe').length").catch(() => false)) break;
-      if (i > 150) throw new Error("sayfa 30 saniyede yüklenmedi");
+      if (i > 150) throw new Error("the page did not load in 30 seconds");
     }
     await dur(1600);
     const cek = async () => {

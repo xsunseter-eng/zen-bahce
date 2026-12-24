@@ -33,7 +33,7 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance }
   * { transition: none !important; animation: none !important }
 }
 
-/* 2006 kıyafeti: aynı HTML, başka giysi (CSS Zen Garden'a selam) */
+/* The 2006 look: same HTML, other clothes (a nod to CSS Zen Garden) */
 [data-kiyafet="2006"] body { font-size: 14px; background: linear-gradient(var(--gok), var(--zemin) 34rem) no-repeat var(--zemin); padding: 1.2rem }
 [data-kiyafet="2006"] :is(.ust, main, .alt) { max-width: 60rem; margin-inline: auto; background: var(--yuzey) }
 [data-kiyafet="2006"] .ust { background: linear-gradient(var(--serit-ust), var(--serit-orta) 49%, var(--serit-koyu) 51%, var(--serit-alt)); border-radius: 14px 14px 0 0; padding: 1.4rem 1.5rem }
@@ -44,24 +44,24 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance }
 [data-kiyafet="2006"] :is(h1, h2, h3, .liste .p-name) { color: var(--serit-koyu) }
 [data-kiyafet="2006"] .alt { border-radius: 0 0 14px 14px; padding-inline: 1.5rem }
 
-/* Yıldızlı 98 */
-[data-kiyafet="yildizli-98"] body { font-size: 16px; padding: 1.2rem; background-color: var(--zemin); background-image: radial-gradient(1.2px 1.2px at 20px 30px, var(--yildiz), transparent), radial-gradient(1px 1px at 90px 110px, var(--yildiz), transparent), radial-gradient(1.6px 1.6px at 150px 60px, var(--sari), transparent), radial-gradient(1px 1px at 60px 170px, var(--vurgu), transparent), radial-gradient(1.3px 1.3px at 180px 185px, var(--yildiz), transparent); background-size: 200px 200px }
-[data-kiyafet="yildizli-98"] :is(.ust, main, .alt) { max-width: 60rem; margin-inline: auto; background: var(--yuzey); border: 4px ridge var(--kabart-acik) }
-[data-kiyafet="yildizli-98"] .ust { justify-content: center; flex-direction: column; align-items: center; margin-bottom: .6rem }
-[data-kiyafet="yildizli-98"] .ust .ad { font-size: 2.6rem; color: var(--sari); text-shadow: 3px 3px 0 var(--seri-1) }
-[data-kiyafet="yildizli-98"] .ust .ad::before, [data-kiyafet="yildizli-98"] .ust .ad::after { content: " ★ "; color: var(--seri-4) }
-[data-kiyafet="yildizli-98"] .ust nav a { color: var(--vurgu); text-decoration: underline }
-[data-kiyafet="yildizli-98"] :is(h1, h2, h3) { color: var(--sari) }
-[data-kiyafet="yildizli-98"] h1 { text-align: center; max-width: none; margin-inline: auto }
-[data-kiyafet="yildizli-98"] .liste li { border-top: 3px groove var(--kabart-acik) }
-[data-kiyafet="yildizli-98"] .alt { margin-top: .6rem; position: relative; padding-top: 3.4rem }
-[data-kiyafet="yildizli-98"] .alt::before { content: "BU SAYFA HER ZAMAN YAPIM AŞAMASINDA"; position: absolute; inset: 0 0 auto; text-align: center; font-weight: 700; font-size: .85rem; line-height: 1.5rem; color: var(--serit-b); background: var(--serit-a); border-block: 6px solid; border-image: repeating-linear-gradient(135deg, var(--serit-b) 0 10px, var(--serit-a) 10px 20px) 6 }
+/* Starry 98 */
+[data-kiyafet="starry-98"] body { font-size: 16px; padding: 1.2rem; background-color: var(--zemin); background-image: radial-gradient(1.2px 1.2px at 20px 30px, var(--yildiz), transparent), radial-gradient(1px 1px at 90px 110px, var(--yildiz), transparent), radial-gradient(1.6px 1.6px at 150px 60px, var(--sari), transparent), radial-gradient(1px 1px at 60px 170px, var(--vurgu), transparent), radial-gradient(1.3px 1.3px at 180px 185px, var(--yildiz), transparent); background-size: 200px 200px }
+[data-kiyafet="starry-98"] :is(.ust, main, .alt) { max-width: 60rem; margin-inline: auto; background: var(--yuzey); border: 4px ridge var(--kabart-acik) }
+[data-kiyafet="starry-98"] .ust { justify-content: center; flex-direction: column; align-items: center; margin-bottom: .6rem }
+[data-kiyafet="starry-98"] .ust .ad { font-size: 2.6rem; color: var(--sari); text-shadow: 3px 3px 0 var(--seri-1) }
+[data-kiyafet="starry-98"] .ust .ad::before, [data-kiyafet="starry-98"] .ust .ad::after { content: " ★ "; color: var(--seri-4) }
+[data-kiyafet="starry-98"] .ust nav a { color: var(--vurgu); text-decoration: underline }
+[data-kiyafet="starry-98"] :is(h1, h2, h3) { color: var(--sari) }
+[data-kiyafet="starry-98"] h1 { text-align: center; max-width: none; margin-inline: auto }
+[data-kiyafet="starry-98"] .liste li { border-top: 3px groove var(--kabart-acik) }
+[data-kiyafet="starry-98"] .alt { margin-top: .6rem; position: relative; padding-top: 3.4rem }
+[data-kiyafet="starry-98"] .alt::before { content: var(--serit-not); position: absolute; inset: 0 0 auto; text-align: center; font-weight: 700; font-size: .85rem; line-height: 1.5rem; color: var(--serit-b); background: var(--serit-a); border-block: 6px solid; border-image: repeating-linear-gradient(135deg, var(--serit-b) 0 10px, var(--serit-a) 10px 20px) 6 }
 
 /* Terminal */
 [data-kiyafet="terminal"] body { font-size: 15px }
 [data-kiyafet="terminal"] body::after { content: ""; position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, var(--tarama) 0 1px, transparent 1px 3px) }
 [data-kiyafet="terminal"] .ust { border-bottom: 1px dashed var(--cizgi) }
-[data-kiyafet="terminal"] .ust .ad::before { content: "okur@bahce:~$ "; font-weight: 400; color: var(--ikincil) }
+[data-kiyafet="terminal"] .ust .ad::before { content: var(--istem); font-weight: 400; color: var(--ikincil) }
 [data-kiyafet="terminal"] .ust .ad::after { content: "█"; margin-left: .3em }
 [data-kiyafet="terminal"] :is(h1, h2, h3) { letter-spacing: 0; color: var(--vurgu) }
 [data-kiyafet="terminal"] :is(h1, h2)::before { content: "> "; color: var(--ikincil) }
@@ -71,46 +71,46 @@ h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -.015em; text-wrap: balance }
 [data-kiyafet="terminal"] .liste li { border-top: 1px dashed var(--cizgi) }
 [data-kiyafet="terminal"] .liste .p-name { font-size: 1.1rem }
 
-/* Pencere 95 */
-[data-kiyafet="pencere-95"] body { font-size: 14px; padding: 1.4rem; background: var(--masa) }
-[data-kiyafet="pencere-95"] :is(.ust, main, .alt) { max-width: 62rem; margin-inline: auto; background: var(--gri); border: 2px solid; border-color: var(--kab-acik) var(--kab-koyu) }
-[data-kiyafet="pencere-95"] .ust { display: block; padding: 3px; border-bottom: 0 }
-[data-kiyafet="pencere-95"] .ust .ad { display: flex; align-items: center; background: linear-gradient(90deg, var(--cubuk), var(--cubuk-son)); color: var(--cubuk-yazi); font-size: 1rem; padding: .3rem .5rem }
-[data-kiyafet="pencere-95"] .ust .ad::after { content: "_  □  ×"; white-space: pre; margin-left: auto; color: var(--metin); background: var(--gri); border: 2px solid; border-color: var(--kab-acik) var(--kab-koyu) var(--kab-koyu) var(--kab-acik); padding: 0 .5rem; font-size: .85rem; line-height: 1.1rem }
-[data-kiyafet="pencere-95"] .ust nav { gap: 0; padding: .15rem .2rem }
-[data-kiyafet="pencere-95"] .ust nav a { padding: .2rem .7rem }
-[data-kiyafet="pencere-95"] .ust nav a::first-letter { text-decoration: underline }
-[data-kiyafet="pencere-95"] .ust nav a:hover { background: var(--cubuk); color: var(--cubuk-yazi); text-decoration: none }
-[data-kiyafet="pencere-95"] main { border-block: 0; padding: 0 .5rem .5rem }
-[data-kiyafet="pencere-95"] main > :is(.dar, .iki, .giris) { max-width: none; background: var(--yuzey); border: 2px solid; border-color: var(--kab-koyu) var(--kab-acik) var(--kab-acik) var(--kab-koyu) }
-[data-kiyafet="pencere-95"] main > .giris { border-bottom: 0; display: flow-root } [data-kiyafet="pencere-95"] main > .iki { border-top: 0 }
-[data-kiyafet="pencere-95"] main > .dar { padding-inline: max(1.5rem, calc(50% - 21.5rem)) }
-[data-kiyafet="pencere-95"] main > .bahce { background: var(--masa) }
-[data-kiyafet="pencere-95"] .alt { border-top: 0; padding: .5rem }
-[data-kiyafet="pencere-95"] .kiyafet select { background: var(--yuzey); border: 2px solid; border-color: var(--kab-koyu) var(--kab-acik) var(--kab-acik) var(--kab-koyu) }
+/* Window 95 */
+[data-kiyafet="window-95"] body { font-size: 14px; padding: 1.4rem; background: var(--masa) }
+[data-kiyafet="window-95"] :is(.ust, main, .alt) { max-width: 62rem; margin-inline: auto; background: var(--gri); border: 2px solid; border-color: var(--kab-acik) var(--kab-koyu) }
+[data-kiyafet="window-95"] .ust { display: block; padding: 3px; border-bottom: 0 }
+[data-kiyafet="window-95"] .ust .ad { display: flex; align-items: center; background: linear-gradient(90deg, var(--cubuk), var(--cubuk-son)); color: var(--cubuk-yazi); font-size: 1rem; padding: .3rem .5rem }
+[data-kiyafet="window-95"] .ust .ad::after { content: "_  □  ×"; white-space: pre; margin-left: auto; color: var(--metin); background: var(--gri); border: 2px solid; border-color: var(--kab-acik) var(--kab-koyu) var(--kab-koyu) var(--kab-acik); padding: 0 .5rem; font-size: .85rem; line-height: 1.1rem }
+[data-kiyafet="window-95"] .ust nav { gap: 0; padding: .15rem .2rem }
+[data-kiyafet="window-95"] .ust nav a { padding: .2rem .7rem }
+[data-kiyafet="window-95"] .ust nav a::first-letter { text-decoration: underline }
+[data-kiyafet="window-95"] .ust nav a:hover { background: var(--cubuk); color: var(--cubuk-yazi); text-decoration: none }
+[data-kiyafet="window-95"] main { border-block: 0; padding: 0 .5rem .5rem }
+[data-kiyafet="window-95"] main > :is(.dar, .iki, .giris) { max-width: none; background: var(--yuzey); border: 2px solid; border-color: var(--kab-koyu) var(--kab-acik) var(--kab-acik) var(--kab-koyu) }
+[data-kiyafet="window-95"] main > .giris { border-bottom: 0; display: flow-root } [data-kiyafet="window-95"] main > .iki { border-top: 0 }
+[data-kiyafet="window-95"] main > .dar { padding-inline: max(1.5rem, calc(50% - 21.5rem)) }
+[data-kiyafet="window-95"] main > .bahce { background: var(--masa) }
+[data-kiyafet="window-95"] .alt { border-top: 0; padding: .5rem }
+[data-kiyafet="window-95"] .kiyafet select { background: var(--yuzey); border: 2px solid; border-color: var(--kab-koyu) var(--kab-acik) var(--kab-acik) var(--kab-koyu) }
 
-/* Gazete */
-[data-kiyafet="gazete"] .ust { flex-direction: column; align-items: center; gap: .3rem; padding-bottom: 0 }
-[data-kiyafet="gazete"] .ust .ad { font: 900 clamp(2.6rem, 8vw, 5rem)/1 var(--yt-baslik); letter-spacing: -.02em }
-[data-kiyafet="gazete"] .ust nav { align-self: stretch; justify-content: center; border-top: 1px solid var(--metin); border-bottom: 4px double var(--metin); padding: .3rem 0; font: 1rem var(--yt-metin) }
-[data-kiyafet="gazete"] :is(h1, h2, h3) { font-weight: 800 }
-[data-kiyafet="gazete"] .liste .p-name { color: var(--metin); text-decoration: none; font-size: 1.55rem; font-weight: 800; line-height: 1.15 }
-[data-kiyafet="gazete"] .liste .p-name:hover { text-decoration: underline }
-[data-kiyafet="gazete"] :is(.p-summary, .kunye) { font-family: var(--yt-metin) }
-@media (min-width: 60rem) { [data-kiyafet="gazete"] .h-feed:not(.dar) .liste { columns: 2; column-gap: 2.4rem; column-rule: 1px solid var(--cizgi) } }
-[data-kiyafet="gazete"] .h-feed:not(.dar) .liste li { break-inside: avoid; border-top: 0; border-bottom: 1px solid var(--cizgi); padding-top: 0; margin-bottom: 1.2rem }
-[data-kiyafet="gazete"] .dar > header { text-align: center; border-bottom: 1px solid var(--metin); padding-bottom: 1rem }
-[data-kiyafet="gazete"] .dar > header .kunye { justify-content: center }
-[data-kiyafet="gazete"] .yazi > p:first-child::first-letter { font: 800 4.4rem/.8 var(--yt-baslik); float: left; margin: .32rem .5rem 0 0; color: var(--vurgu) }
+/* Newspaper */
+[data-kiyafet="newspaper"] .ust { flex-direction: column; align-items: center; gap: .3rem; padding-bottom: 0 }
+[data-kiyafet="newspaper"] .ust .ad { font: 900 clamp(2.6rem, 8vw, 5rem)/1 var(--yt-baslik); letter-spacing: -.02em }
+[data-kiyafet="newspaper"] .ust nav { align-self: stretch; justify-content: center; border-top: 1px solid var(--metin); border-bottom: 4px double var(--metin); padding: .3rem 0; font: 1rem var(--yt-metin) }
+[data-kiyafet="newspaper"] :is(h1, h2, h3) { font-weight: 800 }
+[data-kiyafet="newspaper"] .liste .p-name { color: var(--metin); text-decoration: none; font-size: 1.55rem; font-weight: 800; line-height: 1.15 }
+[data-kiyafet="newspaper"] .liste .p-name:hover { text-decoration: underline }
+[data-kiyafet="newspaper"] :is(.p-summary, .kunye) { font-family: var(--yt-metin) }
+@media (min-width: 60rem) { [data-kiyafet="newspaper"] .h-feed:not(.dar) .liste { columns: 2; column-gap: 2.4rem; column-rule: 1px solid var(--cizgi) } }
+[data-kiyafet="newspaper"] .h-feed:not(.dar) .liste li { break-inside: avoid; border-top: 0; border-bottom: 1px solid var(--cizgi); padding-top: 0; margin-bottom: 1.2rem }
+[data-kiyafet="newspaper"] .dar > header { text-align: center; border-bottom: 1px solid var(--metin); padding-bottom: 1rem }
+[data-kiyafet="newspaper"] .dar > header .kunye { justify-content: center }
+[data-kiyafet="newspaper"] .yazi > p:first-child::first-letter { font: 800 4.4rem/.8 var(--yt-baslik); float: left; margin: .32rem .5rem 0 0; color: var(--vurgu) }
 
-/* Şeker 2002 */
-[data-kiyafet="seker-2002"] body { font-size: 14px; padding: 1.2rem; background: linear-gradient(var(--gok-a), var(--gok-b)) fixed }
-[data-kiyafet="seker-2002"] :is(.ust, .alt) { max-width: 58rem; margin-inline: auto; border: 0 }
-[data-kiyafet="seker-2002"] .ust .ad { font-size: 2rem; color: var(--vurgu); text-shadow: 0 2px 0 var(--yuzey) }
-[data-kiyafet="seker-2002"] .ust .ad::before { content: "✿ " }
-[data-kiyafet="seker-2002"] .ust nav { gap: .4rem }
-[data-kiyafet="seker-2002"] .ust nav a { background: linear-gradient(var(--yuzey), var(--hap) 60%); color: var(--hap-yazi); font-weight: 700; border-radius: 99px; padding: .35rem 1rem; border: 1px solid var(--vurgu) }
-[data-kiyafet="seker-2002"] .ust nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
-[data-kiyafet="seker-2002"] main { max-width: 58rem; margin-inline: auto; background: var(--yuzey); border: 3px dotted var(--hap); border-radius: 26px; overflow: hidden }
-[data-kiyafet="seker-2002"] :is(h1, h2, h3) { color: var(--vurgu) }
-[data-kiyafet="seker-2002"] .liste li { border-top: 2px dotted var(--cizgi) }
+/* Candy 2002 */
+[data-kiyafet="candy-2002"] body { font-size: 14px; padding: 1.2rem; background: linear-gradient(var(--gok-a), var(--gok-b)) fixed }
+[data-kiyafet="candy-2002"] :is(.ust, .alt) { max-width: 58rem; margin-inline: auto; border: 0 }
+[data-kiyafet="candy-2002"] .ust .ad { font-size: 2rem; color: var(--vurgu); text-shadow: 0 2px 0 var(--yuzey) }
+[data-kiyafet="candy-2002"] .ust .ad::before { content: "✿ " }
+[data-kiyafet="candy-2002"] .ust nav { gap: .4rem }
+[data-kiyafet="candy-2002"] .ust nav a { background: linear-gradient(var(--yuzey), var(--hap) 60%); color: var(--hap-yazi); font-weight: 700; border-radius: 99px; padding: .35rem 1rem; border: 1px solid var(--vurgu) }
+[data-kiyafet="candy-2002"] .ust nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px }
+[data-kiyafet="candy-2002"] main { max-width: 58rem; margin-inline: auto; background: var(--yuzey); border: 3px dotted var(--hap); border-radius: 26px; overflow: hidden }
+[data-kiyafet="candy-2002"] :is(h1, h2, h3) { color: var(--vurgu) }
+[data-kiyafet="candy-2002"] .liste li { border-top: 2px dotted var(--cizgi) }

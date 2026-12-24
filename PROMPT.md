@@ -1,93 +1,29 @@
-# Doğal dille blog: hazır komutlar
+# A blog in plain language: ready-made prompts
 
-Üç komut var. Kopyala, köşeli ayraçları doldur, ajanına ver. ([English versions below](#english))
+[Türkçe](PROMPT.tr.md)
 
-## 1. Kur ve bana göre ayarla
+Two prompts and a list of everyday sentences. Copy one, fill in the square brackets and give it to your agent.
 
-```text
-https://github.com/xsunseter-eng/zen-bahce deposunu bu bilgisayara kur.
-
-1. README.tr.md, belgeler/kurulum.md ve belgeler/ajanlar.md dosyalarını oku.
-2. Node sürümünü kontrol et, npm install çalıştır, npm test ile sına.
-3. .env dosyasını .env.example'dan oluştur. Ajan olarak [claude / codex / gemini / opencode / cursor] kullanacağım.
-4. npm run ajan ile bağlantıyı dene, npm start ile başlat, iki adresin de açıldığını doğrula.
-5. Sonra AGENTS.md'ye geç ve Bahçıvan olarak site tarifini bana göre düzenle:
-   ad [Kuzey Defteri], alt başlık [Matematik, dağlar ve ekmek], yazar [Deniz],
-   menü [Dersler, Kitaplar, Arşiv], duygu [eski bir deniz haritası gibi].
-   Sonucu aday olarak bırak; kabul etmeden önce ben bakacağım.
-
-Masayı (8793) internete açma. Benden parola ya da anahtar isteme. Bir şey indirmeden ya da sistem ayarı değiştirmeden önce sor.
-```
-
-## 2. Sıfırdan kendi bahçeni yaptır
-
-Bu depoyu kullanmadan, aynı fikri kendi zevkinle kurdurmak için:
-
-```text
-Bana doğal dille yönetilen kişisel bir blog yap. Dersler ve hobiler üzerine yazacağım.
-IndieWeb ve web 2.0 ruhunda olsun: benim sunucumda, benim dosyalarımda, benim zevkimde.
-
-Yazma: Tam ekran, sakin, klavyeyle yönetilen bir yazı masası. Metin defter hücreleri gibi
-bölünsün; formül ve grafik ben yazarken oluşsun. Fareye ihtiyacım olmasın.
-
-Okuma: Okur ayrı bir adreste yalnız yayımladığımı görsün. Ana sayfa bir kuru bahçe olsun:
-her yazı bir taş, tırmık çizgileri taşların çevresinden dolaşsın, yazı olgunlaştıkça taş yosun tutsun.
-
-Ajan: Yazının içine %% grafik: hız eğrisini çiz %% gibi not bırakabileyim. Ajan metnime
-doğrudan yazmasın; önerisi notun altında canlı dursun, ben kabul edeyim ya da nedenimi yazıp reddedeyim.
-
-Tasarım: Her sayfanın görünüşü düz Türkçe bir tarif dosyası olsun, kod o tariften derlensin.
-Menü, ana sayfa ve renkler dahil. Motor yalnız veri versin, hiçbir görünüşü sabitlemesin.
-Bir cümle değişince yalnız ona karşılık gelen satırlar değişsin. Sonuç önce aday olsun,
-eskisiyle yan yana bakayım, geri alabileyim.
-
-Tutarlılık: Renklerin tek yeri olsun; grafik ve figürler oradan miras alsın.
-Karşıtlığı, telefonu, klavyeyi ve hareket azaltmayı her değişiklikte denetle.
-
-Güvenlik: Masa yalnız bana açık olsun, okur sayfasından taslak ya da not sızmasın.
-
-Önce mimariyi kısaca anlat ve kararsız kaldığın en çok üç şeyi sor. Sonra kur, gerçek
-tarayıcıda dene, gördüğün kusurları düzelt. Denemediğin şeyi denedim deme.
-```
-
-## 3. Gündelik cümleler
-
-| Ne istiyorsun | Söyle |
-|---|---|
-| Sayfa düzeni | “Ana sayfada son yazılar iki sütunlu kart olsun, telefonda tek sütun.” |
-| Yeni sayfa | “/okuduklarim diye bir sayfam olsun: kitap etiketli yazılar raf gibi dizilsin.” |
-| Yeni kıyafet | “Sonbahar adında bir kıyafet ekle: soluk saman zemin, koyu nar vurgu.” |
-| Tek yazı | “Bu yazının başlığı gazete manşeti gibi dursun, ötekilere dokunma.” |
-| Grafik | `%% grafik: üç demleme yönteminin çözünen maddesini karşılaştır %%` |
-| Figür | `%% görsel: okur açıyı değiştirsin, kanadın üstündeki hava hızlansın %%` |
-| Metin | `%% düzelt: bu paragraf çok uzun, anlamı bozmadan yarıya indir %%` |
-| Kaynak | `%% kaynak: bu sayıyı ders notlarımda bul ve dipnot ver %%` |
-| Kalıcı tercih | “Hafızana yaz: ‘lift’ yerine hep ‘taşıma’ diyorum.” |
-
-**İyi sonuç için:** sonucu anlat, yöntemi değil. Neye dokunulmayacağını söyle. Ölçü verebiliyorsan ver (“bir tık” da bir ölçüdür). Reddederken nedenini yaz.
-
----
-
-## English
-
-**1. Install and make it mine**
+## 1. Install and make it mine
 
 ```text
 Install https://github.com/xsunseter-eng/zen-bahce on this computer.
 
-1. Read README.md and belgeler/kurulum.en.md.
+1. Read README.md, belgeler/installation.md and belgeler/agents.md.
 2. Check the Node version, run npm install, then npm test.
 3. Create .env from .env.example. My agent is [claude / codex / gemini / opencode / cursor].
-4. Test the connection with npm run ajan, start with npm start, confirm both addresses open.
+4. Test the connection with npm run agent, start with npm start, confirm both addresses open.
 5. Then switch to AGENTS.md and, as the gardener, rewrite the site recipe for me:
    name [Northern Notebook], tagline [Maths, mountains and bread], author [Deniz],
-   menu [Lessons, Books, Archive], mood [an old sea chart]. Translate the pages' visible text to English.
+   menu [Lessons, Books, Archive], mood [an old sea chart].
    Leave the result as a candidate; I will look before accepting.
 
 Never expose the desk (8793) to the internet. Never ask me for passwords or keys. Ask before downloading anything or changing system settings.
 ```
 
-**2. Build one from scratch**
+## 2. Build your own from scratch
+
+To have the same idea built to your own taste, without using this repository:
 
 ```text
 Build me a personal blog that I run in plain language. I write about lessons and hobbies.
@@ -108,3 +44,19 @@ Safety: the desk is mine alone; no draft or note may leak through the reader sit
 First explain the architecture briefly and ask at most three questions you cannot settle yourself. Then build it, try it in a
 real browser and fix what you see. Do not claim to have tested what you did not test.
 ```
+
+## 3. Everyday sentences
+
+| You want | Say |
+|---|---|
+| Page layout | “Show recent posts on the home page as two columns of cards, one column on a phone.” |
+| A new page | “I want a page at /reading: posts tagged book, lined up like a shelf.” |
+| A new look | “Add a look called Autumn: pale straw ground, dark pomegranate accent.” |
+| One post | “Make this post's title look like a newspaper headline; leave the others alone.” |
+| Chart | `%% chart: compare the dissolved solids of three brewing methods %%` |
+| Figure | `%% figure: the reader changes the angle and the air above the wing speeds up %%` |
+| Text | `%% fix: this paragraph is too long, halve it without losing the meaning %%` |
+| Source | `%% source: find this number in my lecture notes and add a footnote %%` |
+| Lasting preference | “Remember: I write ‘aeroplane’, not ‘airplane’.” |
+
+**For good results:** describe the result, not the method. Say what must not be touched. Give a measure if you can (“a touch” is a measure too). When you reject something, write why.

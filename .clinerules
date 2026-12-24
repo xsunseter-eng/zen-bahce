@@ -1,1 +1,1 @@
-Kökteki AGENTS.md dosyasını oku ve aynen uygula. Tek kural kaynağı odur.
+Read AGENTS.md in the root folder and follow it exactly. It is the only source of rules.

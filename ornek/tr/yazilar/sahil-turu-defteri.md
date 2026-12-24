@@ -9,9 +9,9 @@ yayin: "2026-12-24T00:07:37.994Z"
 
 Şafakta çıktım, akşam ışığında döndüm. 64 kilometre, bir patlak, iki çay.
 
-![[liman-sabahi-9674693b-1200x1500.webp|Limanda ilk çay]]
-![[dag-yolu-97403d19-1800x1200.webp|Tepeye çıkan yol]]
-![[sahil-gunbatimi-c606d84f-1800x1200.webp|Dönüşte mola]]
+![[harbour-morning-9674693b-1200x1500.webp|Limanda ilk çay]]
+![[mountain-road-97403d19-1800x1200.webp|Tepeye çıkan yol]]
+![[coast-sunset-c606d84f-1800x1200.webp|Dönüşte mola]]
 
 ## Yolun kesiti
 

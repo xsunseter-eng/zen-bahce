@@ -11,7 +11,7 @@ From nothing to a running garden, then to your own server and the internet. You 
 | Node.js 22.13 or newer | Server, build, reading SQLite | Yes |
 | git | Getting the repository, keeping your content's history | Yes |
 | A coding agent | Carrying out notes and page recipes | Not for writing; yes for plain-language design |
-| Chromium or Chrome | Lets the agent look at what it made (`./bahce bak`) | Recommended |
+| Chromium or Chrome | Lets the agent look at what it made (`./bahce view`) | Recommended |
 | `pdftotext` (poppler) | Reading PDFs in `kaynaklar/` | Optional |
 
 Developed and tested on Linux. macOS should work but is untested. On Windows use WSL, also untested: `./bahce` is a shell script.
@@ -22,7 +22,7 @@ Developed and tested on Linux. macOS should work but is untested. On Windows use
 git clone https://github.com/xsunseter-eng/zen-bahce.git
 cd zen-bahce
 npm install
-npm run ornek     # optional: six posts, three figures and a draft with notes
+npm run sample    # optional: six posts, three figures and a draft with notes
 npm start
 ```
 
@@ -31,17 +31,17 @@ npm start
 | `http://127.0.0.1:8793` | Writing desk, only you |
 | `http://127.0.0.1:8791` | Garden, what readers see |
 
-`Ctrl+C` stops it. `npm run ornek` never overwrites a file. To remove the samples later, delete the posts from the desk; the files move to `icerik/cop/`.
+`Ctrl+C` stops it. `npm run sample` never overwrites a file. To remove the samples later, delete the posts from the desk; the files move to `icerik/cop/`.
 
 ## 3. Make it yours
 
-Press `Ctrl+Shift+O` on the desk, open the **Site** recipe and change the *Kimlik* (identity) section. English is fine:
+Press `Ctrl+Shift+O` on the desk, open the **Site** recipe and change the *Identity* section:
 
-> The site is called Northern Notebook. Tagline: “Maths, mountains and bread.” Author: Deniz. All visible page text is in English.
+> The site is called Northern Notebook. Tagline: “Maths, mountains and bread.” Author: Deniz.
 
-`Ctrl+Enter` sends it to your agent and the result comes back as a candidate. Page text in other recipes, such as the home page, is a separate request. Without an agent, edit `icerik/kod/site/site.json` by hand.
+`Ctrl+Enter` sends it to your agent and the result comes back as a candidate. Without an agent, edit `icerik/kod/site/site.json` by hand.
 
-Post dates, number format and the feeds' language stay Turkish: they are fixed in the engine.
+A new garden is English. For Turkish, set `BAHCE_DIL=tr` in `.env` before the first start, or run `npm run language -- tr` later. The desk, dates, numbers and feeds follow, and so do starter pages you have not touched. Gardens made before the language setting existed stay Turkish; `npm run language -- en` switches them.
 
 ## 4. Connect your agent
 
@@ -58,14 +58,14 @@ BAHCE_AJAN=claude      # or codex, gemini, opencode, cursor, t3
 Test the connection, then restart the server:
 
 ```bash
-npm run ajan
+npm run agent
 npm start
 ```
 
-`npm run ajan` changes nothing; it only asks the agent to read the status. For a tool that is not listed, write the command as a JSON array. `{mesaj}` becomes the request; without it the request goes to standard input:
+`npm run agent` changes nothing; it only asks the agent to read the status. For a tool that is not listed, write the command as a JSON array. `{message}` becomes the request; without it the request goes to standard input:
 
 ```bash
-BAHCE_AJAN_KOMUT=["my-agent","--quiet","{mesaj}"]
+BAHCE_AJAN_KOMUT=["my-agent","--quiet","{message}"]
 ```
 
 You can also leave it empty, open your agent in this folder and say “Read AGENTS.md and do the open notes.”
@@ -80,7 +80,7 @@ T3 Code receives requests in an existing chat, so it needs that chat's id. Open 
 { "thread_id": "CHAT_ID" }
 ```
 
-The server runs `t3 thread send`. If the command or its data folder is elsewhere, set `T3_BIN` and `T3_BASE_DIR` (default `~/.t3`) in `.env`. `npm run ajan` does not test T3; send a note from the desk instead.
+The server runs `t3 thread send`. If the command or its data folder is elsewhere, set `T3_BIN` and `T3_BASE_DIR` (default `~/.t3`) in `.env`. `npm run agent` does not test T3; send a note from the desk instead.
 
 ## 5. Where your content is
 
@@ -137,7 +137,7 @@ ssh -L 8793:127.0.0.1:8793 -L 8791:127.0.0.1:8791 your-server
 
 ```bash
 BAHCE_BAGLAN=127.0.0.1,100.x.y.z          # the server's Tailscale address
-BAHCE_HOSTLAR=sunucu,sunucu.agin.ts.net   # the names you will use
+BAHCE_HOSTLAR=server,server.your-tailnet.ts.net   # the names you will use
 BAHCE_SAHIP=you@example.com               # your Tailscale login
 ```
 
@@ -178,12 +178,12 @@ Your posts, recipes and page code do not change. `tohum/` only fills in missing 
 
 | Message | Cause and fix |
 |---|---|
-| `Bağlı ajan yok` | No agent connected. Set `BAHCE_AJAN` in `.env` and restart |
-| `Ajan komutu bulunamadı` | The tool is not installed or not in the service's `PATH` |
-| `Ajan hata verdi` | See `veri/ajan/son.log`. Usually the tool is not signed in |
-| `T3 sohbeti bağlanmamış` | `veri/t3_config.json` is missing; see section 4 |
-| `Yazı masası yalnız sahibine açık` | The desk is for its owner only, and you are remote; see section 7 |
-| `Bilinmeyen adres` (421) | Unknown host name. Add it to `BAHCE_HOSTLAR` |
-| `Görüntü alınamadı` | No screenshot: Chromium is missing or has another name. Try `BAHCE_CHROMIUM=google-chrome` |
+| `No agent is connected` | Set `BAHCE_AJAN` in `.env` and restart |
+| `Agent command not found` | The tool is not installed or not in the service's `PATH` |
+| `The agent failed` | See `veri/ajan/son.log`. Usually the tool is not signed in |
+| `No T3 chat is connected` | `veri/t3_config.json` is missing; see section 4 |
+| `The desk is open only to its owner` | You are remote; see section 7 |
+| `Unknown address` (421) | Add the host name to `BAHCE_HOSTLAR` |
+| `Could not take the picture` | Chromium is missing or has another name. Try `BAHCE_CHROMIUM=google-chrome` |
 | Chromium says “No usable sandbox” | Enable user namespaces first. If impossible, `BAHCE_KUMSUZ=1`; read [SECURITY.md](../SECURITY.md) for what it means |
-| `kapısı kullanımda` | Port in use. Change `BAHCE_OKUR` or `BAHCE_MASA` |
+| `port … is in use` | Change `BAHCE_OKUR` or `BAHCE_MASA` |

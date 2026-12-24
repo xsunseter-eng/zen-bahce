@@ -1,20 +1,20 @@
-# Üçüncü taraf yazılımlar
+# Third-party software · Üçüncü taraf yazılımlar
 
-Paketler depoya konmaz, `npm install` ile gelir. Her biri kendi lisansıyla kullanılır.
+Packages are not stored in this repository; they come with `npm install`, each under its own licence. · Paketler depoya konmaz, `npm install` ile gelir; her biri kendi lisansıyla kullanılır.
 
-| Paket | İş | Lisans |
+| Package | Job | Licence |
 |---|---|---|
-| CodeMirror 6, Lezer, codemirror-vim | Yazı masasının düzenleyicisi | MIT |
+| CodeMirror 6, Lezer, codemirror-vim | The desk's editor | MIT |
 | markdown-it, markdown-it-footnote | Markdown | MIT |
-| KaTeX | Formül | MIT |
-| highlight.js | Kod renklendirme | BSD-3-Clause |
-| libheif-js | iPhone fotoğraflarını (HEIC) çevirme | LGPL-3.0 |
-| esbuild | Derleme | MIT |
-| Schibsted Grotesk, Source Serif 4 (Fontsource) | Yazı tipleri | OFL-1.1 |
+| KaTeX | Formulas | MIT |
+| highlight.js | Code highlighting | BSD-3-Clause |
+| libheif-js | Converting iPhone photos (HEIC) | LGPL-3.0 |
+| esbuild | Build | MIT |
+| Schibsted Grotesk, Source Serif 4 (Fontsource) | Typefaces | OFL-1.1 |
 
-## Depodaki dosyaların içinde bulunan
+## Included inside files of this repository
 
-`ornek/figurler/gunes-duzenegi/index.html`, [anatomy](https://github.com/wheresryan22/anatomy) takımının çalışma kodunu içerir:
+`ornek/figurler/orrery/index.html` and `ornek/tr/figurler/gunes-duzenegi/index.html` contain runtime code of the [anatomy](https://github.com/wheresryan22/anatomy) kit:
 
 ```text
 MIT License

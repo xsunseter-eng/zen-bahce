@@ -4,6 +4,7 @@ import dipnot from "markdown-it-footnote";
 import katex from "katex";
 import hljs from "highlight.js/lib/common";
 import { notlariSil, slugYap } from "./metin.mjs";
+import { _, anahtar } from "./dil.mjs";
 import { grafik } from "./grafik.mjs";
 
 export const kac = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -42,16 +43,16 @@ function matematik(md) {
   md.renderer.rules.formul_blok = (t, i) => `<div class="formul">${formul(t[i].content, true)}</div>\n`;
 }
 
-const BOY = { "küçük": "kucuk", tam: "tam" };
+const BOY = { "küçük": "kucuk", small: "kucuk", tam: "tam", full: "tam" };
 /** Medya adı ölçüsünü taşır: kayik-1a2b3c4d-1600x1200.webp */
 function medya(ne, ad, boy, kok) {
   const u = `${kok}/medya/${encodeURIComponent(ne)}`, uz = /\.(\w+)$/.exec(ne)?.[1].toLowerCase() ?? "", o = /-(\d+)x(\d+)\.\w+$/.exec(ne);
-  const en = o ? ` width="${o[1]}" height="${o[2]}"` : "", alt = ad ? `<span class="altyazi">${kac(ad)}</span>` : "", s = BOY[boy?.toLocaleLowerCase("tr")];
+  const en = o ? ` width="${o[1]}" height="${o[2]}"` : "", alt = ad ? `<span class="altyazi">${kac(ad)}</span>` : "", s = BOY[boy && anahtar(boy)];
   const sar = (ic, t) => `<span class="figur ${t}${s ? ` boy-${s}` : ""}"${o ? ` style="--oran:${(o[1] / o[2]).toFixed(3)}"` : ""}>${ic}${alt}</span>`;
   if (/^(mp4|webm|mov|m4v)$/.test(uz)) return sar(`<video src="${u}"${en} controls playsinline preload="metadata" aria-label="${kac(ad || ne)}"></video>`, "video");
   if (/^(mp3|m4a|ogg|opus|wav|flac)$/.test(uz)) return sar(`<audio src="${u}" controls preload="metadata" aria-label="${kac(ad || ne)}"></audio>`, "ses");
   if (/^(png|jpe?g|webp|gif|avif|svg)$/.test(uz)) return sar(`<img src="${u}" alt="${kac(ad)}"${en} loading="lazy" decoding="async">`, "foto");
-  return `<a class="dosya" href="${u}">${kac(ad || ne)} (${kac(uz.toUpperCase() || "dosya")})</a>`;
+  return `<a class="dosya" href="${u}">${kac(ad || ne)} (${kac(uz.toUpperCase() || _`file`)})</a>`;
 }
 
 function koseli(md) {
@@ -65,11 +66,11 @@ function koseli(md) {
   md.renderer.rules.bag = (t, i, o, env) => {
     const [hedef, ad] = t[i].content.split("|"), slug = slugYap(hedef), y = env.cozumle?.(slug);
     return y ? `<a class="ic-bag" href="${env.kok ?? ""}/${slug}">${kac(ad || y)}</a>`
-      : `<span class="ekilmemis" title="Bu yazı henüz yok">${kac(ad || hedef)}</span>`;
+      : `<span class="ekilmemis" title="${_`Not written yet`}">${kac(ad || hedef)}</span>`;
   };
   md.renderer.rules.gomme = (t, i, o, env) => {
     const [ne, ad = "", boy] = t[i].content.split("|").map((x) => x.trim()), kok = env.kok ?? "";
-    const f = /^figur:([a-z0-9-]+)$/.exec(ne);
+    const f = /^figure?:([a-z0-9-]+)$/.exec(ne);
     if (f) {
       const h = Math.min(1400, Math.max(160, Number(boy) || 560));
       return `<span class="figur" role="figure" aria-label="${kac(ad || f[1])}"><iframe src="${kok}/figur/${f[1]}/" title="${kac(ad || f[1])}" height="${h}" loading="lazy" sandbox="allow-scripts"></iframe>${ad ? `<span class="altyazi">${kac(ad)}</span>` : ""}</span>`;
@@ -82,9 +83,9 @@ const md = new MarkdownIt({ html: true, linkify: true, typographer: true, quotes
   highlight: (kod, dil) => { try { return dil && hljs.getLanguage(dil) ? hljs.highlight(kod, { language: dil }).value : ""; } catch { return ""; } } })
   .use(dipnot).use(matematik).use(koseli);
 const fence = md.renderer.rules.fence;
-md.renderer.rules.fence = (t, i, o, e, r) => (t[i].info.trim() === "grafik" ? grafik(t[i].content, { tek: e.tek }) : fence(t, i, o, e, r));
+md.renderer.rules.fence = (t, i, o, e, r) => (t[i].info.trim() === "grafik" || t[i].info.trim() === "chart" ? grafik(t[i].content, { tek: e.tek }) : fence(t, i, o, e, r));
 // Tek paragrafta art arda konan fotoğraflar yan yana sıra olur.
-md.core.ruler.push("galeri", (s) => { s.tokens.forEach((t, i) => { if (t.type !== "inline" || s.tokens[i - 1]?.type !== "paragraph_open") return; const c = t.children.filter((x) => x.type !== "softbreak" && (x.content || x.type !== "text")); if (c.length && c.every((x) => x.type === "gomme")) { const g = c.length > 1 && c.every((x) => !x.content.startsWith("figur:")); for (const j of [i - 1, i + 1]) s.tokens[j].tag = "div"; s.tokens[i - 1].attrSet("class", g ? "galeri" : "gomulu"); t.children = c; } }); });
+md.core.ruler.push("galeri", (s) => { s.tokens.forEach((t, i) => { if (t.type !== "inline" || s.tokens[i - 1]?.type !== "paragraph_open") return; const c = t.children.filter((x) => x.type !== "softbreak" && (x.content || x.type !== "text")); if (c.length && c.every((x) => x.type === "gomme")) { const g = c.length > 1 && c.every((x) => !/^figure?:/.test(x.content)); for (const j of [i - 1, i + 1]) s.tokens[j].tag = "div"; s.tokens[i - 1].attrSet("class", g ? "galeri" : "gomulu"); t.children = c; } }); });
 md.renderer.rules.heading_open = (t, i, o, e, r) => {
   const ad = slugYap(t[i + 1].children.filter((c) => c.content).map((c) => c.content).join(""));
   const g = (e.basliklar ??= new Map()), n = g.get(ad) ?? 0; g.set(ad, n + 1);

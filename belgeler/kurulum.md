@@ -1,6 +1,6 @@
 # Kurulum
 
-[English](kurulum.en.md)
+[English](installation.md)
 
 Sıfırdan çalışan bir bahçeye, sonra kendi sunucuna ve internete. Her adım kendi başına yeter; ilk bölümde durabilirsin.
 
@@ -11,7 +11,7 @@ Sıfırdan çalışan bir bahçeye, sonra kendi sunucuna ve internete. Her adım
 | Node.js 22.13 ya da yenisi | Sunucu, derleme, SQLite okuma | Evet |
 | git | Depoyu almak; içeriğinin kendi geçmişini tutmak | Evet |
 | Bir kodlama ajanı | Notlarını ve sayfa tariflerini işlemek | Yazmak için hayır, doğal dille tasarım için evet |
-| Chromium ya da Chrome | Ajanın yaptığı figüre bakabilmesi (`./bahce bak`) | Önerilir |
+| Chromium ya da Chrome | Ajanın yaptığı figüre bakabilmesi (`./bahce view`) | Önerilir |
 | `pdftotext` (poppler) | `kaynaklar/` içindeki PDF'lerin okunması | İsteğe bağlı |
 
 Linux'ta geliştirildi ve denendi. macOS'ta çalışması beklenir ama denenmedi. Windows'ta WSL kullan, o da denenmedi; `./bahce` bir kabuk betiğidir.
@@ -22,7 +22,8 @@ Linux'ta geliştirildi ve denendi. macOS'ta çalışması beklenir ama denenmedi
 git clone https://github.com/xsunseter-eng/zen-bahce.git
 cd zen-bahce
 npm install
-npm run ornek     # isteğe bağlı: altı yazı, üç figür ve notlu bir taslak
+cp .env.example .env    # içinde BAHCE_DIL=tr yap: bahçe Türkçe başlar
+npm run sample     # isteğe bağlı: altı yazı, üç figür ve notlu bir taslak
 npm start
 ```
 
@@ -31,7 +32,9 @@ npm start
 | `http://127.0.0.1:8793` | Yazı masası, yalnız sen |
 | `http://127.0.0.1:8791` | Bahçe, okurun gördüğü |
 
-Durdurmak için `Ctrl+C`. `npm run ornek` var olan hiçbir dosyanın üstüne yazmaz. Örnekleri sonra silmek istersen yazıları masadan sil; dosyalar `icerik/cop/` klasörüne taşınır.
+Dili sonradan da değiştirebilirsin: `npm run language -- tr`.
+
+Durdurmak için `Ctrl+C`. `npm run sample` var olan hiçbir dosyanın üstüne yazmaz. Örnekleri sonra silmek istersen yazıları masadan sil; dosyalar `icerik/cop/` klasörüne taşınır.
 
 ## 3. Bahçeyi kendinin yap
 
@@ -43,11 +46,7 @@ Masada `Ctrl+Shift+O` ile **Site** tarifini aç ve Kimlik bölümünü değişti
 
 ## 4. Ajanı bağla
 
-```bash
-cp .env.example .env
-```
-
-`.env` içinde tek satır yeter:
+`.env` dosyasında tek satır yeter (dosya yoksa: `cp .env.example .env`):
 
 ```bash
 BAHCE_AJAN=claude      # ya da codex, gemini, opencode, cursor, t3
@@ -56,11 +55,11 @@ BAHCE_AJAN=claude      # ya da codex, gemini, opencode, cursor, t3
 Sonra bağlantıyı sına ve sunucuyu yeniden başlat:
 
 ```bash
-npm run ajan
+npm run agent
 npm start
 ```
 
-`npm run ajan` hiçbir şeyi değiştirmez; ajandan yalnız durumu okumasını ister. Araç başına ayrıntı [ajanlar.md](ajanlar.md) dosyasındadır. Bağlamak istemezsen boş bırak: ajanını bu klasörde kendin açıp “açık notları yap” demen de yeter.
+`npm run agent` hiçbir şeyi değiştirmez; ajandan yalnız durumu okumasını ister. Araç başına ayrıntı [ajanlar.md](ajanlar.md) dosyasındadır. Bağlamak istemezsen boş bırak: ajanını bu klasörde kendin açıp “açık notları yap” demen de yeter.
 
 ## 5. Kendi içeriğin nerede?
 
@@ -164,7 +163,7 @@ Yazıların, tariflerin ve sayfa kodun değişmez. `tohum/` yalnız eksik sayfal
 | Ajan “izin gerekiyor” deyip duruyor | [ajanlar.md](ajanlar.md) içindeki izin bölümü |
 | `Yazı masası yalnız sahibine açık` | Uzaktan geliyorsun; 7. bölüm |
 | `Bilinmeyen adres` (421) | Kullandığın adı `BAHCE_HOSTLAR`a ekle |
-| `Görüntü alınamadı` | Chromium yok ya da adı farklı: `BAHCE_CHROMIUM=google-chrome` |
+| `Could not take the picture` | Chromium yok ya da adı farklı: `BAHCE_CHROMIUM=google-chrome` |
 | Sunucuda Chromium “No usable sandbox” diyor | Önce kullanıcı ad alanlarını aç. Olmuyorsa `BAHCE_KUMSUZ=1`; ne anlama geldiği [GUVENLIK.md](../GUVENLIK.md) içinde |
 | `T3 sohbeti bağlanmamış` | `veri/t3_config.json` yok; [ajanlar.md](ajanlar.md#t3-code) |
 | `kapısı kullanımda` | `BAHCE_OKUR` ya da `BAHCE_MASA` ile değiştir |

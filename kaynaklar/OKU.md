@@ -1,1 +1,1 @@
-Buraya ders notu, PDF, CSV, JSON ya da SQLite dosyası koy. Bahçıvan `./bahce kaynak ara …` ile okur; dosyalar git'e girmez.
+Put lecture notes, PDF, CSV, JSON or SQLite files here. The Gardener reads them with `./bahce source search …`; the files never enter git. · Buraya ders notu, PDF, CSV, JSON ya da SQLite dosyası koy; dosyalar git'e girmez.

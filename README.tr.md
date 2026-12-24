@@ -11,10 +11,10 @@ Sen anlatırsın, ajanın kodunu yazar, karar yine senin olur.</p>
 
 <p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
-<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
+<p align="center"><img src="belgeler/gorsel/tr/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
 
 <p align="center">
-<a href="#beş-dakikada-kur">Kur</a> · <a href="#nasıl-çalışır">Nasıl çalışır</a> · <a href="#ajanını-seç">Ajanını seç</a> · <a href="#her-şeyi-düzenle">Düzenle</a> · <a href="PROMPT.md">Hazır komutlar</a> · <a href="#pdf-rehberler">PDF rehberler</a>
+<a href="#beş-dakikada-kur">Kur</a> · <a href="#nasıl-çalışır">Nasıl çalışır</a> · <a href="#ajanını-seç">Ajanını seç</a> · <a href="#her-şeyi-düzenle">Düzenle</a> · <a href="PROMPT.tr.md">Hazır komutlar</a> · <a href="#pdf-rehberler">PDF rehberler</a>
 </p>
 
 ---
@@ -35,8 +35,8 @@ Cümleyi değiştirirsin, sayfa değişir.
 | **Tarifler** | Menü, ana sayfa, renkler dahil her görünüş düz Türkçe bir dosyadır. Kod ondan derlenir. |
 
 <table><tr>
-<td width="50%"><img src="belgeler/gorsel/m-defter.jpg" alt="Yazı masası: başlık, formül ve yazarken çizilen grafik"><br><sub>Yazı masası. Ekranda yalnız metnin var.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/m-oneri1.jpg" alt="Notun altında canlı duran grafik önerisi, Kabul et ve Reddet düğmeleri"><br><sub>Öneri notun altında canlı durur. Kabul et ya da nedenini yazıp reddet.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/tr/m-defter.jpg" alt="Yazı masası: başlık, formül ve yazarken çizilen grafik"><br><sub>Yazı masası. Ekranda yalnız metnin var.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/tr/m-oneri1.jpg" alt="Notun altında canlı duran grafik önerisi, Kabul et ve Reddet düğmeleri"><br><sub>Öneri notun altında canlı durur. Kabul et ya da nedenini yazıp reddet.</sub></td>
 </tr></table>
 
 ## Beş dakikada kur
@@ -47,7 +47,8 @@ Node.js 22.13+ ve git yeter. Yazmak ve yayınlamak için ajan gerekmez.
 git clone https://github.com/xsunseter-eng/zen-bahce.git
 cd zen-bahce
 npm install
-npm run ornek     # isteğe bağlı örnek bahçe
+cp .env.example .env    # içinde BAHCE_DIL=tr yap
+npm run sample          # isteğe bağlı örnek bahçe
 npm start
 ```
 
@@ -57,16 +58,26 @@ npm start
 Durdurmak için `Ctrl+C`. Sonra ajanını ikinci bir uçbirimde bağla ve `npm start`ı yeniden başlat; `.env` açılışta okunur:
 
 ```bash
-cp .env.example .env    # içinde BAHCE_AJAN=claude (ya da codex, gemini, opencode, cursor)
-npm run ajan            # bağlantıyı sınar, hiçbir şeyi değiştirmez
+# .env içinde BAHCE_AJAN=claude (ya da codex, gemini, opencode, cursor)
+npm run agent           # bağlantıyı sınar, hiçbir şeyi değiştirmez
 ```
 
 **İlk deneme:** masada `Ctrl+O` ile örnek taslak *Roket Neden Basamaklı*'yı aç. İçinde üç not bekliyor. `Ctrl+Enter` onları ajanına gönderir, `Ctrl+J` gelen öneriye götürür. Tasarım için `Ctrl+Shift+O` ile *Ana sayfa* tarifini aç, bir cümleyi değiştir, yine `Ctrl+Enter`.
 
-Kurulumu da ajanına yaptırabilirsin: [PROMPT.md](PROMPT.md) içindeki ilk komutu yapıştır. Sunucu, Tailscale, Cloudflare tüneli, güncelleme ve sorun giderme [kurulum belgesinde](belgeler/kurulum.md).
+Kurulumu da ajanına yaptırabilirsin: [PROMPT.tr.md](PROMPT.tr.md) içindeki ilk komutu yapıştır. Sunucu, Tailscale, Cloudflare tüneli, güncelleme ve sorun giderme [kurulum belgesinde](belgeler/kurulum.md).
 
 > [!WARNING]
 > İnternete yalnız okur kapısını (8791) aç. Masa (8793) yazma yetkilidir, tünele hiçbir zaman bağlanmaz. Ayrıntı: [GUVENLIK.md](GUVENLIK.md).
+
+### Dil
+
+Bahçenin ana dili İngilizce, ikinci dili Türkçedir. Türkçe için ilk çalıştırmadan önce `.env` içinde `BAHCE_DIL=tr` yaz ya da istediğin zaman değiştir:
+
+```bash
+npm run language -- tr
+```
+
+Masa, tarihler, sayı biçimi ve beslemeler değişir. Dokunmadığın başlangıç sayfaları da Türkçeye geçer; kendi tasarladıklarının yazısı kalır.
 
 ## Nasıl çalışır?
 
@@ -95,8 +106,8 @@ flowchart LR
 **Tasarlarken** tarifteki cümleyi değiştirirsin ya da sohbette söylersin. Sonuç hemen yayına girmez, **aday** olur: eski ve yeni hali aynı ekranda değiştirerek bakar, sonra karar verirsin.
 
 <table><tr>
-<td width="50%"><img src="belgeler/gorsel/m-tarif.jpg" alt="Site tarifi: kimlik, duygu ve renkler düz Türkçe yazılmış"><br><sub>Sitenin kaynağı: düz Türkçe bir tarif.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/m-aday2.jpg" alt="Son yazıların kartlı hali, üstte Şimdiki ve Aday düğmeleri"><br><sub>“Son yazılar kart olsun” dedikten sonra gelen aday.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/tr/m-tarif.jpg" alt="Site tarifi: kimlik, duygu ve renkler düz Türkçe yazılmış"><br><sub>Sitenin kaynağı: düz Türkçe bir tarif.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/tr/m-aday2.jpg" alt="Son yazıların kartlı hali, üstte Şimdiki ve Aday düğmeleri"><br><sub>“Son yazılar kart olsun” dedikten sonra gelen aday.</sub></td>
 </tr></table>
 
 ### Küçük istek neden bütün siteyi bozmuyor?
@@ -135,15 +146,15 @@ Her aracın kuralları nereden okuduğu, dar izin dosyaları ve hangi bağlantı
 
 Bunlar gerçek denemelerin sonucu. Sonuncusu:
 
-<p align="center"><img src="belgeler/gorsel/a-zaman.jpg" width="640" alt="Zaman sayfası: yazılar yıllara göre dikey bir çizgide"></p>
+<p align="center"><img src="belgeler/gorsel/tr/a-zaman.jpg" width="640" alt="Zaman sayfası: yazılar yıllara göre dikey bir çizgide"></p>
 
 Renk değişkenleri, menü ayarı, şablon dili ve elle kod yazma yolu: [duzenleme.md](belgeler/duzenleme.md).
 
 ## Yazının içinde
 
 <table><tr>
-<td width="50%"><img src="belgeler/gorsel/kanat.gif" alt="Kanat akışı figürü: açı arttıkça üstteki hava hızlanıyor"><br><sub>Etkileşimli figür. Çizgiler elle çizilmedi, akış hesaplanıyor.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/g1.jpg" alt="Kuram ile gerçek kanadın karşılaştırıldığı grafik"><br><sub>Grafik düz metinden çıkar; renk, eksen ve veri tablosu kendiliğinden gelir.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/tr/kanat.gif" alt="Kanat akışı figürü: açı arttıkça üstteki hava hızlanıyor"><br><sub>Etkileşimli figür. Çizgiler elle çizilmedi, akış hesaplanıyor.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/tr/g1.jpg" alt="Kuram ile gerçek kanadın karşılaştırıldığı grafik"><br><sub>Grafik düz metinden çıkar; renk, eksen ve veri tablosu kendiliğinden gelir.</sub></td>
 </tr></table>
 
 ````text
@@ -163,7 +174,7 @@ Fotoğraf, video, iPhone HEIC dosyaları, KaTeX formülleri, dipnotlar ve `[[yaz
 
 Aşağıdaki Güneş düzeneği, [anatomy](https://github.com/wheresryan22/anatomy) adlı ayrı bir çizim becerisiyle yapıldı. **Bu proje ona bağlı değildir.** Depoya konmadı, kurman gerekmez; ajanın düz SVG ve canvas ile de çizer, yukarıdaki kanat figürü öyle yapıldı. anatomy, bir takımın nasıl bağlandığını gösteren örnektir.
 
-<p align="center"><img src="belgeler/gorsel/f-gunes-varsayilan.jpg" width="620" alt="Kollu Güneş düzeneği: gezegenler gerçek sürelerle dönüyor"></p>
+<p align="center"><img src="belgeler/gorsel/tr/f-gunes-varsayilan.jpg" width="620" alt="Kollu Güneş düzeneği: gezegenler gerçek sürelerle dönüyor"></p>
 
 three.js, D3, p5.js ya da kendi takımını bağlamak, anatomy'yi kurmak veya tümüyle çıkarmak: [TAKIMLAR.md](TAKIMLAR.md).
 
@@ -171,9 +182,9 @@ three.js, D3, p5.js ya da kendi takımını bağlamak, anatomy'yi kurmak veya t�
 
 | Rehber | İçinde |
 |---|---|
-| 📘 [Resimli rehber](belgeler/pdf/1-resimli-rehber.pdf) | Masa, Bahçıvan, figürler ve sekiz kıyafet, bol görselle |
-| 📗 [Kurulum ve ajanlar](belgeler/pdf/2-kurulum-ve-ajanlar.pdf) | Kurulum, sunucu, güvenlik, her ajan aracı |
-| 📙 [Düzenleme ve çizim takımları](belgeler/pdf/3-duzenleme-ve-takimlar.pdf) | Tarifler, renkler, menü, anatomy ve kendi takımın, hazır komutlar |
+| 📘 [Resimli rehber](belgeler/pdf/tr/1-resimli-rehber.pdf) | Masa, Bahçıvan, figürler ve sekiz kıyafet, bol görselle |
+| 📗 [Kurulum ve ajanlar](belgeler/pdf/tr/2-kurulum-ve-ajanlar.pdf) | Kurulum, sunucu, güvenlik, her ajan aracı |
+| 📙 [Düzenleme ve çizim takımları](belgeler/pdf/tr/3-duzenleme-ve-takimlar.pdf) | Tarifler, renkler, menü, anatomy ve kendi takımın, hazır komutlar |
 
 ## Sana göre mi?
 
@@ -187,7 +198,8 @@ three.js, D3, p5.js ya da kendi takımını bağlamak, anatomy'yi kurmak veya t�
 
 ## Sınırlar
 
-- Arayüz ve hazır sayfalar Türkçedir. Sayfa metinlerini ajanına çevirtebilirsin; masanın dili kodun içindedir.
+- Dil değiştirmek yazılarını ve kendi tasarladığın sayfaları çevirmez.
+- `./bahce` komutunun çıktısı ve `AGENTS.md` İngilizcedir; ajan seninle yine Türkçe konuşur.
 - Defter hücrelerinde kod çalışmaz, yalnız gösterilir. Yorum ve webmention yoktur.
 - Yazı türleri (ders, hobi, not) motorda sabittir. Yeni bölüm için etiket kullan.
 - Linux'ta geliştirildi ve denendi. macOS ve WSL denenmedi; Windows'ta doğrudan çalışmaz.
@@ -202,4 +214,4 @@ Fikir, zevk ve kararlar deponun sahibinin. Kodun, örnek yazıların ve bu belge
 
 ## Katkı ve lisans
 
-En çok işe yarayacaklar: farklı ajanlarla gerçek denemeler, macOS ve WSL denemeleri, İngilizce arayüz. [CONTRIBUTING.md](CONTRIBUTING.md#türkçe) ile başla; motorun haritası [GELISTIRME.md](GELISTIRME.md) içinde. Değişiklikler: [CHANGELOG.md](CHANGELOG.md). Kod [MIT](LICENSE) lisanslıdır; kullanılan paketler [UCUNCU_TARAF.md](UCUNCU_TARAF.md) içindedir.
+En çok işe yarayacaklar: farklı ajanlarla gerçek denemeler, macOS ve WSL denemeleri, gerçek telefonda bakış. [CONTRIBUTING.md](CONTRIBUTING.md#türkçe) ile başla; motorun haritası [GELISTIRME.md](GELISTIRME.md) içinde. Değişiklikler: [CHANGELOG.md](CHANGELOG.md). Kod [MIT](LICENSE) lisanslıdır; kullanılan paketler [UCUNCU_TARAF.md](UCUNCU_TARAF.md) içindedir.

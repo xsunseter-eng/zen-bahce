@@ -1,5 +1,7 @@
 # Çizim takımları: anatomy yalnız bir örnek
 
+[English](KITS.md)
+
 Etkileşimli figürler bir kütüphaneye bağlı **değildir**. Bir figür, tek bir HTML dosyasıdır; onu neyin ürettiği seni ilgilendirir, bahçeyi ilgilendirmez.
 
 Bu depodaki [anatomy](https://github.com/wheresryan22/anatomy) desteği bunun nasıl yapılacağını gösteren bir örnektir. Anatomy bu projenin parçası değildir, depoya konmamıştır, kurman gerekmez. Başkasının MIT lisanslı çalışmasıdır.
@@ -12,9 +14,9 @@ Bu depodaki [anatomy](https://github.com/wheresryan22/anatomy) desteği bunun na
 | `dalga-girisimi` | Takımsız: canvas ve SVG, 4 KB |
 | `gunes-duzenegi` | anatomy ile; kaynağı `kaynak.mjs`, çıktısı 88 KB |
 
-![Takımsız yazılmış kanat akışı figürü](belgeler/gorsel/kanat.gif)
+![Takımsız yazılmış kanat akışı figürü](belgeler/gorsel/tr/kanat.gif)
 
-![anatomy ile yapılmış Güneş düzeneği](belgeler/gorsel/f-gunes-varsayilan.jpg)
+![anatomy ile yapılmış Güneş düzeneği](belgeler/gorsel/tr/f-gunes-varsayilan.jpg)
 
 ## Bir figürün uyması gerekenler
 
@@ -27,7 +29,7 @@ Hangi takımı seçersen seç, çıktı şunları sağlamalıdır:
 - Hareket varsa `prefers-reduced-motion` desteklenir.
 - 342 piksel genişlikte taşmaz, klavyeyle kullanılır.
 
-`./bahce denet figur:<ad>` bunların ölçülebilenlerini kontrol eder.
+`./bahce check figur:<ad>` bunların ölçülebilenlerini kontrol eder.
 
 ## anatomy'yi kurmak (isteğe bağlı)
 
@@ -80,7 +82,7 @@ let seri = renk("seri-1");
 addEventListener("kiyafet", () => { seri = renk("seri-1"); ciz(); });
 ```
 
-**5. Dene:** `./bahce bak figur:<ad>`, `--kiyafet gece`, `--ekran telefon`.
+**5. Dene:** `./bahce view figur:<ad>`, `--look night`, `--screen phone`.
 
 | Takım | Ne zaman | Dikkat |
 |---|---|---|

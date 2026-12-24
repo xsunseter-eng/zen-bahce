@@ -12,7 +12,7 @@ body:
     attributes:
       label: What worked? · Ne çalıştı?
       options:
-        - label: "`npm run ajan` connected · bağlandı"
+        - label: "`npm run agent` connected · bağlandı"
         - label: "A note became a proposal · Bir not öneriye dönüştü"
         - label: "A recipe change became a page candidate · Bir tarif değişikliği sayfa adayı oldu"
         - label: "A new figure · Yeni bir figür"

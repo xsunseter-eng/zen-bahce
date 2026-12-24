@@ -1,4 +1,4 @@
-# Gemini CLI için izinler: Bahçıvan yalnız kendi aracını sormadan çalıştırır.
+# Gemini CLI permissions: the Gardener runs only its own tool without asking.
 [[rule]]
 toolName = "run_shell_command"
 commandPrefix = ["./bahce", "node veri/atolye/", "ls", "grep"]

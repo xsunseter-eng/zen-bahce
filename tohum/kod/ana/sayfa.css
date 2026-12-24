@@ -46,4 +46,4 @@
 
 [data-kiyafet="2006"] .bahce { --kum: var(--su) }
 [data-kiyafet="2006"] .yan { background: var(--kod); border: 1px solid var(--cizgi); border-radius: var(--kose); padding: 1rem 1.2rem }
-[data-kiyafet="pencere-95"] .bahce { --kum: var(--masa); --ad-rengi: var(--kab-acik) }
+[data-kiyafet="window-95"] .bahce { --kum: var(--masa); --ad-rengi: var(--kab-acik) }

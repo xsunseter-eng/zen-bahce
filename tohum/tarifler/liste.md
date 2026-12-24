@@ -1,3 +1,3 @@
-# Liste sayfaları
+# List pages
 
-Dersler, Hobiler, Notlar, Arşiv, etiket ve dizi sayfaları aynı görünür: tek dar sütun, büyük başlık, altında ana sayfadakiyle aynı yazı satırları. Boşsa tek cümleyle söyler.
+Lessons, Hobbies, Notes, Archive, tag and series pages all look the same: one narrow column, a large heading, and below it the same post rows as on the home page. When empty, one sentence says so.

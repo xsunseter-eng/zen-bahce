@@ -4,7 +4,14 @@ Notable changes, newest first. Nothing has been tagged yet.
 
 ## Unreleased
 
+### Changed
+- **English is now the main language**, Turkish the second. The desk, starter pages, sample garden, dates, feeds, agent rules and documents exist in both.
+- Existing gardens stay Turkish. `npm run language -- en` or `tr` switches a garden; `BAHCE_DIL` sets the language of a new one.
+- `./bahce` has English command, option and target names, and its output is English. The Turkish names still work.
+- Look ids in the starter pages are English (`night`, `newspaper`…). Your own pages are not changed.
+
 ### Added
+- Note types, chart words, figure links and photo sizes in English, next to the Turkish ones.
 - English README as the front page (Turkish: `README.tr.md`), English installation guide, contributing and security pages, issue forms.
 - Setup steps for T3 Code, which were missing from the documentation.
 

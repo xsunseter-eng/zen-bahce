@@ -6,10 +6,10 @@ export function ayristir(s) {
     const ust = yigin.at(-1); if (m.index > p) ust.cocuk.push(s.slice(p, m.index)); p = m.index + m[0].length;
     if (m[1]) ust.cocuk.push({ tip: "ham", ad: m[1] });
     else if (!m[2]) ust.cocuk.push({ tip: "yaz", ad: m[3] });
-    else if (m[2] === "/") { if (ust.ad !== m[3]) throw new Error(`{{/${m[3]}}} beklenmiyordu${ust.ad ? `; açık bölüm: ${ust.ad}` : ""}`); yigin.pop(); }
+    else if (m[2] === "/") { if (ust.ad !== m[3]) throw new Error(`unexpected {{/${m[3]}}}${ust.ad ? `; open section: ${ust.ad}` : ""}`); yigin.pop(); }
     else { const d = { tip: m[2], ad: m[3], ilk: m[4] && Number(m[4]), cocuk: [] }; ust.cocuk.push(d); yigin.push(d); }
   }
-  if (yigin.length > 1) throw new Error(`Kapanmamış bölüm: {{#${yigin.at(-1).ad}}}`);
+  if (yigin.length > 1) throw new Error(`Unclosed section: {{#${yigin.at(-1).ad}}}`);
   kok.cocuk.push(s.slice(p)); return kok;
 }
 export function doldur(sablon, veri, siki = false) {
@@ -17,7 +17,7 @@ export function doldur(sablon, veri, siki = false) {
     if (ad === ".") return y.at(-1);
     const [ilk, ...k] = ad.split(".");
     for (let i = y.length - 1; i >= 0; i--) if (y[i] !== null && typeof y[i] === "object" && Object.hasOwn(y[i], ilk)) return k.reduce((v, a) => (v !== null && typeof v === "object" && Object.hasOwn(v, a) ? v[a] : undefined), y[i][ilk]);
-    if (siki) throw new Error(`Bilinmeyen alan: {{${ad}}}`); return undefined;
+    if (siki) throw new Error(`Unknown field: {{${ad}}}`); return undefined;
   };
   const bos = (v) => v === undefined || v === null || v === false || v === "" || v === 0 || (Array.isArray(v) && !v.length);
   const yaz = (d, y) => d.cocuk.map((c) => {

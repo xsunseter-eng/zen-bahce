@@ -2,15 +2,20 @@
   "name": "zen-bahce",
   "version": "0.1.0",
   "private": true,
-  "description": "Doğal dille yazılan, doğal dille tasarlanan kişisel blog. Kodunu ajanın yazar, kararı sen verirsin.",
+  "description": "A personal blog you write, and design, in plain sentences. Your coding agent writes the code, you make the call.",
   "license": "MIT",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
     "start": "node build.mjs && node --env-file-if-exists=.env dist/server.mjs",
-    "ornek": "node araclar/ornek.mjs",
-    "ajan": "node --env-file-if-exists=.env araclar/ajan-dene.mjs",
+    "sample": "node --env-file-if-exists=.env araclar/ornek.mjs",
+    "ornek": "npm run -s sample",
+    "agent": "node --env-file-if-exists=.env araclar/ajan-dene.mjs",
+    "language": "node --env-file-if-exists=.env araclar/dil.mjs",
+    "ajan": "npm run -s agent",
     "pdf": "node araclar/pdf.mjs",
     "test": "node build.mjs && node --test test/*.test.mjs"
   },

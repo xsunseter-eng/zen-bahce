@@ -1,13 +1,14 @@
 {
+  "dil": "en",
   "ad": "Zen Bahçe",
-  "altbaslik": "Dersler, hobiler ve aradaki her şey.",
-  "yazar": "Bahçe Sahibi",
+  "altbaslik": "Lessons, hobbies and everything in between.",
+  "yazar": "Garden Keeper",
   "komsular": [],
   "baglantilar": [],
   "bolumler": [
-    { "ad": "Dersler", "yol": "/dersler", "tur": "ders" },
-    { "ad": "Hobiler", "yol": "/hobiler", "tur": "hobi" },
-    { "ad": "Notlar", "yol": "/notlar", "tur": "not" },
-    { "ad": "Arşiv", "yol": "/arsiv" }
+    { "ad": "Lessons", "yol": "/lessons", "tur": "ders" },
+    { "ad": "Hobbies", "yol": "/hobbies", "tur": "hobi" },
+    { "ad": "Notes", "yol": "/notes", "tur": "not" },
+    { "ad": "Archive", "yol": "/archive" }
   ]
 }

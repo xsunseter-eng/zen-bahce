@@ -11,9 +11,9 @@ test("her hazır ajan iletiyi bozmadan, bahçenin kökünde alır", async () => 
   }
 });
 test("ayarsız, bilinmeyen, eksik ve çöken ajan anlaşılır hata verir; özel komut çalışır", async () => {
-  assert.throws(() => ajanKomutu({}), /Bağlı ajan yok/); assert.throws(() => ajanKomutu({ BAHCE_AJAN: "x" }), /Bilinmeyen/); assert.throws(() => ajanKomutu({ BAHCE_AJAN_KOMUT: "ls" }), /JSON/);
-  await assert.rejects(ajanaVer(kok(), { PATH: "", BAHCE_AJAN: "codex" }, "m"), /bulunamadı: codex/);
-  await assert.rejects(ajanaVer(kok(), { ...process.env, BAHCE_AJAN_KOMUT: '["sh","-c","exit 3"]' }, "m"), /kod 3/);
+  assert.throws(() => ajanKomutu({}), /No agent is connected/); assert.throws(() => ajanKomutu({ BAHCE_AJAN: "x" }), /Unknown agent/); assert.throws(() => ajanKomutu({ BAHCE_AJAN_KOMUT: "ls" }), /JSON/);
+  await assert.rejects(ajanaVer(kok(), { PATH: "", BAHCE_AJAN: "codex" }, "m"), /not found: codex/);
+  await assert.rejects(ajanaVer(kok(), { ...process.env, BAHCE_AJAN_KOMUT: '["sh","-c","exit 3"]' }, "m"), /code 3/);
   const k = kok(); await ajanaVer(k, { ...process.env, BAHCE_AJAN_KOMUT: '["sh","-c","cat > g.txt"]' }, "selam"); assert.equal(fs.readFileSync(`${k}/g.txt`, "utf8"), "selam");
 });
 test("ikinci ileti birincinin bitmesini bekler", async () => {

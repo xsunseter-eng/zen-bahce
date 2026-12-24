@@ -1,13 +1,13 @@
-# Yazı sayfası
+# Post page
 
-## Üst
-Dar tek sütun. Varsa ders dizisinin adı ve bölümü, altında büyük başlık, onun altında tarih, olgunluk ve kalıcı bağlantı küçük yazıyla. İkiden çok ara başlık varsa numaralı içindekiler.
+## Top
+One narrow column. The series name and part, if any; below it the large title; below that, in small type, the date, maturity and permalink. With more than two subheadings, a numbered table of contents.
 
-## Metin
-Serifli, rahat satır aralıklı. Ara başlıklar düz yazı tipinde ve öncesi ferah. Alıntı ince bir sol çizgiyle ve ikincil renkte.
+## Text
+Serif, with comfortable line spacing. Subheadings are in the sans typeface with room above them. Quotes have a thin line on the left and use the secondary colour.
 
-## Figür ve fotoğraf
-Geniş ekranda metin sütunundan iki yana taşar, altyazısı sütunda kalır. Yan yana konan fotoğraflar eşit yükseklikte bir sıra olur.
+## Figures and photos
+On a wide screen they reach out of the text column on both sides, while the caption stays in the column. Photos placed side by side form a row of equal height.
 
-## Alt
-Etiketler, dizide önceki ve sonraki yazı, bu yazıya bağlanan yazılar.
+## Bottom
+Tags, the previous and next post in the series, and the posts that link here.

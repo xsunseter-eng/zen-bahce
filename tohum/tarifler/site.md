@@ -1,40 +1,40 @@
 # Site
 
-Bütün sayfaların ortak görünüşü. Buradaki renkler figürlere de kendiliğinden geçer.
+The shared appearance of every page. The colours here also reach the figures by themselves.
 
-## Kimlik
-Sitenin adı Zen Bahçe. Alt başlığı: "Dersler, hobiler ve aradaki her şey." Yazarı Bahçe Sahibi. Komşu bahçe ve dış bağlantı henüz yok.
+## Identity
+The site is called Zen Bahçe. Tagline: "Lessons, hobbies and everything in between." The author is Garden Keeper. Its language is English. There are no neighbouring gardens or outside links yet.
 
-## Duygu
-Tırmıklanmış bir kuru bahçe: sakin, geniş, düz. Süs yok; gösterilecek şey yazının kendisi.
+## Feeling
+A raked dry garden: calm, wide, plain. No ornament; the writing itself is what there is to show.
 
-## Renkler
-Sekiz kıyafet var. Okur altbilgiden seçer; seçmezse cihazı koyu temadaysa Gece, değilse Kum gelir.
+## Colours
+There are eight looks. The reader picks one in the footer; otherwise Night is used when the device is in dark mode, and Sand when it is not.
 
-- **Kum** (varsayılan): soluk gri-yeşil kum zemin #dfe1dc, biraz açığı yüzey #eceeea, neredeyse siyah metin #20292b, vurgu ve bağlantılar yosun yeşili #3f6425.
-- **Gece**: çok koyu yeşilimsi siyah zemin #14191a, yüzey #1d2425, kırık beyaz metin #d8ddd8, vurgu açık yosun #a9c983.
-- **2006**: web 2.0 günlerine selam. Açık mavi gökyüzü, beyaz kâğıt, parlak mavi başlık şeridi, turuncu taşlar.
-- **Yıldızlı 98**: ilk kişisel sayfaların gecesi. Yıldızlı siyah gök, ortada lacivert tablo, kabartma çerçeve, sarı başlık, camgöbeği bağlantı, altta "yapım aşamasında" şeridi. Yazı tipi o günlerin varsayılanı Times.
-- **Terminal**: siyah ekranda yeşil fosfor, eş aralıklı yazı, hafif tarama çizgileri. Başlıkların önünde > işareti, bağlantılar köşeli ayraç içinde.
-- **Pencere 95**: camgöbeği masaüstü, gri kabartma pencere, lacivert başlık çubuğu ve sağında üç düğme. Menü gerçek bir menü çubuğu gibi durur.
-- **Gazete**: krem kâğıt, ortalanmış büyük serifli ad, çift çizgi, iki sütun haber düzeni, yazının ilk harfi büyük. Renk yalnız koyu kırmızı.
-- **Şeker 2002**: lila-pembe gökyüzü, yuvarlak beyaz baloncuklar, noktalı pembe çerçeve, hap biçimli menü.
+- **Sand** (default): pale grey-green sand ground #dfe1dc, a slightly lighter surface #eceeea, almost black text #20292b, moss green accent and links #3f6425.
+- **Night**: very dark greenish black ground #14191a, surface #1d2425, off-white text #d8ddd8, light moss accent #a9c983.
+- **2006**: a nod to the web 2.0 days. Light blue sky, white paper, a glossy blue header, orange stones.
+- **Starry 98**: a night of the first personal pages. Starry black sky, a navy table in the middle, bevelled frames, yellow headings, cyan links, an "under construction" strip at the bottom. The typeface is that era's default, Times.
+- **Terminal**: green phosphor on a black screen, monospaced type, faint scan lines. A > before headings, links in square brackets.
+- **Window 95**: teal desktop, a grey bevelled window, a navy title bar with three buttons on its right. The menu sits like a real menu bar.
+- **Newspaper**: cream paper, a large centred serif name, double rules, a two-column news layout, a large first letter in posts. The only colour is dark red.
+- **Candy 2002**: lilac-pink sky, round white bubbles, dotted pink frames, a pill-shaped menu.
 
-Grafik ve figürler için dört seri rengi: 1 kiremit, 2 mavi, 3 hardal, 4 mor.
+Four series colours for charts and figures: 1 brick, 2 blue, 3 mustard, 4 purple.
 
-## Yazı tipi
-Başlık ve arayüz Schibsted Grotesk, okunan metin Source Serif 4. Kod eş aralıklı.
+## Typefaces
+Schibsted Grotesk for headings and interface, Source Serif 4 for reading. Code is monospaced.
 
-## Menü ve bölümler
-Menüde sırayla dört bölüm var:
+## Menu and sections
+The menu has four sections, in this order:
 
-- **Dersler** (/dersler): ders türündeki yazılar.
-- **Hobiler** (/hobiler): hobi türündeki yazılar.
-- **Notlar** (/notlar): not türündeki yazılar.
-- **Arşiv** (/arsiv): bütün yazılar.
+- **Lessons** (/lessons): posts of the lesson type.
+- **Hobbies** (/hobbies): posts of the hobby type.
+- **Notes** (/notes): posts of the note type.
+- **Archive** (/archive): all posts.
 
-## Üst ve alt
-Üstte solda sitenin adı kalın, sağda menü. İçinde bulunulan bölümün adı menüde kalın durur; menüsü zaten kalın olan kıyafetlerde altı çizilir. Altta ince bir çizginin altında yazarın adı, varsa komşu bahçeler, kıyafet seçici ve RSS.
+## Top and bottom
+At the top, the site's name in bold on the left and the menu on the right. The current section is bold in the menu; in looks whose menu is already bold, it is underlined. At the bottom, under a thin line: the author's name, neighbouring gardens if any, the look picker and RSS.
 
-## Biçim
-Köşeler çok az yuvarlak. Gölge yok. Bağlantıların altı ince çizgili, üstüne gelince kalınlaşır. Kısa süreli hareketler yalnız gerektiğinde.
+## Shape
+Corners are very slightly rounded. No shadows. Links have a thin underline that thickens on hover. Short motion only where it is needed.

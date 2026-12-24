@@ -1,28 +1,28 @@
-# Ana sayfa
+# Home page
 
-Sayfa bir kuru bahçeyle açılır; yazılar bahçenin taşlarıdır. Bahçenin altında aynı yazılar düz liste halinde de durur.
+The page opens with a dry garden; the posts are its stones. Below the garden the same posts are also there as a plain list.
 
-## Bahçe
-En üstte, menünün hemen altında, ekranı bir kenardan öbürüne kaplayan çerçevesiz bir çizim. Zemini sayfanın zeminidir. Geniş ekranda eni boyunun üç katı; çok geniş ekranda fazla uzamaz. Telefonda neredeyse kare.
+## Garden
+At the very top, right under the menu, a frameless drawing that spans the screen from edge to edge. Its ground is the page's ground. On a wide screen it is three times as wide as it is tall; on a very wide screen it does not grow much taller. On a phone it is almost square.
 
-**Tırmık çizgileri.** Baştan sona uzanan ince, yatay, eşit aralıklı çizgiler; geniş ekranda kırk beş kadar. Bir taşa yaklaşınca üstünden geçen çizgiler yukarı, altından geçenler aşağı kıvrılıp taşın çevresinden dolaşır, taştan uzaklaştıkça yumuşakça düzleşir. Çizgiler birbirini kesmez ve taşın içinden geçmez.
+**Rake lines.** Thin, horizontal, evenly spaced lines from one side to the other, about forty-five on a wide screen. Near a stone, the lines above it bend upwards and those below it bend downwards; they go around the stone and softly straighten as they leave it. Lines never cross each other and never pass through a stone.
 
-**Taşlar.** Her yazı bir taştır; en yeni dokuz yazı görünür, telefonda beş. Taş yassı, köşesiz, hafif düzensiz bir çakıldır. İki taş birbirinin aynı değildir ama bir yazının taşı her açılışta aynı biçimdedir. Taşlar bahçeye göre küçüktür, kumun çoğu boş kalır: geniş ekranda bir taşın eni bahçenin eninin yüzde üçüyle yedisi arasındadır, telefonda onda biriyle beşte biri. Uzun yazının taşı daha büyüktür; en büyük taş en küçüğün iki katını az geçer. Sağ altında küçük, düz bir gölge vardır. Taşlar gerçek bir bahçedeki gibi dağınık ama dengeli durur: ızgara ya da sıra gibi dizilmez, birbirine, kenarlara ve birbirinin adına değmez.
+**Stones.** Each post is a stone; the nine newest are shown, five on a phone. A stone is a flat, rounded, slightly irregular pebble. No two are alike, but a post's stone has the same shape on every visit. Stones are small for the garden and most of the sand stays empty: on a wide screen a stone is between three and seven percent of the garden's width, on a phone between a tenth and a fifth. Longer posts have larger stones; the largest is a little over twice the smallest. A small, flat shadow lies at the lower right. The stones sit scattered but balanced, as in a real garden: never in a grid or a row, never touching each other, the edges or each other's names.
 
-**Yosun.** Taş, yazı olgunlaştıkça yosun tutar. Tohumun taşı çıplaktır, filizinkinde soluk, ağacınkinde belirgin bir yosun vardır. Yosun taşın üst yüzünde, ortanın biraz yukarısında duran yuvarlak bir yastıktır; eni taşın eninin beşte üçü kadardır, biçimi taşınkine benzer; üst kenara yakındır ama hiçbir kenara değmez, çevresinde hep taş görünür.
+**Moss.** A stone gathers moss as its post matures. A seed's stone is bare, a sprout's has pale moss, a tree's has clear moss. The moss is a round cushion on the top face of the stone, a little above the middle; it is about three fifths as wide as the stone and shaped like it; it sits near the top edge but touches no edge, so stone always shows around it.
 
-**Ad.** Yazının başlığı taşın altında, ortalanmış, küçük ve kalın yazılır; çizgilerin üstünde rahat okunur. Geniş ekranda hep tek satırdır. Çok uzunsa otuz harf dolayında üç noktayla biter.
+**Name.** The post's title stands under the stone, centred, small and bold, easy to read over the lines. On a wide screen it is always one line. If it is too long, it ends with an ellipsis at about thirty characters.
 
-Taşa ya da adına tıklayınca yazı açılır; üstüne gelince adın altı çizilir. Klavyeyle taştan taşa geçilir, seçili taşın çevresi vurgu rengiyle belli olur. Hiç yazı yoksa yalnız düz tırmık çizgileri görünür.
+Clicking a stone or its name opens the post; hovering underlines the name. The keyboard moves from stone to stone, and the selected one is ringed in the accent colour. With no posts, only straight rake lines are shown.
 
-## Karşılama
-Bahçenin altında sitenin alt başlığı büyük ve sakin, iki satıra sığacak darlıkta yazılır. Varsa sabit sayfaların bağlantıları onun altındadır.
+## Welcome
+Under the garden, the site's tagline is written large and calm, narrow enough to fit on two lines. Links to fixed pages, if any, come below it.
 
-## Son yazılar
-Solda geniş sütunda, "Son yazılar" başlığıyla son on iki yazı: başlık, kısa özet, tarih, olgunluk. Aralarında ince çizgi; liste sayfalarındakiyle aynı satırlar. Hiç yazı yoksa: "Bahçe henüz boş. İlk taş yolda."
+## Recent posts
+In the wide left column, under the heading "Recent posts", the last twelve posts: title, short summary, date, maturity. A thin line between them; the same rows as on the list pages. With no posts: "The garden is still empty. The first stone is on its way."
 
-## Yan sütun
-Sağda dar sütunda ders dizileri ve etiketler, yalnız adlarıyla. Boş olanın başlığı da görünmez. Telefonda yazıların altına iner.
+## Side column
+In the narrow right column, series and tags, by name only. An empty one does not show its heading either. On a phone it moves below the posts.
 
-## 2006 kıyafetinde
-Bahçenin zemini açık mavi sudur; yan sütun ince çerçeveli açık bir kutunun içindedir. Kutu, içi boşsa hiç görünmez.
+## In the 2006 look
+The ground of the garden is light blue water; the side column sits in a pale box with a thin frame. The box is not shown at all when it is empty.

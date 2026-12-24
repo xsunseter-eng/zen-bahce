@@ -1,4 +1,4 @@
-<section class="bahce" aria-label="Bahçe">
+<section class="bahce" aria-label="Garden">
   <div class="kum">
     <ul class="taslar">
 {{#yazilar:9}}
@@ -9,11 +9,11 @@
 </section>
 <header class="giris">
   <h1>{{site.altbaslik}}</h1>
-  <nav class="sabit" aria-label="Sayfalar">{{#sayfalar}}<a href="{{url}}">{{baslik}}</a>{{/sayfalar}}</nav>
+  <nav class="sabit" aria-label="Pages">{{#sayfalar}}<a href="{{url}}">{{baslik}}</a>{{/sayfalar}}</nav>
 </header>
 <div class="iki">
   <section class="h-feed">
-    <h2 class="p-name">Son yazılar</h2>
+    <h2 class="p-name">Recent posts</h2>
     <ul class="liste">
 {{#yazilar}}
       <li class="h-entry">
@@ -23,15 +23,15 @@
       </li>
 {{/yazilar}}
     </ul>
-    {{^yazilar}}<p>Bahçe henüz boş. İlk taş yolda.</p>{{/yazilar}}
+    {{^yazilar}}<p>The garden is still empty. The first stone is on its way.</p>{{/yazilar}}
   </section>
-  <aside class="yan" aria-label="Diziler ve etiketler">
+  <aside class="yan" aria-label="Series and tags">
     {{#dizi_var}}<section>
-      <h2>Ders dizileri</h2>
+      <h2>Series</h2>
       <ul class="diziler">{{#diziler}}<li><a href="{{url}}">{{ad}}</a></li>{{/diziler}}</ul>
     </section>{{/dizi_var}}
     {{#etiket_var}}<section>
-      <h2>Etiketler</h2>
+      <h2>Tags</h2>
       <p class="etiketler">{{#etiketler}}<a href="{{url}}">{{ad}}</a>{{/etiketler}}</p>
     </section>{{/etiket_var}}
   </aside>

@@ -1,3 +1,3 @@
-# Bulunamadı sayfası
+# Not-found page
 
-Dar sütunda "Burada taş yok" başlığı, bir cümle açıklama ve arşiv bağlantısı.
+In a narrow column: the heading "No stone here", one sentence of explanation and a link to the archive.

@@ -2,6 +2,7 @@
 import { StateField, StateEffect } from "@codemirror/state";
 import { EditorView, Decoration, WidgetType } from "@codemirror/view";
 import { hucreler, notlariBul } from "../src/metin.mjs";
+import { _ } from "../src/dil.mjs";
 import { isle } from "../src/isle.mjs";
 
 export const yenile = StateEffect.define();
@@ -20,7 +21,7 @@ export function goster(metin, hedef) {
     const re = D.tarif ? /\uE000(\d+)\uE001|\uE002([^\uE003]+)\uE003|(#[0-9a-f]{6}\b)/gi : /\uE000(\d+)\uE001|\uE002([^\uE003]+)\uE003/g; if (!re.test(d.data)) continue; re.lastIndex = 0;
     const f = document.createDocumentFragment(); let q = 0; for (const m of d.data.matchAll(re)) {
       f.append(d.data.slice(q, m.index)); q = m.index + m[0].length;
-      if (m[1]) { const x = n[+m[1]], e = document.createElement("span"); e.className = x.ozel ? "cip ozel" : x.kapali ? "cip" : "cip acik"; e.textContent = x.metin || "boş not"; f.append(e); }
+      if (m[1]) { const x = n[+m[1]], e = document.createElement("span"); e.className = x.ozel ? "cip ozel" : x.kapali ? "cip" : "cip acik"; e.textContent = x.metin || _`empty note`; f.append(e); }
       else if (m[2]) { const e = document.createElement("sup"); e.textContent = m[2]; f.append(e); }
       else { const e = document.createElement("i"); e.className = "renk"; e.style.background = m[3]; f.append(e, m[3]); }
     } f.append(d.data.slice(q)); d.replaceWith(f);
@@ -40,9 +41,9 @@ class Hucre extends WidgetType {
     ic.onclick = (e) => { if (e.target.closest("a")) e.preventDefault(); };
     new ResizeObserver(() => v.requestMeasure()).observe(d); return d;
   }
-  isle(d) { d.classList.toggle("secili", this.secili); d.firstChild.textContent = this.no; d.firstChild.title = `Hücre ${this.no}: düzenle`; }
+  isle(d) { d.classList.toggle("secili", this.secili); d.firstChild.textContent = this.no; d.firstChild.title = _`Cell ${this.no}: edit`; }
   updateDOM(d) { if (d.dataset.metin !== this.metin || !d.classList.contains("hucre")) return false; this.isle(d); return true; }
-  get estimatedHeight() { return /!\[\[figur:|```grafik/.test(this.metin) ? 460 : 30 + 30 * Math.ceil(this.metin.length / 80); }
+  get estimatedHeight() { return /!\[\[figure?:|```(?:grafik|chart)/.test(this.metin) ? 460 : 30 + 30 * Math.ceil(this.metin.length / 80); }
   ignoreEvent() { return true; }
 }
 class OneriKutu extends WidgetType {

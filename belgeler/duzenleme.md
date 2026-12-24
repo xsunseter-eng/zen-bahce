@@ -1,5 +1,7 @@
 # Her şeyi nasıl düzenlersin?
 
+[English](editing.md)
+
 Kısa cevap: cümleyle. Bu sayfa hangi cümlenin nereye yazıldığını, elle düzenlemek istersen hangi dosyanın açılacağını anlatır.
 
 ## İki katman: tarif ve kod
@@ -44,16 +46,16 @@ Bunlar bu bahçede söylendi ve ajan yaptı:
 | Menüde Arşiv yerine “Bütün yazılar” yazsın, Hobiler en sona gitsin. | yalnız `site.json` |
 | Bir de /zaman diye bir sayfam olsun: yazılarım yıllara göre dikey bir çizgide dursun. | yeni sayfa, kendi tarifiyle |
 
-![Üç cümle sonra: daha iri taşlar, değişen menü](gorsel/a-deneme.jpg)
+![Üç cümle sonra: daha iri taşlar, değişen menü](gorsel/tr/a-deneme.jpg)
 
-![Tek cümleyle istenen Zaman sayfası](gorsel/a-zaman.jpg)
+![Tek cümleyle istenen Zaman sayfası](gorsel/tr/a-zaman.jpg)
 
 ## Renk ve kıyafet
 
 Renklerin tek yeri `icerik/kod/site/degiskenler.css` dosyasıdır. Bir kıyafet şöyle görünür:
 
 ```css
-[data-kiyafet="gece"] {
+[data-kiyafet="night"] {
   --ad: "Gece";
   color-scheme: dark;
   --zemin: #14191a;
@@ -75,6 +77,8 @@ Renklerin tek yeri `icerik/kod/site/degiskenler.css` dosyasıdır. Bir kıyafet 
 Yeni bir kıyafet için cümle yeter: “Sonbahar adında bir kıyafet ekle: kiremit zemin değil, soluk saman; vurgu koyu nar.” Denetim, metin ile zemin arasındaki karşıtlığı her kıyafette ölçer (metin en az 7, bağlantı en az 4,5) ve geçmeyen rengi geri çevirir.
 
 Figürler bu değişkenleri canlı miras alır. Paleti değiştirince hiçbir figürü yeniden çizmek gerekmez.
+
+Kıyafetlerin kimlikleri İngilizcedir (`night`, `starry-98`, `newspaper`…); okurun gördüğü ad `--ad` satırındadır.
 
 ## Menü ve bölümler
 
@@ -125,11 +129,11 @@ Not türleri: `grafik`, `görsel`, `stil`, `genişlet`, `düzelt`, `kaynak`, `ba
 Serbestsin. Kodu ajanın çalıştığı yoldan geçirmek en temizi, çünkü denetim ve geri alma da gelir:
 
 ```bash
-./bahce atolye ana            # tarifin ve kodun çalışma kopyası
+./bahce workshop home            # tarifin ve kodun çalışma kopyası
 # veri/atolye/ içindeki dosyaları düzenle
-./bahce denet ana             # "Tamam." diyene dek
-./bahce bak ana               # görüntüsünü al
-./bahce aday ana --ozet "ne değişti"
+./bahce check home             # "OK." diyene dek
+./bahce view home               # görüntüsünü al
+./bahce candidate home --summary "ne değişti"
 ```
 
 Şablon dili küçüktür: `{{alan}}`, `{{{ham}}}`, `{{#liste}}…{{/liste}}`, `{{#liste:5}}…{{/liste}}`, `{{^yoksa}}…{{/yoksa}}`. Alanların tam listesi [AGENTS.md](../AGENTS.md) §4b içindedir.

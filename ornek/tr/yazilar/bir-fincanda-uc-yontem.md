@@ -9,7 +9,7 @@ yayin: "2026-12-24T00:07:36.887Z"
 
 Aynı çekirdek, aynı su, üç ayrı demleme. Hangisi fincana daha çok şey taşıyor?
 
-![[kahve-masasi-7f40a98e-1600x1200.webp|Pazar sabahı, üç fincan yan yana]]
+![[coffee-table-7f40a98e-1600x1200.webp|Pazar sabahı, üç fincan yan yana]]
 
 ## Ölçüm
 

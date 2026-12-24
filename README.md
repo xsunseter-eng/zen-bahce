@@ -25,8 +25,7 @@ Zen Bahçe is Turkish for “Zen garden”. It is a self-hosted blog: your serve
 
 Change the sentence, and your agent changes the page. You switch between the old and the new page, then decide. Nothing goes live before that.
 
-> [!NOTE]
-> **The interface is in Turkish.** So are the commands, starter pages and post dates. You can write posts, notes and recipes in English, and your agent can translate the pages. The writing desk itself stays Turkish for now; [a short glossary](#turkish-you-will-meet) covers what you will meet.
+The interface is English, with Turkish as a second language. [Changing it](#language) takes one command.
 
 ## What you get
 
@@ -39,7 +38,7 @@ Change the sentence, and your agent changes the page. You switch between the old
 
 <table><tr>
 <td width="50%"><img src="belgeler/gorsel/m-oneri1.jpg" alt="A chart proposal shown live under a note, with accept and reject buttons"><br><sub>You left a note asking for a chart. The proposal appears under it, live. Accept, or reject with a reason.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/m-aday2.jpg" alt="The home page with recent posts as cards, and buttons that switch between the current page and the candidate"><br><sub>You asked for recent posts as cards. <i>Şimdiki</i> is the current page, <i>Aday</i> is the candidate.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/m-aday2.jpg" alt="The home page with recent posts as cards, and buttons that switch between the current page and the candidate"><br><sub>You asked for recent posts as cards. Switch between the current page and the candidate, then decide.</sub></td>
 </tr></table>
 
 ## Install
@@ -50,7 +49,7 @@ You need Node.js 22.13 or newer and git. An agent is optional: writing and publi
 git clone https://github.com/xsunseter-eng/zen-bahce.git
 cd zen-bahce
 npm install
-npm run ornek     # optional: a sample garden, six posts and a draft
+npm run sample    # optional: a sample garden, six posts and a draft
 npm start
 ```
 
@@ -61,7 +60,7 @@ npm start
 
 Stop it with `Ctrl+C`. Developed and tested on Linux. macOS and WSL are untested; native Windows is not supported.
 
-You can also let your agent install it: paste the first prompt in [PROMPT.md](PROMPT.md#english). Running on a server, remote access, a public address, updates and troubleshooting: [installation guide](belgeler/kurulum.en.md).
+You can also let your agent install it: paste the first prompt in [PROMPT.md](PROMPT.md). Running on a server, remote access, a public address, updates and troubleshooting: [installation guide](belgeler/installation.md).
 
 > [!WARNING]
 > Expose only the garden (8791) to the internet, never the desk (8793). The desk can write. See [SECURITY.md](SECURITY.md).
@@ -71,12 +70,12 @@ You can also let your agent install it: paste the first prompt in [PROMPT.md](PR
 1. **Connect your agent.** In a second terminal:
    ```bash
    cp .env.example .env    # set BAHCE_AJAN=claude, codex, gemini, opencode or cursor
-   npm run ajan            # checks the connection, changes nothing
+   npm run agent           # checks the connection, changes nothing
    ```
    Then restart `npm start`, because `.env` is read at startup.
-2. **Try a note.** On the desk press `Ctrl+O` and open *Roket Neden Basamaklı*, a sample draft with three notes waiting. `Ctrl+Enter` sends them to your agent.
+2. **Try a note.** On the desk press `Ctrl+O` and open *Why Rockets Have Stages*, a sample draft with three notes waiting. `Ctrl+Enter` sends them to your agent.
 3. **Decide.** Proposals appear under the notes. `Ctrl+J` jumps to the next one; accept or reject.
-4. **Change the design.** Press `Ctrl+Shift+O`, open *Ana sayfa* (home page), edit a sentence, press `Ctrl+Enter`.
+4. **Change the design.** Press `Ctrl+Shift+O`, open *Home page*, edit a sentence, press `Ctrl+Enter`.
 5. **Publish** a post with `Ctrl+Shift+Enter`.
 
 ## How it works
@@ -97,8 +96,8 @@ flowchart LR
 You leave a note where you do not want to stop writing:
 
 ```text
-%% grafik: load ratio by number of stages, roughly %%
-%% soru: what delta-v does a trip to the Moon need? %%
+%% chart: payload fraction by number of stages, roughly %%
+%% question: what delta-v does a trip to the Moon need? %%
 ```
 
 By its rules the agent never writes into your text or live pages. Text changes arrive as **proposals**, page changes as **candidates**. The ready-made permission files enforce this where the tool allows it.
@@ -113,7 +112,7 @@ By its rules the agent never writes into your text or live pages. Text changes a
 
 These were real requests to the garden's agent:
 
-| Request (translated) | What changed |
+| Request (made in Turkish) | What changed |
 |---|---|
 | “Five recent posts are enough.” | 1 line of code |
 | “Make the stones a touch bigger and the moss a bit paler.” | 4 lines |
@@ -131,8 +130,8 @@ The gardener is a job description, not a program: its rules are in [AGENTS.md](A
 | Gemini CLI | `BAHCE_AJAN=gemini` |
 | OpenCode | `BAHCE_AJAN=opencode` |
 | Cursor CLI | `BAHCE_AJAN=cursor` |
-| T3 Code | `BAHCE_AJAN=t3`, plus [one small file](belgeler/kurulum.en.md#t3-code) |
-| Any other tool | `BAHCE_AJAN_KOMUT=["tool","flag","{mesaj}"]` |
+| T3 Code | `BAHCE_AJAN=t3`, plus [one small file](belgeler/installation.md#t3-code) |
+| Any other tool | `BAHCE_AJAN_KOMUT=["tool","flag","{message}"]` |
 | Not connected | Open your agent in this folder: “Read AGENTS.md and do the open notes.” |
 
 **How far this is tested:** daily use was with T3 Code. For the other tools, tests with stand-in commands confirm that the request arrives intact. A full real job has not been run with each of them. If you try one, [tell us how it went](https://github.com/xsunseter-eng/zen-bahce/issues/new/choose).
@@ -143,21 +142,21 @@ Your agent runs with your own account and usage limits for that tool. Unless you
 
 <p align="center"><img src="belgeler/gorsel/kanat.gif" width="560" alt="Interactive wing figure: air above the wing speeds up as the angle grows"><br><sub>An interactive figure. The lines are computed, not drawn by hand.</sub></p>
 
-Charts are written as plain text; colours, axes and a data table come with them. The keywords are Turkish (`başlık` title, `çizgi` line, `nokta` points, `sütun` columns, `referans` reference line):
+Charts are written as plain text; colours, axes and a data table come with them.:
 
 ````text
-```grafik
-başlık: Where does theory really break?
+```chart
+title: Where does theory really break?
 x: angle of attack (deg) 0..18
 y: C_L
-çizgi "thin airfoil theory": 0.1097x
-çizgi "illustrative real wing": 0 0; 4 0.42; 8 0.82; 14 1.2; 18 0.8
+line "thin airfoil theory": 0.1097x
+line "illustrative real wing": 0 0; 4 0.42; 8 0.82; 14 1.2; 18 0.8
 ```
 ````
 
 Photos, video, iPhone HEIC files, KaTeX formulas, footnotes and `[[links between posts]]` work too. Location data is removed from photos.
 
-A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3, p5.js, three.js or anything you can inline. One sample figure was made with [anatomy](https://github.com/wheresryan22/anatomy), a separate MIT-licensed drawing skill. **It is only an example.** This project does not depend on it or bundle it. [TAKIMLAR.md](TAKIMLAR.md) (Turkish) shows how to add or remove a drawing kit.
+A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3, p5.js, three.js or anything you can inline. One sample figure was made with [anatomy](https://github.com/wheresryan22/anatomy), a separate MIT-licensed drawing skill. **It is only an example.** This project does not depend on it or bundle it. [KITS.md](KITS.md) shows how to add or remove a drawing kit.
 
 ## Is this for you?
 
@@ -168,27 +167,29 @@ A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3
 - **A static site.** This runs a small Node server. Hugo, Eleventy or Astro export plain files.
 - **Comments, newsletters, members or several authors.** Ghost and WordPress do that.
 - **Zero maintenance.** A hosted service such as Bear is simpler.
-- **An English interface today.**
 
 ## Limits
 
-- Interface, commands, dates and feed language are Turkish and fixed in the code. Page text can be translated through recipes.
+- File, field and CSS variable names are Turkish (`icerik/`, `{{baslik}}`, `--zemin`), and so are the code comments. [AGENTS.md](AGENTS.md) has a glossary.
+- Changing the language does not translate your posts or the pages you designed.
 - Notebook cells show code but do not run it. There are no comments or webmentions.
 - Post types (lesson, hobby, note) are fixed. Use tags for new sections.
 - The phone layout was checked at phone width in a browser, not on a real phone.
 - Results depend on your agent. That is why every change waits for your approval.
 
-## Turkish you will meet
-
-| Turkish | English | | Turkish | English |
-|---|---|---|---|---|
-| Yazı masası | Writing desk | | Kabul et / Reddet | Accept / Reject |
-| Bahçe | Garden | | Öneri / Aday | Proposal / Candidate |
-| Tarif | Recipe | | Yayınla | Publish |
-| Kıyafet | Look, theme | | Taslak | Draft |
-| Komutlar | Commands (`Ctrl+K`) | | Tohum, filiz, ağaç | Seed, sprout, tree: how mature a post is |
+## Keys
 
 `Alt+N` new post · `Ctrl+O` open · `Ctrl+M` note to the agent · `Ctrl+P` preview · `Ctrl+Enter` send to the agent · `Ctrl+Shift+Enter` publish · `Esc` then `?` cell keys
+
+## Language
+
+A new garden is English. For Turkish, set `BAHCE_DIL=tr` in `.env` before the first start, or switch at any time:
+
+```bash
+npm run language -- tr    # back to English: en
+```
+
+The desk, dates, number format and feeds follow. Starter pages you have not touched switch as well; pages you designed keep their text.
 
 ## Where things live
 
@@ -201,11 +202,21 @@ A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3
 
 Your own content lives in `icerik/`, `kaynaklar/` and `veri/`. Git ignores all three here, so updates do not touch your writing.
 
-More: [English prompts](PROMPT.md#english) · [Installation](belgeler/kurulum.en.md) · [Changelog](CHANGELOG.md). The [detailed documents](belgeler) and [PDF guides](belgeler/pdf) are in Turkish.
+## Read more
+
+| | |
+|---|---|
+| [Installation](belgeler/installation.md) | Server, remote access, public address, updates, troubleshooting |
+| [Agents](belgeler/agents.md) | Each tool, permissions, what has been tested |
+| [Editing everything](belgeler/editing.md) | Recipes, colours, menu, charts, page code |
+| [Drawing kits](KITS.md) | anatomy as an example, and how to connect your own |
+| [Ready-made prompts](PROMPT.md) | Copy, fill in, give to your agent |
+| PDF guides | [Illustrated guide](belgeler/pdf/1-illustrated-guide.pdf) · [Installation and agents](belgeler/pdf/2-installation-and-agents.pdf) · [Editing and drawing kits](belgeler/pdf/3-editing-and-kits.pdf) |
+| [Changelog](CHANGELOG.md) | What changed |
 
 ## Contributing
 
-Contributions are welcome in English or Turkish. Real runs with different agents, macOS and WSL reports, and an English interface would help most. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome in English or Turkish. Real runs with different agents, macOS and WSL reports, and checks on real phones would help most. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Who made this?
 

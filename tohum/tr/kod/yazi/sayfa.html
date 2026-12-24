@@ -1,0 +1,16 @@
+<article class="h-entry dar">
+  <header>
+    {{#dizi}}<p class="dizi"><a href="{{url}}">{{ad}}</a>{{#sira}}, {{sira}}. bölüm{{/sira}}</p>{{/dizi}}
+    <h1 class="p-name">{{baslik}}</h1>
+    <p class="kunye"><time class="dt-published" datetime="{{tarih_iso}}">{{tarih}}</time>{{#guncelleme}} <span>güncellendi: <time class="dt-updated" datetime="{{guncelleme_iso}}">{{guncelleme}}</time></span>{{/guncelleme}} <span class="ol ol-{{olgunluk_ad}}">{{olgunluk}}</span> <a class="u-url" href="{{url}}">kalıcı bağlantı</a></p>
+  </header>
+  {{#icindekiler_var}}<nav class="icindekiler" aria-label="İçindekiler"><ol>{{#icindekiler}}<li><a href="#{{id}}">{{{ad}}}</a></li>{{/icindekiler}}</ol></nav>{{/icindekiler_var}}
+  <div class="e-content yazi">
+{{{govde}}}
+  </div>
+  <footer>
+    <p class="etiketler">{{#etiketler}}<a class="p-category" rel="tag" href="{{url}}">{{ad}}</a> {{/etiketler}}</p>
+    <nav class="sirali" aria-label="Dizide">{{#onceki}}<a rel="prev" href="{{url}}">Önceki: {{baslik}}</a>{{/onceki}} {{#sonraki}}<a rel="next" href="{{url}}">Sonraki: {{baslik}}</a>{{/sonraki}}</nav>
+    {{#geri_var}}<section class="geri"><h2>Bu yazıya bağlananlar</h2><ul>{{#geri}}<li><a href="{{url}}">{{baslik}}</a></li>{{/geri}}</ul></section>{{/geri_var}}
+  </footer>
+</article>

@@ -11,7 +11,7 @@ These are known gaps, not promises:
 - **Real agent runs.** The connectors are tested with stand-in commands only. Run a note and a page change with your tool, then open an *Agent report* issue. A failure is as useful as a success.
 - **macOS and WSL.** Nobody has reported a run yet.
 - **Real phones.** The layout was checked only at phone width in a desktop browser.
-- **An English interface.** Desk labels are in `web/yaz.js`, and dates and feed language in `src/sayfalar.mjs`. Please open an issue first so we agree on the approach.
+- **Another language.** See below; open an issue first so we agree on the approach.
 - **Documentation** that confused you, in either language.
 
 ## Set up
@@ -21,11 +21,11 @@ You need Node.js 22.13+ and git.
 ```bash
 npm install
 npm test          # builds, then runs all tests
-npm run ornek     # sample garden
+npm run sample    # sample garden
 npm start
 ```
 
-The code uses Turkish names. This map is enough to find your way:
+Names and comments in the code are Turkish. This map is enough to find your way:
 
 | File | Job |
 |---|---|
@@ -36,8 +36,10 @@ The code uses Turkish names. This map is enough to find your way:
 | `src/grafik.mjs`, `src/isle.mjs`, `src/metin.mjs` | Chart blocks, Markdown, notes |
 | `src/ajan.mjs` | Agent connectors |
 | `src/bahce.mjs`, `src/bakis.mjs` | The `./bahce` command and browser screenshots |
+| `src/dil.mjs`, `src/dil-tr.mjs` | Language: source sentences are English, the dictionary is Turkish |
 | `web/` | The desk (CodeMirror 6) |
-| `tohum/` | Recipes and code a new garden starts with |
+| `tohum/` | Recipes and code a new garden starts with; `tohum/tr/` holds only the files that differ in Turkish |
+| `ornek/`, `ornek/tr/` | The sample garden in both languages |
 
 ## Rules of the engine
 
@@ -47,8 +49,16 @@ The code uses Turkish names. This map is enough to find your way:
 4. **Dependencies stay in the build.** The running server needs nothing outside `dist/`.
 5. **New behaviour comes with a new test.**
 6. Do not loosen the desk's access control.
+7. **Sentences people see are written in English inside `` _`…` ``**, with the Turkish added to `src/dil-tr.mjs`. A test fails if one is missing. Output of `./bahce` is English only.
 
-**Using a coding agent?** `AGENTS.md` turns agents into the blog's gardener, who must not touch `src/`. Tell yours: “I am working on the engine. Follow GELISTIRME.md and CONTRIBUTING.md instead of AGENTS.md.” You are responsible for what you submit, so read it and run it first.
+**Using a coding agent?** `AGENTS.md` turns agents into the blog's gardener, who must not touch `src/`. Tell yours: “I am working on the engine. Follow CONTRIBUTING.md instead of AGENTS.md.” You are responsible for what you submit, so read it and run it first.
+
+## Adding a language
+
+1. Copy `src/dil-tr.mjs`, translate the right-hand sides and register it in `src/dil.mjs`.
+2. Put the starter files that differ into `tohum/<code>/`: recipes, `kabuk.html`, `site.json`, the page templates and `degiskenler.css`.
+3. Optionally add sample posts in `ornek/<code>/`.
+4. Extend `test/dil.test.mjs`.
 
 ## Pull requests
 
@@ -68,7 +78,7 @@ Be kind and specific. Criticise the work, not the person. Harassment, insults an
 
 Sorun bildirimi ve katkılar Türkçe ya da İngilizce olabilir.
 
-**En çok işe yarayacaklar:** kendi ajanınla baştan sona gerçek bir deneme (başarısız olsa da), macOS ve WSL denemesi, gerçek telefonda bakış, İngilizce arayüz (önce sorun kaydı aç, yolu birlikte seçelim), seni şaşırtan belgeler.
+**En çok işe yarayacaklar:** kendi ajanınla baştan sona gerçek bir deneme (başarısız olsa da), macOS ve WSL denemesi, gerçek telefonda bakış, yeni bir dil (önce sorun kaydı aç, yolu birlikte seçelim), seni şaşırtan belgeler.
 
 Motorun haritası ve ilkeleri [GELISTIRME.md](GELISTIRME.md) içinde. Kısaca:
 

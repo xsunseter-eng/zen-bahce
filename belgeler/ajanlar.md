@@ -1,5 +1,7 @@
 # Ajanlar: hangi araçla olursa olsun aynı Bahçıvan
 
+[English](agents.md)
+
 Bahçıvan bir program değil, bir **iş tanımıdır**. Kuralları [AGENTS.md](../AGENTS.md) dosyasında, elleri `./bahce` komutundadır. Dosya okuyabilen, kabuk komutu çalıştırabilen her kodlama ajanı bu işi yapabilir.
 
 ## Nasıl çalışır?
@@ -24,7 +26,7 @@ Son çalışmanın çıktısı `veri/ajan/son.log` dosyasındadır.
 | GitHub Copilot, Cline, Aider | elle | `.github/copilot-instructions.md`, `.clinerules`, `.aider.conf.yml` | aracın kendisi |
 | Başka her şey | `BAHCE_AJAN_KOMUT` | `AGENTS.md`yi oku demen yeter | aracın kendisi |
 
-> **Ne kadar denendi?** Günlük kullanım T3 Code içindeki bir ajanla yapıldı. Öteki bağlayıcılarda iletinin doğru komuta, bozulmadan ve doğru klasörde ulaştığı otomatik testle sınanıyor; ama her araçla baştan sona gerçek bir iş yapılmadı. Araçların seçenekleri değişebilir. İlk iş `npm run ajan` çalıştır; takılırsan sorun bildir.
+> **Ne kadar denendi?** Günlük kullanım T3 Code içindeki bir ajanla yapıldı. Öteki bağlayıcılarda iletinin doğru komuta, bozulmadan ve doğru klasörde ulaştığı otomatik testle sınanıyor; ama her araçla baştan sona gerçek bir iş yapılmadı. Araçların seçenekleri değişebilir. İlk iş `npm run agent` çalıştır; takılırsan sorun bildir.
 
 ## Listede olmayan bir araç
 
@@ -44,14 +46,14 @@ T3 Code isteği açık bir sohbete alır, bu yüzden sohbetin kimliğini bilmesi
 { "thread_id": "SOHBET_KIMLIGI" }
 ```
 
-Sunucu `t3 thread send` komutunu çalıştırır. Komut ya da veri klasörü başka yerdeyse `.env` içinde `T3_BIN` ve `T3_BASE_DIR` (varsayılan `~/.t3`) ver. `npm run ajan` T3'ü sınamaz; masadan bir not gönder.
+Sunucu `t3 thread send` komutunu çalıştırır. Komut ya da veri klasörü başka yerdeyse `.env` içinde `T3_BIN` ve `T3_BASE_DIR` (varsayılan `~/.t3`) ver. `npm run agent` T3'ü sınamaz; masadan bir not gönder.
 
 ## Elle çalışmak
 
 Hiçbir şey bağlamadan da olur. Aracını bu klasörde aç ve söyle:
 
 ```text
-AGENTS.md'yi oku, ./bahce durum ile bekleyen işlere bak ve açık notları yap.
+AGENTS.md'yi oku, ./bahce status ile bekleyen işlere bak ve açık notları yap.
 ```
 
 ## İzinler
@@ -62,11 +64,11 @@ Ajanın ihtiyacı olan üç şey vardır, fazlası yoktur:
 - `veri/atolye/` içine yazmak,
 - figür betiği için `node veri/atolye/…` çalıştırmak.
 
-`icerik/` klasörüne yazması gerekmez ve hazır izin dosyaları mümkün olan yerde bunu engeller. Ajan yine de kurallar dışına çıkarsa: yazıların `icerik/` git geçmişinde durur, elle değiştirilmiş sayfa kodunu `./bahce durum` bildirir.
+`icerik/` klasörüne yazması gerekmez ve hazır izin dosyaları mümkün olan yerde bunu engeller. Ajan yine de kurallar dışına çıkarsa: yazıların `icerik/` git geçmişinde durur, elle değiştirilmiş sayfa kodunu `./bahce status` bildirir.
 
 Aracını “her şeye izin ver” kipinde çalıştırma. Kaynak dosyalarındaki ya da web sayfalarındaki metin ajanı kandırmaya çalışabilir; dar izin bu yüzden vardır.
 
-**Codex notu:** kum havuzunda `./bahce bak` tarayıcı açamayabilir. O zaman ajan “gözle bakılmadı” der; adayı masada kendin gör.
+**Codex notu:** kum havuzunda `./bahce view` tarayıcı açamayabilir. O zaman ajan “gözle bakılmadı” der; adayı masada kendin gör.
 
 ## Hangi model?
 

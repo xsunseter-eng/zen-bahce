@@ -1,4 +1,5 @@
 // Saf metin işleri: ön bilgi, ajan notları, Markdown. Dosya sistemi yok; hem sunucu hem editör kullanır.
+import { anahtar, NOT_TURLERI } from "./dil.mjs";
 export const TURLER = ["not", "ders", "hobi", "sayfa"];
 export const OLGUNLUK = ["tohum", "filiz", "ağaç"];
 
@@ -29,6 +30,7 @@ export function birlestir(meta, govde) {
   return `---\n${satirlar.join("\n")}\n---\n\n${govde.replace(/\s*$/, "")}\n`;
 }
 
+const notTuru = (s) => { const k = anahtar(s); return NOT_TURLERI[k] ?? k; };
 /** %% not %% işaretlerini bulur. Kod blokları ve `satır içi kod` sayılmaz.
  *  Not paragraf sınırını geçemez: kapanmamış not paragraf sonuna kadar uzanır ve kapali=false olur. */
 export function notlariBul(md) {
@@ -66,9 +68,9 @@ export function notlariBul(md) {
       const son = kapali ? i + 2 + k + 2 : i + 2 + sinir;
       const ic = kalan.slice(0, kapali ? k : sinir).trim();
       const ozel = ic.startsWith("!");
-      const tur = /^(görsel|figür|grafik|stil|kaynak|düzelt|genişlet|soru|bağla)\s*:/iu.exec(ic);
+      const tur = /^(görsel|figür|grafik|stil|kaynak|düzelt|genişlet|soru|bağla|chart|figure|visual|style|expand|fix|source|link|question)\s*:/iu.exec(ic);
       out.push({ bas: i, son, ham: md.slice(i, son), metin: ozel ? ic.slice(1).trim() : ic, ozel, kapali,
-        tur: tur ? tur[1].toLocaleLowerCase("tr") : "serbest", satir: md.slice(0, i).split("\n").length });
+        tur: tur ? notTuru(tur[1]) : "serbest", satir: md.slice(0, i).split("\n").length });
       i = son;
       continue;
     }
@@ -88,7 +90,7 @@ export const duzMetin = (md) => notlariSil(md).replace(/```[\s\S]*?```/g, " ").r
   .replace(/<[^>]+>/g, " ").replace(/[#>*_`~]+/g, "").replace(/\s+/g, " ").trim();
 
 export const baglar = (md) => [...new Set([...notlariSil(md).matchAll(/(?<!!)\[\[([^\]|#]+)/g)].map((m) => slugYap(m[1])))];
-export const figurler = (md) => [...new Set([...md.matchAll(/!\[\[figur:([a-z0-9-]+)/g)].map((m) => m[1]))];
+export const figurler = (md) => [...new Set([...md.matchAll(/!\[\[figure?:([a-z0-9-]+)/g)].map((m) => m[1]))];
 export const kelime = (md) => { const d = duzMetin(md); return d ? d.split(" ").length : 0; };
 
 /** Yazıyı defter hücrelerine böler: boş satırla ayrılan bloklar; kod, $$ ve girintili devamlar bölünmez. */

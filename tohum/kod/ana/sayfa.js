@@ -1,15 +1,15 @@
-// Kuru bahçe: HTML'deki yazı bağlantılarını okur, taşlarını ve tırmık çizgilerini kurar.
+// Dry garden: reads the post links in the HTML and builds their stones and the rake lines.
 (() => {
 "use strict";
 
 /* === Hesap: sayfaya dokunmaz === */
 const TAM = Math.PI * 2;
-const GOLGE = 3;      // gölgenin sağa ve aşağı kayması
-const AD_ARA = 7;     // taş ile adı arası
-const KENAR = 14;     // bahçe kenarında boş kalan pay
-const CIZGI_PAY = 5;  // taş ile ona en yakın çizgi arası
-const YAYIL = 4.5;    // kıvrılma, taş yarı boyunun kaç katına dek sürer
-const SIKI = 2.8;     // üst üste duran iki taşın arası en az kaç yarı boy; azaldıkça çizgiler sıkışır
+const GOLGE = 3;      // how far the shadow falls right and down
+const AD_ARA = 7;     // gap between a stone and its name
+const KENAR = 14;     // empty margin at the garden's edge
+const CIZGI_PAY = 5;  // gap between a stone and its nearest line
+const YAYIL = 4.5;    // the bend reaches this many half-heights of the stone
+const SIKI = 2.8;     // smallest gap between stacked stones, in half-heights; less squeezes the lines
 
 const karma = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return h >>> 0 };
 const zar = t => () => {
@@ -27,7 +27,7 @@ function kisalt(ad) {
   return h.slice(0, son > 24 ? son : 30).join("").replace(/[\s.,;:!?–—-]+$/, "") + "…";
 }
 
-// Yarı eni 1 olan çakıl; biçimi yalnız slug'dan gelir. Merkezi, kendi kutusunun ortasıdır.
+// A pebble of half-width 1; its shape comes only from the slug. Centred in its own box.
 function cakil(slug) {
   const r = zar(karma(slug)), basik = .41 + .12 * r(), egim = (r() - .5) * .2;
   const dalga = [[2, .05], [3, .05], [4, .018]].map(([k, g]) => [k, g * (.5 + r()), r() * TAM]);
@@ -44,7 +44,7 @@ function cakil(slug) {
   return { nokta: p.map(([x, y]) => [(x - (x0 + x1) / 2) * o, (y - (y0 + y1) / 2) * o]), b: (y1 - y0) / 2 * o, yosunZari: r() };
 }
 
-// Kapalı, yumuşak yol (Catmull-Rom)
+// Closed, smooth path (Catmull-Rom)
 function yol(p) {
   const n = p.length, y = v => v.toFixed(1);
   let d = `M${y(p[0][0])} ${y(p[0][1])}`;
@@ -55,7 +55,7 @@ function yol(p) {
   return d + "Z";
 }
 
-// Yosun: taşın beşte üç eninde, ona benzeyen bir yastık. Üst kenara yakın durur, hiçbir kenara değmez.
+// Moss: a cushion three fifths as wide, shaped like the stone. Near the top edge, touching none.
 function yosun(bicim, a) {
   const r = zar(Math.floor(bicim.yosunZari * 4294967296)), x = (r() - .5) * .08, f = r() * TAM, n = bicim.nokta.length;
   return bicim.nokta.map(([u, v], i) => {
@@ -64,17 +64,17 @@ function yosun(bicim, a) {
   });
 }
 
-// Yazı uzunluğu -> 0..1. Oran esastır: en uzun, en kısanın dört katından azsa fark da o kadar küçük kalır.
+// Post length -> 0..1. The ratio counts: if the longest is under four times the shortest, sizes differ less.
 function boylar(kelimeler) {
   const l = kelimeler.map(k => Math.log(Math.max(20, k || 0)));
   const az = Math.min(...l), cok = Math.max(...l), acik = Math.max(cok - az, Math.log(4));
   return l.map(v => .5 + (v - (az + cok) / 2) / acik);
 }
 
-// Çizgilerin taş çevresindeki açıklığı: ortada 1, A uzaklığında yumuşakça 0
+// How far lines open around a stone: 1 in the middle, softly 0 at distance A
 const can = (dx, A) => { const t = 1 - (dx / A) ** 2; return t > 0 ? t * t : 0 };
 
-// Taşın piksel ölçüleri. ust ve alt, çanın taşı (ve gölgesini) her noktada payıyla örtmesine yeten yükseklik.
+// Stone size in pixels. ust and alt: heights at which the bend clears the stone (and shadow) everywhere.
 function olcu(bicim, a, adEn, adBoy) {
   const A = 1.85 * a, o = { a, b: bicim.b * a, A, adEn, adBoy, ust: 0, alt: 0 };
   for (const [px, py] of bicim.nokta) {
@@ -93,13 +93,13 @@ const sinir = (o, W, H) => {
 };
 const sigar = (o, x, y, W, H) => { const [a, b, c, d] = sinir(o, W, H); return x >= a - .5 && x <= b + .5 && y >= c - .5 && y <= d + .5 };
 
-// İki dikdörtgen (orta x, yarı en, üst, alt) istenen boşluktan ne kadar yakın?
+// How much closer than the wanted gap are two rectangles (centre x, half-width, top, bottom)?
 function binme(ax, ae, au, aa, bx, be, bu, ba, bosluk) {
   const dx = ae + be + bosluk - Math.abs(ax - bx), dy = Math.min(aa, ba) - Math.max(au, bu) + bosluk;
   return dx > 0 && dy > 0 ? Math.min(dx, dy) : 0;
 }
 
-// Kesin kurallar: taş-taş, taş-ad, ad-ad değmez; kıvrımları çakışan iki taşın arasında çizgilere yer kalır.
+// Hard rules: stones and names never touch; lines keep room between stones whose bends overlap.
 function ihlal(p, px, py, q, qx, qy) {
   const pa = py + adUstu(p), qa = qy + adUstu(q);
   let t = binme(px + GOLGE / 2, p.a + GOLGE / 2, py - p.b, py + p.b + GOLGE, qx + GOLGE / 2, q.a + GOLGE / 2, qy - q.b, qy + q.b + GOLGE, 14)
@@ -123,8 +123,8 @@ function toplamIhlal(o, yer, W, H) {
   return t;
 }
 
-// Taşları dağıtır: birbirini ve kenarları iten taşlar yavaş yavaş durulur (benzetimli tavlama).
-// Aynı yazılar aynı ende hep aynı yere düşer.
+// Spreads the stones: they push each other and the edges, then slowly settle (simulated annealing).
+// The same posts at the same width always land in the same places.
 function yerlestir(o, W, H, tohum) {
   const n = o.length, r = zar(tohum), L2 = W * H / n, orta = o.reduce((t, q) => t + q.a, 0) / n;
   const s = o.map(q => { const [a, b, c, d] = sinir(q, W, H); return a <= b && c <= d ? [a, b, c, d] : [W / 2, W / 2, Math.min(c, H / 2), Math.min(c, H / 2)] });
@@ -137,7 +137,7 @@ function yerlestir(o, W, H, tohum) {
       if (j === i) continue;
       const [ux, uy] = yer[j], p = o[j], dx = x - ux, dy = cy - uy - govde[j];
       t += (q.a + p.a) / (2 * orta) * L2 / (dx * dx + dy * dy + 1);
-      // aynı hizaya düşen taşlar sıra ya da sütun gibi görünür
+      // aligned stones would look like a row or a column
       t += .9 * Math.max(0, 1 - Math.abs(y - uy) / (.13 * H)) + .7 * Math.max(0, 1 - Math.abs(dx) / (.07 * W));
       const v = ihlal(q, x, y, p, ux, uy);
       if (v) t += 5 + v * .7;
@@ -157,12 +157,12 @@ function yerlestir(o, W, H, tohum) {
   return yer;
 }
 
-// Boy ve yerleri birlikte bulur; sığmıyorsa taşları biraz küçültür.
+// Finds sizes and places together; shrinks the stones a little if they do not fit.
 function duzenle(yazilar, W, H, onceki) {
   const n = yazilar.length;
   if (!n) return [];
   const bicim = yazilar.map(y => cakil(y.slug)), t = boylar(yazilar.map(y => y.kelime));
-  // En küçük taşın yarı eni, bahçenin enine göre. Taşın eni geniş ekranda %3-7, telefonda %10-20 olur.
+  // Half-width of the smallest stone, relative to the garden. Stones are 3-7% wide on desktop, 10-20% on a phone.
   const taban = W * (.0475 - .031 * Math.min(1, Math.max(0, (W - 480) / 420)));
   const kur = olcek => bicim.map((b, i) => olcu(b, taban * olcek * (1 + 1.1 * t[i]), yazilar[i].adEn, yazilar[i].adBoy));
   const bitir = (o, yer) => o.map((q, i) => ({ ...q, bicim: bicim[i], x: yer[i][0], y: yer[i][1] }));
@@ -183,8 +183,8 @@ function duzenle(yazilar, W, H, onceki) {
   return bitir(enIyi.o, enIyi.yer);
 }
 
-// Kıvrılmanın yukarı ve aşağı erimi. Kıvrımı çakışan komşunun ortasını geçmez: çizgiler bu yüzden
-// ne birbirini keser ne komşu taşa girer.
+// Reach of the bend, up and down. It stops at the middle of an overlapping neighbour, so lines
+// neither cross each other nor enter that stone.
 function erimler(taslar) {
   return taslar.map(t => {
     let yukari = Math.min(YAYIL * t.ust, Math.max(t.y, SIKI * t.ust)), asagi = YAYIL * t.alt;
@@ -244,7 +244,7 @@ function tasCiz(t, y) {
   c.append(svg("path", { class: "halka", d: yol(p.map(q => [q[0] * (1 + 6 / a), q[1] * (1 + 6 / b)])) }));
   y.a.querySelector(".cakil")?.remove();
   y.a.prepend(c);
-  // Bağlantının kutusu taşı ve adını birlikte sarar
+  // The link's box holds the stone and its name together
   const yari = Math.max(a + GOLGE, t.adEn / 2), ustu = adUstu(t);
   Object.assign(y.a.style, { left: t.x - yari + "px", top: t.y - b + "px", width: 2 * yari + "px", height: b + ustu + t.adBoy + "px" });
   Object.assign(c.style, { left: yari - a - pay + "px", top: -pay + "px" });
@@ -268,7 +268,7 @@ function ciz() {
   zemin.replaceChildren(svg("path", { d: cizgiler(taslar, W, H).map(c => "M" + c.map(([x, y]) => x + " " + y.toFixed(1)).join("L")).join("") }));
 }
 ciz();
-// En, yazı tipi ya da kıyafet değişince adların ölçüsü değişir; taşlar yerinde kalabiliyorsa kalır.
+// Names change size with width, font or look; stones stay in place when they can.
 const gozcu = new ResizeObserver(ciz);
 gozcu.observe(kum);
 for (const y of hepsi) gozcu.observe(y.ad);
