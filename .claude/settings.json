@@ -1,0 +1,6 @@
+{
+  "permissions": {
+    "allow": ["Bash(./bahce:*)", "Bash(node veri/atolye/:*)", "Edit(/veri/atolye/**)", "Edit(/HAFIZA.md)"],
+    "deny": ["Edit(/icerik/**)", "Read(/.env)", "Bash(git push:*)"]
+  }
+}

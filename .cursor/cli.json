@@ -1,0 +1,1 @@
+{ "permissions": { "allow": ["Shell(./bahce)", "Write(veri/atolye/**)"], "deny": ["Write(icerik/**)", "Read(.env)"] } }

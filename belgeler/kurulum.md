@@ -1,0 +1,165 @@
+# Kurulum
+
+Sıfırdan çalışan bir bahçeye, sonra kendi sunucuna ve internete. Her adım kendi başına yeter; ilk bölümde durabilirsin.
+
+## 1. Gerekenler
+
+| Ne | Neden | Zorunlu mu |
+|---|---|---|
+| Node.js 22.13 ya da yenisi | Sunucu, derleme, SQLite okuma | Evet |
+| git | Depoyu almak; içeriğinin kendi geçmişini tutmak | Evet |
+| Bir kodlama ajanı | Notlarını ve sayfa tariflerini işlemek | Yazmak için hayır, doğal dille tasarım için evet |
+| Chromium ya da Chrome | Ajanın yaptığı figüre bakabilmesi (`./bahce bak`) | Önerilir |
+| `pdftotext` (poppler) | `kaynaklar/` içindeki PDF'lerin okunması | İsteğe bağlı |
+
+Linux ve macOS'ta doğrudan çalışır. Windows'ta WSL kullan; `./bahce` bir kabuk betiğidir. Geliştirme ve denemeler Linux'ta yapıldı, macOS ve WSL ayrıca denenmedi.
+
+## 2. İlk çalıştırma
+
+```bash
+git clone https://github.com/xsunseter-eng/zen-bahce.git
+cd zen-bahce
+npm install
+npm run ornek     # isteğe bağlı: altı yazı, üç figür ve notlu bir taslak
+npm start
+```
+
+| Adres | Ne |
+|---|---|
+| `http://127.0.0.1:8793` | Yazı masası, yalnız sen |
+| `http://127.0.0.1:8791` | Bahçe, okurun gördüğü |
+
+Durdurmak için `Ctrl+C`. `npm run ornek` var olan hiçbir dosyanın üstüne yazmaz. Örnekleri sonra silmek istersen yazıları masadan sil; dosyalar `icerik/cop/` klasörüne taşınır.
+
+## 3. Bahçeyi kendinin yap
+
+Masada `Ctrl+Shift+O` ile **Site** tarifini aç ve Kimlik bölümünü değiştir:
+
+> Sitenin adı Kuzey Defteri. Alt başlığı: "Matematik, dağlar ve ekmek." Yazarı Deniz.
+
+`Ctrl+Enter` ajana gönderir, sonuç aday olarak gelir. Ajansız yapmak istersen aynı bilgiyi `icerik/kod/site/site.json` dosyasına da elle yazabilirsin.
+
+## 4. Ajanı bağla
+
+```bash
+cp .env.example .env
+```
+
+`.env` içinde tek satır yeter:
+
+```bash
+BAHCE_AJAN=claude      # ya da codex, gemini, opencode, cursor, t3
+```
+
+Sonra bağlantıyı sına ve sunucuyu yeniden başlat:
+
+```bash
+npm run ajan
+npm start
+```
+
+`npm run ajan` hiçbir şeyi değiştirmez; ajandan yalnız durumu okumasını ister. Araç başına ayrıntı [ajanlar.md](ajanlar.md) dosyasındadır. Bağlamak istemezsen boş bırak: ajanını bu klasörde kendin açıp “açık notları yap” demen de yeter.
+
+## 5. Kendi içeriğin nerede?
+
+| Klasör | İçinde |
+|---|---|
+| `icerik/yazilar` | Taslakların, düz Markdown |
+| `icerik/yayin` | Okurun gördüğü kopyalar, notlardan arındırılmış |
+| `icerik/tarifler`, `icerik/kod` | Sayfaların doğal dildeki tarifi ve ondan çıkan kod |
+| `icerik/figurler`, `icerik/medya` | Figürler, fotoğraf ve videolar |
+| `kaynaklar/` | Ajana verdiğin ders notu, PDF, CSV, JSON, SQLite |
+| `veri/` | Öneriler, adaylar, ajanın çalışma masası, geri alma geçmişi |
+
+Bunların hiçbiri bu depoya girmez (`.gitignore`). `icerik/` kendi git geçmişini kendisi tutar. **Yedek için `icerik/`, `kaynaklar/`, `HAFIZA.md` ve `.env` yeter.**
+
+## 6. Sunucuda sürekli çalıştırmak
+
+Kullanıcı servisi olarak, `~/.config/systemd/user/zen-bahce.service`:
+
+```ini
+[Unit]
+Description=Zen Bahce
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/zen-bahce
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+```
+
+```bash
+systemctl --user enable --now zen-bahce
+loginctl enable-linger "$USER"
+journalctl --user -u zen-bahce -f
+```
+
+`npm` başka yerdeyse `command -v npm` çıktısını kullan. Servis, ajan komutunu da bulabilmelidir; bulamazsa `[Service]` altına `Environment=PATH=…` ekle.
+
+## 7. Masaya uzaktan erişmek
+
+Masa varsayılan olarak yalnız çalıştığı bilgisayardan açılır. İki güvenli yol var.
+
+**SSH tüneli**, ek ayar istemez:
+
+```bash
+ssh -L 8793:127.0.0.1:8793 -L 8791:127.0.0.1:8791 sunucun
+```
+
+**Tailscale**, sürekli erişim için. `.env`:
+
+```bash
+BAHCE_BAGLAN=127.0.0.1,100.x.y.z          # sunucunun Tailscale adresi
+BAHCE_HOSTLAR=sunucu,sunucu.agin.ts.net   # kullanacağın adlar
+BAHCE_SAHIP=sen@ornek.com                 # Tailscale oturum adın
+```
+
+Masa, bağlanan cihazın sahibini `tailscale whois` ile sorar ve yalnız `BAHCE_SAHIP` ile aynıysa açılır. Okur sayfasını ise ağındaki herkes görür. `BAHCE_SAHIP` boşken dışarıdan gelen herkes 403 alır.
+
+## 8. İnternete açmak
+
+**Dışarıya yalnız okur kapısı (8791) bağlanır. 8793 hiçbir zaman bağlanmaz.** Cloudflare Tunnel örneği, `~/.cloudflared/config.yml`:
+
+```yaml
+tunnel: TUNEL_KIMLIGI
+credentials-file: /home/KULLANICI/.cloudflared/TUNEL_KIMLIGI.json
+ingress:
+  - hostname: blog.ornek.com
+    service: http://127.0.0.1:8791
+  - service: http_status:404
+```
+
+Sonra `icerik/site.json` dosyasına kalıcı adresini yaz; RSS ve kalıcı bağlantılar onu kullanır:
+
+```json
+{ "adres": "https://blog.ornek.com" }
+```
+
+Yanlışlıkla 8793'ü tünele bağlarsan masa, tünelin eklediği başlıkları görüp 403 döner. Bu yalnız emniyet kemeridir, güvenme.
+
+## 9. Güncelleme
+
+```bash
+git pull
+npm install
+npm start
+```
+
+Yazıların, tariflerin ve sayfa kodun değişmez. `tohum/` yalnız eksik sayfaları ilk kez kurar.
+
+## 10. Sorun çıkarsa
+
+| Belirti | Neden ve çözüm |
+|---|---|
+| `Bağlı ajan yok` | `.env` içinde `BAHCE_AJAN` boş. Seç ve sunucuyu yeniden başlat |
+| `Ajan komutu bulunamadı` | Araç kurulu değil ya da servisin `PATH`inde yok |
+| `Ajan hata verdi` | `veri/ajan/son.log` dosyasına bak. Çoğunlukla araçta oturum açılmamıştır |
+| Ajan “izin gerekiyor” deyip duruyor | [ajanlar.md](ajanlar.md) içindeki izin bölümü |
+| `Yazı masası yalnız sahibine açık` | Uzaktan geliyorsun; 7. bölüm |
+| `Bilinmeyen adres` (421) | Kullandığın adı `BAHCE_HOSTLAR`a ekle |
+| `Görüntü alınamadı` | Chromium yok ya da adı farklı: `BAHCE_CHROMIUM=google-chrome` |
+| Sunucuda Chromium “No usable sandbox” diyor | Önce kullanıcı ad alanlarını aç. Olmuyorsa `BAHCE_KUMSUZ=1`; ne anlama geldiği [GUVENLIK.md](../GUVENLIK.md) içinde |
+| Kapı kullanımda | `BAHCE_OKUR` ve `BAHCE_MASA` ile değiştir |

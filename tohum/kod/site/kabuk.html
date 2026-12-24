@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr">
+<head>
+{{{bas}}}
+</head>
+<body class="{{sinif}}">
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust">
+  <a class="ad" href="/">{{site.ad}}</a>
+  <nav aria-label="Ana">{{#site.menu}}<a href="{{url}}"{{#burada}} aria-current="page"{{/burada}}>{{ad}}</a>{{/site.menu}}</nav>
+</header>
+<main id="icerik">
+{{{icerik}}}
+</main>
+<footer class="alt">
+  <div class="h-card"><a class="p-name u-url" rel="me" href="/">{{site.yazar}}</a>{{#site.baglantilar}} <a rel="me" class="u-url" href="{{url}}">{{ad}}</a>{{/site.baglantilar}}</div>
+  {{#site.komsu_var}}<div class="komsular"><h2>Komşu bahçeler</h2><ul>{{#site.komsular}}<li><a href="{{url}}">{{ad}}</a> <span>{{not}}</span></li>{{/site.komsular}}</ul></div>{{/site.komsu_var}}
+  <div class="kiyafet"><label for="kiyafet">Bahçenin kıyafeti</label><select id="kiyafet" data-kiyafet-sec></select></div>
+  <a class="besleme" href="/feed.xml">RSS</a>
+</footer>
+</body>
+</html>

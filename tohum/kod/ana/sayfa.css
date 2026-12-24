@@ -1,0 +1,49 @@
+/* Bahçe: yer burada ayrılır, çizimi sayfa.js kurar */
+.bahce { --kum: var(--zemin); --ad-rengi: var(--metin); container-type: inline-size; background: var(--kum) }
+.kum { position: relative; height: min(108cqw, 360px) }
+@container (min-width: 900px) { .kum { height: min(33.333cqw, 620px) } }
+@container (max-width: 639.9px) { .taslar li:nth-child(n+6) { display: none } }
+@container (max-width: 299.9px) { .taslar li:nth-child(n+5) { display: none } }
+
+/* Betik çalışmazsa: ortalanmış, kullanılır bağlantılar */
+.taslar { list-style: none; margin: 0; padding: 1rem 1.5rem; min-height: 100%; display: flex; flex-wrap: wrap; gap: .8rem 2rem; justify-content: center; align-content: center }
+.tas { color: var(--ad-rengi); text-decoration: none }
+.tas-adi { font-size: .84rem; font-weight: 650; line-height: 1.25; text-underline-offset: .2em }
+.tas:is(:hover, :focus-visible) .tas-adi { text-decoration: underline; text-decoration-thickness: 2px }
+
+.tirmik { position: absolute; inset: 0; display: block; pointer-events: none }
+.tirmik path { fill: none; stroke: var(--tirmik); stroke-width: 1.2 }
+.kuruldu .taslar { display: block; padding: 0; min-height: 0 }
+/* Tıklanan yer kutunun tamamı değil, taş ile addır */
+.kuruldu .tas { position: absolute; pointer-events: none }
+.kuruldu .tas:focus-visible { outline: none }
+.cakil { position: absolute; display: block; overflow: visible }
+.cakil .golge { fill: var(--golge) }
+.cakil .govde { fill: var(--tas); pointer-events: auto }
+.cakil .yosun { fill: var(--yosun) }
+.cakil .yosun-filiz { opacity: .5 }
+.cakil .halka { fill: none; stroke: none; stroke-width: 2.5 }
+.tas:focus-visible .halka { stroke: var(--vurgu) }
+.kuruldu .tas-adi { position: absolute; width: max-content; max-width: 11.5em; text-align: center; text-wrap: balance; overflow-wrap: anywhere; pointer-events: auto; background: var(--kum); border-radius: .5em; box-shadow: 0 0 .35em .3em var(--kum) }
+@container (min-width: 900px) { .kuruldu .tas-adi { max-width: none; white-space: nowrap } }
+@container (max-width: 359.9px) { .tas-adi { font-size: .78rem } }
+
+/* Karşılama */
+.giris { max-width: 70rem; margin-inline: auto; padding: 3rem 1.5rem 2.6rem }
+.giris h1 { font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 650; line-height: 1.12; max-width: 12em; margin: 0 }
+.sabit { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.2rem }
+.sabit:empty { display: none }
+
+/* Son yazılar ve yan sütun */
+.iki { max-width: 70rem; margin-inline: auto; padding: 0 1.5rem 4rem; display: grid; grid-template-columns: minmax(0, 1fr) 16rem; gap: 2.5rem 4rem; align-items: start }
+.iki h2 { font-size: 1.15rem; margin: 0 0 .9rem }
+.yan { display: grid; gap: 2.2rem }
+.yan:not(:has(section)) { display: none }
+.diziler { list-style: none; margin: 0; padding: 0 }
+.diziler li { padding: .25rem 0 }
+.yan .etiketler { margin: 0 }
+@media (max-width: 52rem) { .iki { grid-template-columns: minmax(0, 1fr) } }
+
+[data-kiyafet="2006"] .bahce { --kum: var(--su) }
+[data-kiyafet="2006"] .yan { background: var(--kod); border: 1px solid var(--cizgi); border-radius: var(--kose); padding: 1rem 1.2rem }
+[data-kiyafet="pencere-95"] .bahce { --kum: var(--masa); --ad-rengi: var(--kab-acik) }

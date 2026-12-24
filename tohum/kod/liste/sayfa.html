@@ -1,0 +1,13 @@
+<section class="h-feed dar">
+  <h1 class="p-name liste-basligi">{{baslik}}</h1>
+  <ul class="liste">
+{{#yazilar}}
+    <li class="h-entry">
+      <a class="u-url p-name" href="{{url}}">{{baslik}}</a>
+      <p class="p-summary">{{ozet}}</p>
+      <p class="kunye"><time class="dt-published" datetime="{{tarih_iso}}">{{tarih}}</time> <span class="ol ol-{{olgunluk_ad}}">{{olgunluk}}</span></p>
+    </li>
+{{/yazilar}}
+  </ul>
+  {{^yazilar}}<p>Burada henüz yayınlanmış bir yazı yok.</p>{{/yazilar}}
+</section>

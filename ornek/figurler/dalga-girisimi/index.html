@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dalga girişimi</title>
+<style>
+body { background: var(--yuzey); color: var(--metin); padding: 16px; font-size: 15px }
+canvas { display: block; width: 100%; aspect-ratio: 2/1; border-radius: var(--kose) }
+.d { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.6rem; margin-top: .9rem }
+label { display: grid; gap: .25rem } label span { display: flex; justify-content: space-between } input { width: 100% }
+p { margin: .8rem 0 0; color: var(--ikincil) }
+@media (max-width: 480px) { .d { grid-template-columns: 1fr } canvas { aspect-ratio: 3/2 } }
+</style></head><body>
+<canvas id="c" role="img" aria-label="İki kaynaktan yayılan dalgalar ve sağ kenardaki şiddet eğrisi"></canvas>
+<div class="d"><label><span>Kaynak aralığı <b id="ao"></b></span><input id="a" type="range" min="0.5" max="5" step="0.1" value="3"></label>
+<label><span>Dalga boyu <b id="lo"></b></span><input id="l" type="range" min="0.5" max="2" step="0.05" value="1"></label></div><p id="o"></p>
+<script>
+const c = document.getElementById("c"), x = c.getContext("2d"), a = document.getElementById("a"), l = document.getElementById("l"), az = matchMedia("(prefers-reduced-motion: reduce)");
+const t0 = document.createElement("canvas"), tx = t0.getContext("2d"); let R, t = 1.3, W, H;
+const renk = (n) => { const h = getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim(); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+const renkler = () => { R = { y: renk("yuzey"), m: renk("seri-2"), k: renk("seri-1"), t: renk("metin"), z: renk("zemin") }; };
+const tr = (n, b = 1) => n.toLocaleString("tr", { minimumFractionDigits: b, maximumFractionDigits: b });
+function boyut() { const d = Math.min(2, devicePixelRatio || 1); c.width = c.clientWidth * d; c.height = c.clientHeight * d; W = 360; H = c.width ? Math.round(W * c.height / c.width) : 0; t0.width = W; t0.height = H; }
+function ciz() {
+  if (!W || !(H > 0)) return; const ar = +a.value, lm = +l.value, k = 2 * Math.PI / lm, ol = 20 / W, im = tx.createImageData(W, H), sx = 1.4;
+  for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    const X = i * ol - sx, Y = (j - H / 2) * ol, r1 = Math.hypot(X, Y - ar / 2) + .15, r2 = Math.hypot(X, Y + ar / 2) + .15;
+    let s = Math.cos(k * r1 - t * 5) / Math.sqrt(r1) + Math.cos(k * r2 - t * 5) / Math.sqrt(r2); s = Math.max(-1, Math.min(1, s * 1.05));
+    const u = s > 0 ? R.m : R.k, g = Math.abs(s) ** .85, p = (j * W + i) * 4; for (let n = 0; n < 3; n++) im.data[p + n] = R.y[n] + (u[n] - R.y[n]) * g; im.data[p + 3] = 255;
+  }
+  tx.putImageData(im, 0, 0); x.imageSmoothingQuality = "high"; x.drawImage(t0, 0, 0, c.width, c.height);
+  const o = c.width / 20, en = c.width * .13, rgb = (v) => `rgb(${v.join()})`; x.fillStyle = rgb(R.y); x.fillRect(c.width - en, 0, en, c.height);
+  x.beginPath(); for (let j = 0; j <= 240; j++) { const Y = (j / 240 - .5) * c.height / o, X = 20 - sx - 2.6, f = k * (Math.hypot(X, Y - ar / 2) - Math.hypot(X, Y + ar / 2)) / 2, I = Math.cos(f) ** 2, px = c.width - en + 4 + I * (en - 12), py = j / 240 * c.height; j ? x.lineTo(px, py) : x.moveTo(px, py); }
+  x.strokeStyle = rgb(R.t); x.lineWidth = o * .07; x.stroke();
+  x.fillStyle = rgb(R.t); for (const s of [-1, 1]) { x.beginPath(); x.arc(sx * o, c.height / 2 + s * ar / 2 * o, o * .2, 0, 7); x.fill(); }
+}
+function yaz() { const ar = +a.value, lm = +l.value, n = Math.floor(ar / lm); document.getElementById("ao").textContent = tr(ar) + " cm"; document.getElementById("lo").textContent = tr(lm, 2) + " cm"; document.getElementById("o").textContent = `Aralık ${tr(ar / lm)} dalga boyu: ${2 * n + 1} güçlü yön var.` + (n ? ` İlki ${tr(Math.asin(lm / ar) * 180 / Math.PI, 0)} derecede.` : ""); }
+const yeni = () => { yaz(); if (az.matches) ciz(); }; a.oninput = l.oninput = yeni; addEventListener("kiyafet", () => { renkler(); ciz(); }); addEventListener("resize", () => { boyut(); ciz(); });
+renkler(); boyut(); yaz(); ciz(); let son = 0; const don = (z) => { if (son) t += Math.min(50, z - son) / 1000; son = z; ciz(); requestAnimationFrame(don); }; if (!az.matches) requestAnimationFrame(don);
+</script></body></html>

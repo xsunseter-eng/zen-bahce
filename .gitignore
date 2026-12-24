@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Senin bahçen: yazıların ve ajanın çalışma alanı bu depoya girmez
+/icerik/
+/veri/
+/kaynaklar/*
+!/kaynaklar/OKU.md
+/HAFIZA.md
+
+# Ayrı kurulan beceriler ve kişisel ayarlar
+/.claude/skills/
+/.agents/skills/
+.claude/settings.local.json

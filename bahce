@@ -1,0 +1,6 @@
+#!/bin/sh
+# Bahçıvan'ın tek aracı. Örnek: ./bahce durum
+cd "$(dirname "$0")" && [ -f dist/bahce.mjs ] || { echo "HATA: önce 'npm install && npm run build' çalıştır" >&2; exit 1; }
+[ -f .env ] && set -- --env-file=.env -- "$@" || set -- -- "$@"
+if [ "$1" = -- ]; then shift; e=; else e=$1; shift 2; fi
+BAHCE_KOK="$PWD" exec node $e --disable-warning=ExperimentalWarning dist/bahce.mjs "$@"

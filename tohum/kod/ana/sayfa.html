@@ -1,0 +1,38 @@
+<section class="bahce" aria-label="Bahçe">
+  <div class="kum">
+    <ul class="taslar">
+{{#yazilar:9}}
+      <li><a class="tas" href="{{url}}" data-slug="{{slug}}" data-kelime="{{kelime}}" data-olgunluk="{{olgunluk_ad}}"><span class="tas-adi">{{baslik}}</span></a></li>
+{{/yazilar}}
+    </ul>
+  </div>
+</section>
+<header class="giris">
+  <h1>{{site.altbaslik}}</h1>
+  <nav class="sabit" aria-label="Sayfalar">{{#sayfalar}}<a href="{{url}}">{{baslik}}</a>{{/sayfalar}}</nav>
+</header>
+<div class="iki">
+  <section class="h-feed">
+    <h2 class="p-name">Son yazılar</h2>
+    <ul class="liste">
+{{#yazilar}}
+      <li class="h-entry">
+        <a class="u-url p-name" href="{{url}}">{{baslik}}</a>
+        <p class="p-summary">{{ozet}}</p>
+        <p class="kunye"><time class="dt-published" datetime="{{tarih_iso}}">{{tarih}}</time> <span class="ol ol-{{olgunluk_ad}}">{{olgunluk}}</span></p>
+      </li>
+{{/yazilar}}
+    </ul>
+    {{^yazilar}}<p>Bahçe henüz boş. İlk taş yolda.</p>{{/yazilar}}
+  </section>
+  <aside class="yan" aria-label="Diziler ve etiketler">
+    {{#dizi_var}}<section>
+      <h2>Ders dizileri</h2>
+      <ul class="diziler">{{#diziler}}<li><a href="{{url}}">{{ad}}</a></li>{{/diziler}}</ul>
+    </section>{{/dizi_var}}
+    {{#etiket_var}}<section>
+      <h2>Etiketler</h2>
+      <p class="etiketler">{{#etiketler}}<a href="{{url}}">{{ad}}</a>{{/etiketler}}</p>
+    </section>{{/etiket_var}}
+  </aside>
+</div>

@@ -1,0 +1,19 @@
+/* Motorun kendi parçaları. Renkler sitenin değişkenlerinden gelir; sayfa stilleri bunları ezebilir. */
+.gomulu { margin: 0 }
+.grafik { margin: 2.2rem 0; padding: 1rem 1.1rem .7rem; background: var(--yuzey); border-radius: var(--kose, 4px); font: .95rem/1.4 var(--yt-baslik); color: var(--metin); position: relative }
+.grafik figcaption { font-weight: 650; margin-bottom: .5rem }
+.grafik svg { display: block; width: 100%; height: auto; overflow: visible }
+.grafik svg text { font: 13px var(--yt-baslik); fill: var(--ikincil); font-variant-numeric: tabular-nums }
+.grafik svg .g-ad, .grafik svg .g-deger { fill: var(--metin) }
+.grafik svg .g-deger { paint-order: stroke; stroke: var(--yuzey); stroke-width: 4px; stroke-linejoin: round }
+.g-izgara { stroke: var(--cizgi); stroke-width: 1 } .g-eksen { stroke: var(--ikincil); stroke-width: 1 } .g-ref { stroke: var(--ikincil); stroke-width: 1.5; stroke-dasharray: 6 4 }
+.g-cizgi { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round } .g-nokta { stroke: var(--yuzey); stroke-width: 2 }
+.g-cizgi.s1 { stroke: var(--seri-1) } .g-cizgi.s2 { stroke: var(--seri-2) } .g-cizgi.s3 { stroke: var(--seri-3) } .g-cizgi.s4 { stroke: var(--seri-4) }
+.g-dolu.s1 { fill: var(--seri-1) } .g-dolu.s2 { fill: var(--seri-2) } .g-dolu.s3 { fill: var(--seri-3) } .g-dolu.s4 { fill: var(--seri-4) }
+.g-lejant { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin-bottom: .5rem } .g-lejant i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem } .g-lejant i.cizgi { height: 2px; width: 1.1rem; border-radius: 0; vertical-align: .28em } .g-lejant i.sutun { border-radius: 2px }
+.g-lejant .s1 { background: var(--seri-1) } .g-lejant .s2 { background: var(--seri-2) } .g-lejant .s3 { background: var(--seri-3) } .g-lejant .s4 { background: var(--seri-4) }
+.g-dar { display: none !important } .g-imlec { stroke: var(--ikincil); stroke-width: 1 }
+.g-ipucu { position: absolute; pointer-events: none; background: var(--zemin); border: 1px solid var(--cizgi); border-radius: var(--kose, 4px); padding: .3rem .6rem; font-size: .88rem; white-space: nowrap; z-index: 2 }
+.g-tablo { margin-top: .5rem; color: var(--ikincil); font-size: .9rem } .g-tablo summary { cursor: pointer; width: max-content } .g-tablo table { font-size: .9rem; margin-top: .4rem }
+.grafik-hata { color: var(--seri-1); border: 1px solid; padding: .6rem .9rem; border-radius: var(--kose, 4px) }
+@media (max-width: 34rem) { .g-genis { display: none !important } .g-dar { display: block !important } .grafik { padding-inline: .7rem } }

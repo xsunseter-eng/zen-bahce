@@ -1,0 +1,37 @@
+{
+  "name": "zen-bahce",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Doğal dille yazılan, doğal dille tasarlanan kişisel blog. Kodunu ajanın yazar, kararı sen verirsin.",
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node --env-file-if-exists=.env dist/server.mjs",
+    "ornek": "node araclar/ornek.mjs",
+    "ajan": "node --env-file-if-exists=.env araclar/ajan-dene.mjs",
+    "pdf": "node araclar/pdf.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.4",
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@lezer/highlight": "^1.2.5",
+    "@replit/codemirror-vim": "^6.4.0",
+    "codemirror": "^6.0.2",
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
+    "libheif-js": "^1.23.7",
+    "markdown-it": "^15.2.1",
+    "markdown-it-footnote": "^4.1.0"
+  }
+}

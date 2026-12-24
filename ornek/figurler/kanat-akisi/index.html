@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kanat akışı</title>
+<style>
+body { background: var(--yuzey); color: var(--metin); padding: 16px; font-size: 15px }
+canvas { display: block; width: 100%; aspect-ratio: 2.1/1 }
+label { display: flex; gap: .9rem; align-items: center; margin-top: .7rem } input { flex: 1; min-width: 0 } b { min-width: 3.6em; text-align: right }
+.s { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1.5rem; margin: .6rem 0 0; color: var(--ikincil) } .s strong { color: var(--metin) }
+.r { display: inline-block; width: 1.4em; height: .28em; vertical-align: .25em; margin-right: .4em } .h { background: var(--seri-1) } .y { background: var(--seri-2) }
+@media (max-width: 480px) { canvas { aspect-ratio: 1.5/1 } }
+</style></head><body>
+<canvas id="c" role="img" aria-label="Kanat kesiti çevresindeki akım çizgileri"></canvas>
+<label>Hücum açısı <input id="a" type="range" min="-4" max="12" step="0.5" value="6"><b id="ao"></b></label>
+<div class="s"><span><i class="r h"></i>hızlı hava <i class="r y" style="margin-left:1em"></i>yavaş hava</span><span id="o"></span></div>
+<script>
+const c = document.getElementById("c"), x = c.getContext("2d"), s = document.getElementById("a"), az = matchMedia("(prefers-reduced-motion: reduce)");
+const mx = -.09, my = .11, R = Math.hypot(1 - mx, my), beta = Math.asin(my / R), tr = (n, b) => n.toLocaleString("tr", { minimumFractionDigits: b, maximumFractionDigits: b }).replace("-", "−");
+let Q = [], al, renkler, d, U;
+const mul = (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], bol = (a, b) => { const n = b[0] ** 2 + b[1] ** 2; return [(a[0] * b[0] + a[1] * b[1]) / n, (a[1] * b[0] - a[0] * b[1]) / n]; };
+const J = (z) => { const v = bol([1, 0], z); return [z[0] + v[0], z[1] + v[1]]; }, dJ = (z) => { const v = bol([1, 0], mul(z, z)); return [1 - v[0], -v[1]]; };
+const hiz = (z) => { const q = [z[0] - mx, z[1] - my], e = [Math.cos(al), -Math.sin(al)], q2 = mul(q, q), G = 2 * R * Math.sin(al + beta), b = bol([R * R * Math.cos(al), R * R * Math.sin(al)], q2), g = bol([0, G], q); return bol([e[0] - b[0] + g[0], e[1] - b[1] + g[1]], dJ(z)); };
+const ekran = (z) => { const w = J(z), k = Math.cos(al), n = Math.sin(al); return [w[0] * k + w[1] * n, -w[0] * n + w[1] * k]; };
+const adim = (z, h) => { const f = (z) => { const W = hiz(z), D = dJ(z), v = bol([W[0], -W[1]], D), m = Math.hypot(W[0], W[1]); return [v, m]; }, [v, m] = f(z), o = [z[0] + v[0] * h / 2, z[1] + v[1] * h / 2], [v2] = f(o); return [[z[0] + v2[0] * h, z[1] + v2[1] * h], m]; };
+function kur() {
+  al = s.value * Math.PI / 180; Q = [];
+  const ters = (w) => { const k = Math.cos(al), n = Math.sin(al), W = [w[0] * k - w[1] * n, w[0] * n + w[1] * k], a = mul(W, W), b = [a[0] - 4, a[1]], r = Math.hypot(b[0], b[1]); let q = [Math.sqrt((r + b[0]) / 2), Math.sign(b[1] || 1) * Math.sqrt((r - b[0]) / 2)]; if (q[0] * W[0] + q[1] * W[1] < 0) q = [-q[0], -q[1]]; return [(W[0] + q[0]) / 2, (W[1] + q[1]) / 2]; };
+  for (let i = 0; i < 25; i++) { let z = ters([-4.6, -2.4 + i * .2]); const l = []; for (let n = 0; n < 700; n++) { const p = ekran(z); if (p[0] > 4.4) break; const [y, m] = adim(z, .03); if (!isFinite(y[0])) break; l.push([p[0], p[1], Math.min(m, 2.2)]); z = y; } Q.push(l); }
+  document.getElementById("ao").textContent = tr(+s.value, 1) + "°"; const u = J([1, 0])[0], b0 = Math.min(...Array.from({ length: 200 }, (_, i) => J([mx + R * Math.cos(i / 31.8), my + R * Math.sin(i / 31.8)])[0]));
+  document.getElementById("o").innerHTML = "Kaldırma katsayısı C<sub>L</sub> = <strong>" + tr(8 * Math.PI * R * Math.sin(al + beta) / (u - b0), 2) + "</strong>";
+}
+const hex = (n) => { const h = getComputedStyle(document.documentElement).getPropertyValue("--" + n).trim(); return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); };
+const oku = () => { renkler = { h: hex("seri-1"), y: hex("seri-2"), o: hex("ikincil"), z: hex("yuzey"), m: hex("metin") }; };
+const ton = (m) => { const t = Math.max(-1, Math.min(1, (m - 1) / .55)), a = renkler.o, b = t > 0 ? renkler.h : renkler.y; return `rgb(${a.map((v, i) => Math.round(v * .55 + renkler.z[i] * .45 + (b[i] - v * .55 - renkler.z[i] * .45) * Math.abs(t) ** .7)).join()})`; };
+function boyut() { d = Math.min(2, devicePixelRatio || 1); c.width = c.clientWidth * d; c.height = c.clientHeight * d; U = c.width / 7.4; }
+let t = 0;
+function ciz() {
+  const X = (p) => c.width / 2 + p[0] * U, Y = (p) => c.height / 2 - p[1] * U + .1 * U; x.clearRect(0, 0, c.width, c.height); x.lineCap = "round"; x.lineWidth = 1.7 * d;
+  for (const l of Q) for (let i = 4; i < l.length; i += 4) { x.strokeStyle = ton(l[i][2]); x.beginPath(); x.moveTo(X(l[i - 4]), Y(l[i - 4])); for (let j = i - 3; j <= i; j++) x.lineTo(X(l[j]), Y(l[j])); x.stroke(); }
+  Q.forEach((l, k) => { for (let i = (t * 33 + k * 17) % 46; i < l.length; i += 46) { const p = l[Math.floor(i)]; x.fillStyle = ton(p[2]); x.beginPath(); x.arc(X(p), Y(p), 3.1 * d, 0, 7); x.fill(); } });
+  x.beginPath(); for (let i = 0; i <= 160; i++) { const a = i / 160 * 2 * Math.PI, p = ekran([mx + R * Math.cos(a), my + R * Math.sin(a)]); i ? x.lineTo(X(p), Y(p)) : x.moveTo(X(p), Y(p)); } x.closePath(); x.fillStyle = `rgb(${renkler.z.map((v, i) => Math.round(v * .72 + renkler.o[i] * .28)).join()})`; x.fill(); x.strokeStyle = `rgb(${renkler.m.join()})`; x.lineWidth = 2 * d; x.stroke();
+}
+s.oninput = () => { kur(); ciz(); }; addEventListener("kiyafet", () => { oku(); ciz(); }); addEventListener("resize", () => { boyut(); ciz(); });
+oku(); boyut(); kur(); ciz(); let son = 0; const don = (z) => { if (son) t += Math.min(50, z - son) / 1000; son = z; ciz(); requestAnimationFrame(don); }; if (!az.matches) requestAnimationFrame(don);
+</script></body></html>

@@ -1,0 +1,6 @@
+# Gemini CLI için izinler: Bahçıvan yalnız kendi aracını sormadan çalıştırır.
+[[rule]]
+toolName = "run_shell_command"
+commandPrefix = ["./bahce", "node veri/atolye/", "ls", "grep"]
+decision = "allow"
+priority = 200

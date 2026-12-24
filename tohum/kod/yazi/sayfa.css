@@ -1,0 +1,42 @@
+.dizi { margin: 0 0 .5rem }
+.icindekiler { margin: 2rem 0; padding: .3rem 0; border-block: 1px solid var(--cizgi) }
+.yazi { font: 1.22rem/1.7 var(--yt-metin); margin-top: 2.4rem; overflow-wrap: break-word }
+.yazi h2, .yazi h3, .yazi h4 { font-family: var(--yt-baslik); margin: 2.6em 0 .6em; scroll-margin-top: 1rem }
+.yazi h2 { font-size: 1.5rem }
+.yazi h3 { font-size: 1.2rem; margin-top: 2em }
+.yazi img, .yazi video { max-width: 100%; height: auto }
+.yazi blockquote { margin: 1.6em 0; padding: 0 0 0 1.4rem; border-left: 1px solid var(--ikincil); color: var(--ikincil) }
+.figur { display: block; margin: 2.2rem 0 }
+.figur iframe { display: block; width: 100%; border: 0; background: var(--yuzey); border-radius: var(--kose) }
+.altyazi { display: block; margin-top: .6rem; font: .97rem/1.5 var(--yt-baslik); color: var(--ikincil) }
+@media (min-width: 64rem) {
+  .figur { margin-inline: -7rem }
+  .figur .altyazi { margin-inline: 7rem }
+  .figur img { margin-inline: auto; display: block }
+}
+.yazi code { font: .86em var(--yt-kod) }
+.yazi :not(pre) > code { background: var(--kod); padding: .1em .3em; border-radius: 3px }
+.yazi pre { background: var(--kod); padding: 1rem 1.2rem; border-radius: var(--kose); overflow-x: auto; line-height: 1.55 }
+.hljs-keyword, .hljs-built_in, .hljs-type { color: var(--vurgu) }
+.hljs-comment { color: var(--ikincil); font-style: italic }
+.hljs-string, .hljs-number { color: var(--seri-1) }
+.hljs-title { font-weight: 700 }
+.formul, .tablo { overflow-x: auto; overflow-y: hidden; margin: 1.4em 0 }
+table { border-collapse: collapse; font: 1rem/1.5 var(--yt-baslik); min-width: 60% }
+th, td { text-align: left; padding: .5rem 1rem .5rem 0; border-bottom: 1px solid var(--cizgi) }
+.ekilmemis { border-bottom: 1px dashed var(--ikincil) }
+.footnotes { font-size: 1rem }
+hr { border: 0; border-top: 1px solid var(--cizgi); margin: 2.5rem 0 }
+.sirali { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 2rem }
+.geri { margin-top: 2.5rem }
+.geri h2 { font-size: 1.1rem }
+.yazi .boy-kucuk { max-width: 24rem; margin-inline: auto }
+.yazi .boy-tam { margin-inline: calc(50% - 50vw + .5rem) }
+.yazi .boy-tam .altyazi { max-width: 40rem; margin-inline: auto }
+.figur img, .figur video { display: block; width: 100%; height: auto; border-radius: var(--kose) }
+.figur audio { width: 100% }
+.galeri { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2.2rem 0 }
+.galeri .figur { flex: var(--oran, 1) 1 calc(var(--oran, 1) * 9rem); margin: 0 }
+.galeri .altyazi { margin-inline: 0 }
+.dosya { display: inline-block; padding: .6rem 1rem; border: 1px solid var(--cizgi); border-radius: var(--kose); font: 1rem var(--yt-baslik) }
+[data-kiyafet="2006"] .yazi { font-size: 15px }
