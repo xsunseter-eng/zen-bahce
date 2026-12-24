@@ -4,7 +4,7 @@ Bu belge blogu kullanan değil, **motorun kodunu değiştiren** kişi ve ajanlar
 
 ```bash
 npm install
-npm test            # önce npm run build; testler dist/ kullanır
+npm test            # önce derler, sonra sınar; testler dist/ kullanır
 npm start           # derler ve çalıştırır
 npm run pdf         # belgeler/pdf/ klasörünü yeniden üretir (Chromium gerekir)
 ```

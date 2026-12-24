@@ -12,7 +12,7 @@
     "ornek": "node araclar/ornek.mjs",
     "ajan": "node --env-file-if-exists=.env araclar/ajan-dene.mjs",
     "pdf": "node araclar/pdf.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node build.mjs && node --test test/*.test.mjs"
   },
   "devDependencies": {
     "@codemirror/autocomplete": "^6.20.4",
