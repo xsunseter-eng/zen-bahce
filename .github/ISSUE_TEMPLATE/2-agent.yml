@@ -1,0 +1,24 @@
+name: Agent report · Ajan denemesi
+description: Tell us how a real run with your agent went, good or bad · Gerçek bir deneme nasıl geçti, iyi ya da kötü
+labels: [documentation]
+body:
+  - type: input
+    id: arac
+    attributes:
+      label: Tool, version, model · Araç, sürüm, model
+    validations: { required: true }
+  - type: checkboxes
+    id: denenen
+    attributes:
+      label: What worked? · Ne çalıştı?
+      options:
+        - label: "`npm run ajan` connected · bağlandı"
+        - label: "A note became a proposal · Bir not öneriye dönüştü"
+        - label: "A recipe change became a page candidate · Bir tarif değişikliği sayfa adayı oldu"
+        - label: "A new figure · Yeni bir figür"
+  - type: textarea
+    id: ayrinti
+    attributes:
+      label: Settings and what went wrong · Ayarlar ve takılan yerler
+      description: "`veri/ajan/son.log` helps. Remove private text first. · Günlük işe yarar; önce özel metinleri çıkar."
+    validations: { required: true }

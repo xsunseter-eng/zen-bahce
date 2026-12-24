@@ -1,193 +1,102 @@
 <h1 align="center">🪨 Zen Bahçe</h1>
 
-<p align="center"><b>Cümleyle yazılan, cümleyle tasarlanan kişisel blog.</b><br>
-Sen anlatırsın, ajanın kodunu yazar, karar yine senin olur.</p>
+<p align="center"><b>A personal blog you write, and design, in plain sentences.</b><br>
+You describe it, your coding agent writes the code, and you make the call.</p>
 
-<p align="center">
-<a href="https://github.com/xsunseter-eng/zen-bahce/actions/workflows/test.yml"><img src="https://github.com/xsunseter-eng/zen-bahce/actions/workflows/test.yml/badge.svg" alt="Testler"></a>
-<img src="https://img.shields.io/badge/node-%E2%89%A5%2022.13-3f6425" alt="Node 22.13 ya da yenisi">
-<a href="LICENSE"><img src="https://img.shields.io/badge/lisans-MIT-3f6425" alt="MIT lisansı"></a>
-</p>
+<p align="center"><a href="README.md">Türkçe</a> · <b>English</b></p>
 
-<p align="center"><b>Türkçe</b> · <a href="README.en.md">English</a></p>
+<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="The same home page in eight outfits, from sand and night to 1998, terminal and newspaper"></p>
 
-<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
+*Zen Bahçe* is Turkish for “Zen Garden”. Every stone on the home page is a post. Rake lines bend around the stones, and stones gather moss as posts mature. None of that is hard-coded; it comes from sentences like this one:
 
-<p align="center">
-<a href="#beş-dakikada-kur">Kur</a> · <a href="#nasıl-çalışır">Nasıl çalışır</a> · <a href="#ajanını-seç">Ajanını seç</a> · <a href="#her-şeyi-düzenle">Düzenle</a> · <a href="PROMPT.md">Hazır komutlar</a> · <a href="#pdf-rehberler">PDF rehberler</a>
-</p>
+> *“Each post is a stone: a flat, rounded, slightly irregular pebble. Longer posts have larger stones. A stone gathers moss as its post matures.”*
 
----
+Change the sentence and the page changes.
 
-Ana sayfadaki her taş bir yazıdır. Tırmık çizgileri taşların çevresinden dolaşır. Yazı olgunlaştıkça taşı yosun tutar. Bunların hiçbiri motorda yazılı değil: hepsi şu türden cümlelerden çıkıyor.
+> [!NOTE]
+> The interface, commands and starter pages are in Turkish. Agents handle that well: write your notes and recipes in English and ask yours to translate the pages' visible text. The desk's own labels live in `web/`.
 
-> *“Her yazı bir taştır. Taş yassı, köşesiz, hafif düzensiz bir çakıldır. Uzun yazının taşı büyüktür. Taş, yazı olgunlaştıkça yosun tutar.”*
-
-Cümleyi değiştirirsin, sayfa değişir.
-
-## Neler yapar?
+## What you get
 
 | | |
 |---|---|
-| **Yazı masası** | Tam ekran, sakin, baştan sona klavyeyle. Metin defter hücrelerine ayrılır; formül ve grafik sen yazarken oluşur. |
-| **Bahçe** | Okurun gördüğü ayrı adres. Yalnız yayımladığın kopyayı bilir. RSS, JSON beslemesi, geri bağlar ve IndieWeb işaretleri hazır. |
-| **Bahçıvan** | Kendi kodlama ajanın. Yazının içine bıraktığın notları yapar, sayfaları cümlelerinden koda çevirir. |
-| **Tarifler** | Menü, ana sayfa, renkler dahil her görünüş düz Türkçe bir dosyadır. Kod ondan derlenir. |
+| **Desk** | Calm, full-screen, keyboard-driven. Text splits into notebook cells; formulas and charts render as you type. |
+| **Garden** | A separate address for readers that only knows published copies. Atom and JSON feeds, backlinks and IndieWeb markup included. |
+| **Gardener** | Your own coding agent. It carries out notes you leave in drafts and compiles your sentences into page code. |
+| **Recipes** | Every look, including the menu, home page and colours, is a plain-language file. Code is compiled from it. |
 
 <table><tr>
-<td width="50%"><img src="belgeler/gorsel/m-defter.jpg" alt="Yazı masası: başlık, formül ve yazarken çizilen grafik"><br><sub>Yazı masası. Ekranda yalnız metnin var.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/m-oneri1.jpg" alt="Notun altında canlı duran grafik önerisi, Kabul et ve Reddet düğmeleri"><br><sub>Öneri notun altında canlı durur. Kabul et ya da nedenini yazıp reddet.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/m-defter.jpg" alt="The writing desk with a formula and a live chart"><br><sub>The desk: only your text on screen.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/m-oneri1.jpg" alt="A live chart proposal under a note, with accept and reject buttons"><br><sub>Proposals appear live under your note.</sub></td>
 </tr></table>
 
-## Beş dakikada kur
+## Install
 
-Node.js 22.13+ ve git yeter.
+You need Node.js 22.13+ and git. Developed and tested on Linux; macOS and WSL are untested, and native Windows is not supported.
 
 ```bash
 git clone https://github.com/xsunseter-eng/zen-bahce.git
 cd zen-bahce
 npm install
-npm run ornek     # isteğe bağlı örnek bahçe
+npm run ornek     # optional sample garden
 npm start
 ```
 
-- Yazı masası: `http://127.0.0.1:8793`
-- Okurun gördüğü bahçe: `http://127.0.0.1:8791`
+Desk: `http://127.0.0.1:8793` · Garden: `http://127.0.0.1:8791`
 
-Ajanını bağla:
+Connect your agent:
 
 ```bash
-cp .env.example .env    # içinde BAHCE_AJAN=claude (ya da codex, gemini, opencode, cursor)
-npm run ajan            # bağlantıyı sınar, hiçbir şeyi değiştirmez
+cp .env.example .env    # set BAHCE_AJAN=claude, codex, gemini, opencode, cursor or t3
+npm run ajan            # checks the connection, changes nothing
 ```
 
-Kurulumu da ajanına yaptırabilirsin: [PROMPT.md](PROMPT.md) içindeki ilk komutu yapıştır. Sunucu, Tailscale, Cloudflare tüneli, güncelleme ve sorun giderme [kurulum belgesinde](belgeler/kurulum.md).
+Any other tool works through `BAHCE_AJAN_KOMUT=["tool","flag","{mesaj}"]`, where `{mesaj}` becomes the request. Without it, the request goes to standard input. You can also connect nothing: open your agent in this folder and say “Read AGENTS.md and do the open notes.”
+
+Day-to-day use happened through T3 Code. For the other tools, tests confirm that the request arrives intact, but a full real job has not been run with each one.
 
 > [!WARNING]
-> İnternete yalnız okur kapısını (8791) aç. Masa (8793) yazma yetkilidir, tünele hiçbir zaman bağlanmaz. Ayrıntı: [GUVENLIK.md](GUVENLIK.md).
+> Expose only the reader port (8791) to the internet, never the desk (8793). See [GUVENLIK.md](GUVENLIK.md).
 
-## Nasıl çalışır?
+## How it works
 
-```mermaid
-flowchart LR
-  Y([Sen]) -->|yazı ve notlar| M[Yazı masası]
-  Y -->|cümle| T[Tarif]
-  M --> A{{Bahçıvan<br>senin ajanın}}
-  T --> A
-  A -->|öneri| K{Kararın}
-  A -->|sayfa adayı| K
-  K -->|kabul| C[(icerik/)]
-  K -->|ret ve nedeni| A
-  C -->|yalnız yayımlananlar| O[Okurun bahçesi]
+1. Leave a note in a draft, such as `%% grafik: load ratio by number of stages %%`, or change a sentence in a recipe.
+2. Press `Ctrl+Enter`. Your agent opens in this folder and reads [AGENTS.md](AGENTS.md).
+3. It never writes into your text or live pages. Text changes arrive as **proposals**, page changes as **candidates** you compare side by side.
+4. Accept, or reject with a reason that the agent reads next time. Every compile can be undone.
+
+Small requests stay small: only changed recipes are compiled, and a candidate that rewrites most of a file for a one-sentence change is refused. Colours live in one file, so changing the palette restyles every chart and figure without redrawing any. Contrast, external resources and reduced motion are checked automatically.
+
+<p align="center"><img src="belgeler/gorsel/kanat.gif" width="560" alt="Interactive wing-flow figure: air over the wing speeds up as the angle grows"></p>
+
+## anatomy is only an example
+
+One sample figure was made with [anatomy](https://github.com/wheresryan22/anatomy), a separate MIT-licensed drawing skill. **This project does not depend on it.** It is not bundled, and the wing figure above uses plain canvas. A figure is just one self-contained HTML file, so you can use SVG, D3, p5.js, three.js or anything else you can inline. [TAKIMLAR.md](TAKIMLAR.md) (Turkish) shows how to add or remove a kit.
+
+To install it anyway:
+
+```bash
+git clone --depth 1 https://github.com/wheresryan22/anatomy.git .claude/skills/anatomy
 ```
 
-**Yazarken** uğraşmak istemediğin yere not bırakırsın:
+## Where to edit things
 
-```text
-%% grafik: basamak sayısına göre taşınabilen yük oranı, kabaca %%
-%% soru: Ay'a gidiş kaç km/s ister? %%
-```
-
-`Ctrl+Enter` notları ajanına gönderir. Ajan metnine doğrudan yazamaz; her şey öneri olarak gelir.
-
-**Tasarlarken** tarifteki cümleyi değiştirirsin ya da sohbette söylersin. Sonuç hemen yayına girmez, **aday** olur: eski ve yeni hali aynı ekranda değiştirerek bakar, sonra karar verirsin.
-
-<table><tr>
-<td width="50%"><img src="belgeler/gorsel/m-tarif.jpg" alt="Site tarifi: kimlik, duygu ve renkler düz Türkçe yazılmış"><br><sub>Sitenin kaynağı: düz Türkçe bir tarif.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/m-aday2.jpg" alt="Son yazıların kartlı hali, üstte Şimdiki ve Aday düğmeleri"><br><sub>“Son yazılar kart olsun” dedikten sonra gelen aday.</sub></td>
-</tr></table>
-
-### Küçük istek neden bütün siteyi bozmuyor?
-
-- Her sayfanın son derlendiği tarif saklanır. **Yalnız değişen tarif derlenir**; noktalama düzeltmesi hiçbir şeyi yeniden yapmaz.
-- Tarifte bir cümle değişip kodun çoğu yeniden yazılmışsa **aday geri çevrilir**.
-- Renklerin **tek yeri** vardır. Grafik ve figürler oradan miras alır; paleti değiştirmek hiçbir figürü yeniden çizdirmez.
-- Karşıtlık, dış kaynak, bozuk şablon ve hareket azaltma her adayda **otomatik denetlenir**.
-- Her derlemenin önceki hali durur; geri alabilirsin.
-
-## Ajanını seç
-
-Bahçıvan bir program değil, bir iş tanımıdır: kuralları [AGENTS.md](AGENTS.md), elleri `./bahce` komutu. Hangi aracı kullanırsan kullan aynı kurallarla çalışır.
-
-| Araç | Ayar |
+| You want to change | Say it to your agent, or open |
 |---|---|
-| Claude Code | `BAHCE_AJAN=claude` |
-| Codex CLI | `BAHCE_AJAN=codex` |
-| Gemini CLI | `BAHCE_AJAN=gemini` |
-| OpenCode | `BAHCE_AJAN=opencode` |
-| Cursor CLI | `BAHCE_AJAN=cursor` |
-| T3 Code | `BAHCE_AJAN=t3` |
-| Başka bir araç | `BAHCE_AJAN_KOMUT=["araç","seçenek","{mesaj}"]` |
-| Bağlamadan | Ajanını bu klasörde aç: “AGENTS.md'yi oku, açık notları yap.” |
+| Name, tagline, menu | `icerik/kod/site/site.json` |
+| Colours, fonts, outfits | `icerik/kod/site/degiskenler.css` |
+| Home page | `icerik/tarifler/ana.md`, then `icerik/kod/ana/` |
+| Agent rules | `AGENTS.md` |
+| Agent connectors | `src/ajan.mjs` |
 
-Her aracın kuralları nereden okuduğu, dar izin dosyaları ve hangi bağlantının ne kadar denendiği [ajanlar.md](belgeler/ajanlar.md) içinde. Kısaca: günlük kullanım T3 Code ile yapıldı; ötekilerde iletinin doğru ulaştığı testle sınanıyor, baştan sona gerçek iş her araçla yapılmadı.
+Your writing lives in `icerik/`, `kaynaklar/` and `veri/`, none of which enter this repository.
 
-## Her şeyi düzenle
+## Ready-made prompts and guides
 
-| Söyle | Olan |
-|---|---|
-| “Son yazılar beş tane olsun yeter.” | 1 satır kod değişir |
-| “Taşlar bir tık iri, yosun biraz soluk olsun.” | 4 satır değişir |
-| “Menüde Arşiv yerine ‘Bütün yazılar’ yazsın.” | Yalnız menü ayarı değişir |
-| “/zaman diye bir sayfam olsun, yazılar çizgide dursun.” | Yeni sayfa, kendi tarifiyle |
+[PROMPT.md](PROMPT.md#english) has English prompts for installing this garden and for building your own from scratch. The detailed documents and [PDF guides](belgeler/pdf) are in Turkish.
 
-Bunlar gerçek denemelerin sonucu. Sonuncusu:
+## Who made this?
 
-<p align="center"><img src="belgeler/gorsel/a-zaman.jpg" width="640" alt="Zaman sayfası: yazılar yıllara göre dikey bir çizgide"></p>
+The idea, taste and decisions belong to the repository owner. Claude (Anthropic) wrote most of the code, sample posts and documentation in conversation with them. The garden's own agent wrote the home page from the Turkish recipe alone, without seeing the previous code. Measurements in the sample posts are illustrative.
 
-Renk değişkenleri, menü ayarı, şablon dili ve elle kod yazma yolu: [duzenleme.md](belgeler/duzenleme.md).
-
-## Yazının içinde
-
-<table><tr>
-<td width="50%"><img src="belgeler/gorsel/kanat.gif" alt="Kanat akışı figürü: açı arttıkça üstteki hava hızlanıyor"><br><sub>Etkileşimli figür. Çizgiler elle çizilmedi, akış hesaplanıyor.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/g1.jpg" alt="Kuram ile gerçek kanadın karşılaştırıldığı grafik"><br><sub>Grafik düz metinden çıkar; renk, eksen ve veri tablosu kendiliğinden gelir.</sub></td>
-</tr></table>
-
-````text
-```grafik
-başlık: Kuram nerede gerçekten ayrılır?
-x: hücum açısı (derece) 0..18
-y: C_L
-çizgi "ince kanat kuramı": 0.1097x
-çizgi "temsili gerçek kanat": 0 0; 4 0.42; 8 0.82; 14 1.2; 18 0.8
-referans "en çok": 1.2
-```
-````
-
-Fotoğraf, video, iPhone HEIC dosyaları, KaTeX formülleri, dipnotlar ve `[[yazılar arası bağlar]]` da hazır. Fotoğraftaki konum bilgisi silinir.
-
-### anatomy yalnız bir örnek
-
-Aşağıdaki Güneş düzeneği, [anatomy](https://github.com/wheresryan22/anatomy) adlı ayrı bir çizim becerisiyle yapıldı. **Bu proje ona bağlı değildir.** Depoya konmadı, kurman gerekmez; ajanın düz SVG ve canvas ile de çizer, yukarıdaki kanat figürü öyle yapıldı. anatomy, bir takımın nasıl bağlandığını gösteren örnektir.
-
-<p align="center"><img src="belgeler/gorsel/f-gunes-varsayilan.jpg" width="620" alt="Kollu Güneş düzeneği: gezegenler gerçek sürelerle dönüyor"></p>
-
-three.js, D3, p5.js ya da kendi takımını bağlamak, anatomy'yi kurmak veya tümüyle çıkarmak: [TAKIMLAR.md](TAKIMLAR.md).
-
-## PDF rehberler
-
-| Rehber | İçinde |
-|---|---|
-| 📘 [Resimli rehber](belgeler/pdf/1-resimli-rehber.pdf) | Masa, Bahçıvan, figürler ve sekiz kıyafet, bol görselle |
-| 📗 [Kurulum ve ajanlar](belgeler/pdf/2-kurulum-ve-ajanlar.pdf) | Kurulum, sunucu, güvenlik, her ajan aracı |
-| 📙 [Düzenleme ve çizim takımları](belgeler/pdf/3-duzenleme-ve-takimlar.pdf) | Tarifler, renkler, menü, anatomy ve kendi takımın, hazır komutlar |
-
-## Sınırlar
-
-- Arayüz ve hazır sayfalar Türkçedir. Sayfa metinlerini ajanına çevirtebilirsin; masanın dili kodun içindedir.
-- Defter hücrelerinde kod çalışmaz, yalnız gösterilir. Yorum ve webmention yoktur.
-- Yazı türleri (ders, hobi, not) motorda sabittir. Yeni bölüm için etiket kullan.
-- Linux'ta geliştirildi ve denendi. macOS ve WSL denenmedi; Windows'ta doğrudan çalışmaz.
-- Telefon görünüşü tarayıcıda telefon genişliğinde denendi, gerçek telefonda değil.
-- Ajanın çıktısı ajana bağlıdır. Bu yüzden her değişiklik senin onayından geçer.
-
-## Bunu kim yaptı?
-
-Fikir, zevk ve kararlar deponun sahibinin. Kodun, örnek yazıların ve bu belgelerin çoğunu Claude (Anthropic), sahibiyle konuşa konuşa yazdı. Ana sayfanın kodunu ise bahçenin kendi ajanı, eski kodu görmeden, yalnız Türkçe tariften sıfırdan yazdı. Proje kendi iddiasını böyle sınadı.
-
-Örnek yazılardaki ölçümler gösterim içindir, gerçek deney verisi sayma.
-
-## Katkı ve lisans
-
-Motoru değiştirmek istersen [GELISTIRME.md](GELISTIRME.md) ile başla. Kod [MIT](LICENSE) lisanslıdır; kullanılan paketler [UCUNCU_TARAF.md](UCUNCU_TARAF.md) içindedir.
+[MIT](LICENSE) · [Third-party notices](UCUNCU_TARAF.md)

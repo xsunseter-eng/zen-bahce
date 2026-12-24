@@ -1,0 +1,16 @@
+name: Idea · Öneri
+description: Something the engine should do · Motorun yapması gereken bir şey
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: "A change to how your own site looks needs no engine change: ask your agent. · Kendi sitenin görünüşü için motoru değiştirmek gerekmez, ajanına söyle."
+  - type: textarea
+    id: sorun
+    attributes:
+      label: What are you trying to do? · Ne yapmaya çalışıyorsun?
+    validations: { required: true }
+  - type: textarea
+    id: oneri
+    attributes:
+      label: Your suggestion · Önerin

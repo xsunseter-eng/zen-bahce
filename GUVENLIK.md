@@ -1,5 +1,7 @@
 # Güvenlik
 
+[English](SECURITY.md)
+
 ## Sınırlar
 
 - **İki ayrı kapı.** Okur (8791) yalnız yayımlanmış kopyaları sunar. Masa (8793) yazma yetkilidir ve **internete hiçbir zaman açılmaz**.

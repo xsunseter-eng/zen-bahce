@@ -1,0 +1,30 @@
+name: Bug · Hata
+description: Something does not work · Bir şey çalışmıyor
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Security problem? Use Security → Report a vulnerability instead. · Güvenlik açığıysa buraya yazma, Security → Report a vulnerability yolunu kullan."
+  - type: textarea
+    id: ne
+    attributes:
+      label: What happened, and what did you expect? · Ne oldu, ne bekliyordun?
+    validations: { required: true }
+  - type: textarea
+    id: adimlar
+    attributes:
+      label: Steps to repeat it · Nasıl tekrarlanır?
+      placeholder: "1. npm start …"
+    validations: { required: true }
+  - type: input
+    id: ortam
+    attributes:
+      label: System, Node version, browser · Sistem, Node sürümü, tarayıcı
+      placeholder: "Debian 13, Node 24.1, Firefox 146"
+    validations: { required: true }
+  - type: textarea
+    id: cikti
+    attributes:
+      label: Output · Çıktı
+      description: "Remove private text, addresses and keys first. · Önce özel metinleri, adresleri ve anahtarları çıkar."
+      render: text
