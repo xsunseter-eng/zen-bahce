@@ -63,7 +63,7 @@ export function atom(site, l, adres) {
   return `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr"><title>${kac(site.ad)}</title><subtitle>${kac(site.altbaslik)}</subtitle><id>${kac(adres)}/</id><link href="${kac(adres)}/"/><link rel="self" href="${kac(adres)}/feed.xml"/><updated>${y.map(t).sort().at(-1) ?? "2026-01-01T00:00:00Z"}</updated><author><name>${kac(site.yazar)}</name></author>${y.map((x) => `<entry><title>${kac(x.meta.baslik)}</title><id>${kac(adres)}/${x.slug}</id><link href="${kac(adres)}/${x.slug}"/><published>${x.meta.yayin}</published><updated>${t(x)}</updated><summary>${kac(ozetle(x))}</summary><content type="html">${kac(mutlak(isle(x.govde, { tek: true, cozumle: (s) => l.find((q) => q.slug === s)?.meta.baslik }), adres))}</content></entry>`).join("")}</feed>`;
 }
 export const jsonFeed = (site, l, adres) => JSON.stringify({ version: "https://jsonfeed.org/version/1.1", title: site.ad, home_page_url: `${adres}/`, feed_url: `${adres}/feed.json`, language: "tr",
-  items: l.filter((x) => x.meta.tur !== "sayfa").slice(0, 30).map((x) => ({ id: `${adres}/${x.slug}`, url: `${adres}/${x.slug}`, title: x.meta.baslik, summary: ozetle(x), content_html: mutlak(isle(x.govde, { tek: true }), adres), date_published: x.meta.yayin, tags: x.meta.etiketler })) });
+  items: l.filter((x) => x.meta.tur !== "sayfa").slice(0, 30).map((x) => ({ id: `${adres}/${x.slug}`, url: `${adres}/${x.slug}`, title: x.meta.baslik, summary: ozetle(x), content_html: mutlak(isle(x.govde, { tek: true, cozumle: (s) => l.find((q) => q.slug === s)?.meta.baslik }), adres), date_published: x.meta.yayin, tags: x.meta.etiketler })) });
 
 
 export function yol(o, l, p) {

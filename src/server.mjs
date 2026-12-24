@@ -156,7 +156,8 @@ function ajanaYolla(ad) {
 }
 
 async function masa(q, r) {
-  const host = (q.headers.host || "").replace(/:\d+$/, "").toLowerCase(), u = new URL(q.url, "http://x"), p = decodeURIComponent(u.pathname);
+  const host = (q.headers.host || "").replace(/:\d+$/, "").toLowerCase(), u = new URL(q.url, "http://x");
+  let p; try { p = decodeURIComponent(u.pathname); } catch { throw new Hata(400, "Bozuk adres"); }
   if (!HOSTLAR.has(host)) throw new Hata(421, "Bilinmeyen adres");
   if (p === "/saglik") return json(r, { tamam: true });
   if (!(await sahipMi(q))) throw new Hata(403, "Yazı masası yalnız sahibine açık");
@@ -200,7 +201,7 @@ const sar = (f) => (q, r) => Promise.resolve().then(() => f(q, r)).catch((e) => 
 for (const [f, port, ad] of [[okur, OKUR, "okur"], [masa, MASA, "masa"]]) for (const a of ADRESLER) {
   const s = http.createServer(sar(f));
   // Tailscale arayüzü açılışta geç gelebilir: adres hazır olana kadar yeniden dene.
-  s.on("error", (e) => { if (e.code === "EADDRNOTAVAIL") setTimeout(() => s.listen(port, a), 5000); else { console.error(ad, e.message); process.exit(1); } });
+  s.on("error", (e) => { if (e.code === "EADDRNOTAVAIL") setTimeout(() => s.listen(port, a), 5000); else { console.error(e.code === "EADDRINUSE" ? `${ad}: ${port} kapısı kullanımda. Bahçe zaten açık olabilir; değilse .env içinde ${ad === "okur" ? "BAHCE_OKUR" : "BAHCE_MASA"} ile başka kapı seç.` : `${ad}: ${e.message}`); process.exit(1); } });
   s.listen(port, a, () => console.log(`${ad}: http://${a}:${port}`));
 }
 process.on("SIGTERM", () => { gitKaydet("kapanış"); setTimeout(() => process.exit(0), kirli || gitte ? 2500 : 100); });

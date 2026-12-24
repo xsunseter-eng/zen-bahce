@@ -60,4 +60,12 @@ test("medya: akışla yüklenir, konum silinir, tür denetlenir; HEIC çözücü
   assert.equal((await ham("/api/medya?ad=a.html", "x")).kod, 415); assert.equal((await ham("/api/medya?ad=a.png", "")).kod, 400); assert.equal((await i(O, "/varlik/heic.js")).kod, 404); yaziF(`${kok}/icerik/kod/yazilar/gizli/sayfa.css`, "a{}"); assert.equal((await i(O, "/kod/yazilar/gizli/sayfa.css")).kod, 404); assert.equal((await i(O, "/kod/site/site.css")).kod, 200); assert.equal((await i(O, "/kod/kilit.json")).kod, 404);
 });
 test("önizleme gerçek yazı şablonunu kullanır, notu göstermez", async () => { const r = await i(M, `/api/onizle/${z.slug}`, { method: "POST", b: { govde: "deneme %%sır%%", baslik: "B", kiyafet: "gece" } }); assert.equal(r.kod, 200, r.v); assert.match(r.v, /class="e-content yazi"/); assert.ok(!r.v.includes("sır")); });
+test("JSON beslemesi yayımlanmış yazıya bağ kurar", async () => {
+  let w = (await i(M, "/api/yazilar", { method: "POST", b: { baslik: "Bağlı" } })).j(); w = (await i(M, `/api/yazi/${w.slug}`, { method: "PUT", b: { meta: {}, govde: `[[${z.slug}]] ve [[Hiç Yok]]`, temel: w.surum } })).j(); assert.equal((await i(M, `/api/yazi/${w.slug}/yayinla`, { method: "POST" })).kod, 200);
+  const h = (await i(O, "/feed.json")).j().items.find((x) => x.url.endsWith("/bagli")).content_html; assert.match(h, new RegExp(`href="http://[^"]+/${z.slug}"`)); assert.match(h, /ekilmemis[^>]*>Hiç Yok/);
+});
+test("bozuk adres 400, kullanımdaki kapı anlaşılır hata verir", async () => {
+  assert.equal((await i(M, "/%")).kod, 400); assert.equal((await i(O, "/%")).kod, 404);
+  const r = spawnSync(process.execPath, ["dist/server.mjs"], { env: { ...process.env, BAHCE_KOK: fs.mkdtempSync(path.join(os.tmpdir(), "bahce-k-")), BAHCE_OKUR: O, BAHCE_MASA: M }, encoding: "utf8", timeout: 10000 }); assert.equal(r.status, 1); assert.match(r.stderr, /kapısı kullanımda/);
+});
 test("sunucu kipinde yalnız figüre bakılır", () => { const r = spawnSync(process.execPath, ["dist/bahce.mjs", "bak", "ana"], { env: { ...process.env, BAHCE_KOK: kok, BAHCE_KUMSUZ: "1", BAHCE_CHROMIUM: "false" }, encoding: "utf8" }); assert.match(r.stderr, /Sayfa görüntüsü bu sunucuda kapalı/); });
