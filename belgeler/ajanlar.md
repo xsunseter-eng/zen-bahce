@@ -36,6 +36,16 @@ BAHCE_AJAN_KOMUT=["benim-ajanim","--sessiz","{mesaj}"]
 
 Kalıcı eklemek istersen `src/ajan.mjs` içindeki `HAZIR` listesine tek satır yaz.
 
+## T3 Code
+
+T3 Code isteği açık bir sohbete alır, bu yüzden sohbetin kimliğini bilmesi gerekir. Bu klasörde bir sohbet aç ve kimliğini `veri/t3_config.json` dosyasına yaz:
+
+```json
+{ "thread_id": "SOHBET_KIMLIGI" }
+```
+
+Sunucu `t3 thread send` komutunu çalıştırır. Komut ya da veri klasörü başka yerdeyse `.env` içinde `T3_BIN` ve `T3_BASE_DIR` (varsayılan `~/.t3`) ver. `npm run ajan` T3'ü sınamaz; masadan bir not gönder.
+
 ## Elle çalışmak
 
 Hiçbir şey bağlamadan da olur. Aracını bu klasörde aç ve söyle:

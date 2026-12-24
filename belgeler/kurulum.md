@@ -1,5 +1,7 @@
 # Kurulum
 
+[English](kurulum.en.md)
+
 Sıfırdan çalışan bir bahçeye, sonra kendi sunucuna ve internete. Her adım kendi başına yeter; ilk bölümde durabilirsin.
 
 ## 1. Gerekenler
@@ -12,7 +14,7 @@ Sıfırdan çalışan bir bahçeye, sonra kendi sunucuna ve internete. Her adım
 | Chromium ya da Chrome | Ajanın yaptığı figüre bakabilmesi (`./bahce bak`) | Önerilir |
 | `pdftotext` (poppler) | `kaynaklar/` içindeki PDF'lerin okunması | İsteğe bağlı |
 
-Linux ve macOS'ta doğrudan çalışır. Windows'ta WSL kullan; `./bahce` bir kabuk betiğidir. Geliştirme ve denemeler Linux'ta yapıldı, macOS ve WSL ayrıca denenmedi.
+Linux'ta geliştirildi ve denendi. macOS'ta çalışması beklenir ama denenmedi. Windows'ta WSL kullan, o da denenmedi; `./bahce` bir kabuk betiğidir.
 
 ## 2. İlk çalıştırma
 
@@ -99,6 +101,8 @@ journalctl --user -u zen-bahce -f
 
 `npm` başka yerdeyse `command -v npm` çıktısını kullan. Servis, ajan komutunu da bulabilmelidir; bulamazsa `[Service]` altına `Environment=PATH=…` ekle.
 
+Docker imajı yok. Masa yalnız kendi bilgisayarından ya da senin Tailscale kimliğinden gelene güvenir, ajan da yanında çalışmalıdır; kap ikisini de bozar.
+
 ## 7. Masaya uzaktan erişmek
 
 Masa varsayılan olarak yalnız çalıştığı bilgisayardan açılır. İki güvenli yol var.
@@ -162,4 +166,5 @@ Yazıların, tariflerin ve sayfa kodun değişmez. `tohum/` yalnız eksik sayfal
 | `Bilinmeyen adres` (421) | Kullandığın adı `BAHCE_HOSTLAR`a ekle |
 | `Görüntü alınamadı` | Chromium yok ya da adı farklı: `BAHCE_CHROMIUM=google-chrome` |
 | Sunucuda Chromium “No usable sandbox” diyor | Önce kullanıcı ad alanlarını aç. Olmuyorsa `BAHCE_KUMSUZ=1`; ne anlama geldiği [GUVENLIK.md](../GUVENLIK.md) içinde |
-| Kapı kullanımda | `BAHCE_OKUR` ve `BAHCE_MASA` ile değiştir |
+| `T3 sohbeti bağlanmamış` | `veri/t3_config.json` yok; [ajanlar.md](ajanlar.md#t3-code) |
+| `kapısı kullanımda` | `BAHCE_OKUR` ya da `BAHCE_MASA` ile değiştir |

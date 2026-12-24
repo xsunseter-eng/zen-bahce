@@ -10,7 +10,7 @@ Görünen her şeyin iki hali vardır. **Tarif** düz Türkçedir ve kaynaktır.
 "Taşlar bir tık daha iri dursun."
         ↓  tarif   icerik/tarifler/ana.md        (cümle değişir)
         ↓  kod     icerik/kod/ana/sayfa.js       (yalnız gereken satır değişir)
-        ↓  aday    masada yan yana karşılaştırma (sen karar verirsin)
+        ↓  aday    masada eskiyle değiştirerek bak (sen karar verirsin)
       canlı
 ```
 
