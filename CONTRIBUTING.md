@@ -2,7 +2,7 @@
 
 [Türkçe](#türkçe)
 
-Thank you for looking. Issues and pull requests are welcome in English or Turkish.
+Thank you for looking. Issues and pull requests are welcome in English or Turkish. Questions and ideas fit well in [Discussions](https://github.com/xsunseter-eng/zen-bahce/discussions). Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## What helps most
 
