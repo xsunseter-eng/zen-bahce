@@ -39,7 +39,8 @@ Names and comments in the code are Turkish. This map is enough to find your way:
 | `src/dil.mjs`, `src/dil-tr.mjs` | Language: source sentences are English, the dictionary is Turkish |
 | `web/` | The desk (CodeMirror 6) |
 | `tohum/` | Recipes and code a new garden starts with; `tohum/tr/` holds only the files that differ in Turkish |
-| `ornek/`, `ornek/tr/` | The sample garden in both languages |
+| `ornek/`, `ornek/tr/` | The sample garden in both languages; `ornek/demo/` is the extra page of the live demo |
+| `araclar/disa-aktar.mjs`, `araclar/demo.mjs` | Static export, and the live demo built with it (`npm run demo`) |
 
 ## Rules of the engine
 

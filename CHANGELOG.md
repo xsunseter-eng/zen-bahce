@@ -1,8 +1,10 @@
 # Changelog
 
-Notable changes, newest first. Nothing has been tagged yet.
+Notable changes, newest first.
 
-## Unreleased
+## 0.2.0 (2026-12-24)
+
+First tagged release.
 
 ### Changed
 - **English is now the main language**, Turkish the second. The desk, starter pages, sample garden, dates, feeds, agent rules and documents exist in both.
@@ -11,6 +13,10 @@ Notable changes, newest first. Nothing has been tagged yet.
 - Look ids in the starter pages are English (`night`, `newspaper`…). Your own pages are not changed.
 
 ### Added
+- **Live demo** in both languages: https://xsunseter-eng.github.io/zen-bahce/
+- **Static export:** `npm run export` writes the readers' garden as plain files, also under a path. Drafts, notes and the desk stay out.
+- `?look=night` at the end of an address opens the garden in that look.
+- Guide to writing on the desk: every key, note kinds, photos, sentences to try.
 - Note types, chart words, figure links and photo sizes in English, next to the Turkish ones.
 - English README as the front page (Turkish: `README.tr.md`), English installation guide, contributing and security pages, issue forms.
 - Setup steps for T3 Code, which were missing from the documentation.
@@ -22,6 +28,6 @@ Notable changes, newest first. Nothing has been tagged yet.
 - A malformed address on the desk returned 500; it now returns 400.
 - A port already in use now gives a message that says which setting to change.
 
-## 0.1.0
+## 0.1.0 (not tagged)
 
 First public version: writing desk, reader garden, recipes compiled to page code by your own agent, eight looks, charts, figures, feeds and IndieWeb markup.

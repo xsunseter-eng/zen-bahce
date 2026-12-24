@@ -13,6 +13,8 @@ You describe it, your own coding agent writes the code, and you make the call.</
 
 <p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="The same home page in eight looks, from sand and night to 1998, terminal and newspaper"></p>
 
+<p align="center"><b><a href="https://xsunseter-eng.github.io/zen-bahce/">▶ Open the live demo</a></b><br><sub>No sign-up. Read, move the figures, change the look. The desk and the agent run on your own computer.</sub></p>
+
 <p align="center">
 <a href="#install">Install</a> · <a href="#your-first-ten-minutes">First ten minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#pick-your-agent">Agents</a> · <a href="#limits">Limits</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
@@ -41,6 +43,23 @@ The interface is English, with Turkish as a second language. [Changing it](#lang
 <td width="50%"><img src="belgeler/gorsel/m-aday2.jpg" alt="The home page with recent posts as cards, and buttons that switch between the current page and the candidate"><br><sub>You asked for recent posts as cards. Switch between the current page and the candidate, then decide.</sub></td>
 </tr></table>
 
+## Eight looks, eight sentences
+
+Same posts, same HTML. Each look was written as a sentence in the recipe. Click one to see it live:
+
+| Look | In the recipe |
+|---|---|
+| [Sand](https://xsunseter-eng.github.io/zen-bahce/?look=varsayilan) | Pale grey-green sand, almost black text, moss green links. |
+| [Night](https://xsunseter-eng.github.io/zen-bahce/?look=night) | Very dark greenish black ground, off-white text, light moss accent. |
+| [2006](https://xsunseter-eng.github.io/zen-bahce/?look=2006) | Light blue sky, white paper, a glossy blue header, orange stones. |
+| [Starry 98](https://xsunseter-eng.github.io/zen-bahce/?look=starry-98) | Starry black sky, a navy table in the middle, bevelled frames, yellow headings. |
+| [Terminal](https://xsunseter-eng.github.io/zen-bahce/?look=terminal) | Green phosphor on a black screen, monospaced type, faint scan lines. |
+| [Window 95](https://xsunseter-eng.github.io/zen-bahce/?look=window-95) | Teal desktop, a grey bevelled window, a navy title bar with three buttons. |
+| [Newspaper](https://xsunseter-eng.github.io/zen-bahce/?look=newspaper) | Cream paper, a large centred serif name, double rules, a two-column news layout. |
+| [Candy 2002](https://xsunseter-eng.github.io/zen-bahce/?look=candy-2002) | Lilac-pink sky, round white bubbles, dotted pink frames, a pill-shaped menu. |
+
+Charts and figures change with them. A figure never says “brick” or “blue”; it says “first series colour”.
+
 ## Install
 
 You need Node.js 22.13 or newer and git. An agent is optional: writing and publishing work without one.
@@ -64,6 +83,16 @@ You can also let your agent install it: paste the first prompt in [PROMPT.md](PR
 
 > [!WARNING]
 > Expose only the garden (8791) to the internet, never the desk (8793). The desk can write. See [SECURITY.md](SECURITY.md).
+
+### Publish as plain files
+
+Readers do not need the server. This writes the garden as static files for GitHub Pages, Netlify or any web host:
+
+```bash
+npm run export -- --url https://blog.example.com    # writes site/
+```
+
+Only what readers can already see is written: no drafts, no notes, no desk. Run it again after you publish. The [live demo](https://xsunseter-eng.github.io/zen-bahce/) is made this way.
 
 ## Your first ten minutes
 
@@ -110,6 +139,13 @@ By its rules the agent never writes into your text or live pages. Text changes a
 - Contrast, external resources, broken templates and reduced motion are checked on every candidate.
 - The state before each compile is kept, so you can go back.
 
+The check spares no one. This is how it sent back the first version of Window 95 (`metin` is text, `zemin` ground, `vurgu` accent):
+
+```text
+Window 95: --metin / --zemin contrast is 4.4, at least 7 is needed
+Window 95: --vurgu / --zemin contrast is 2.8, at least 4.5 is needed
+```
+
 These were real requests to the garden's agent:
 
 | Request (made in Turkish) | What changed |
@@ -118,6 +154,8 @@ These were real requests to the garden's agent:
 | “Make the stones a touch bigger and the moss a bit paler.” | 4 lines |
 | “In the menu, say ‘All posts’ instead of ‘Archive’.” | only the menu setting |
 | “I want a page at /zaman with my posts on a timeline.” | a new page with its own recipe |
+| “Make it a little warmer. Do not touch Night and 2006.” | only the colour file; figures followed by themselves |
+| Rejected with a reason: “No italics.” | the next candidate had no italics |
 
 ## Pick your agent
 
@@ -142,7 +180,7 @@ Your agent runs with your own account and usage limits for that tool. Unless you
 
 <p align="center"><img src="belgeler/gorsel/kanat.gif" width="560" alt="Interactive wing figure: air above the wing speeds up as the angle grows"><br><sub>An interactive figure. The lines are computed, not drawn by hand.</sub></p>
 
-Charts are written as plain text; colours, axes and a data table come with them.:
+Charts are written as plain text; colours, axes and a data table come with them:
 
 ````text
 ```chart
@@ -164,7 +202,6 @@ A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3
 
 **Probably not**, if you need any of these:
 
-- **A static site.** This runs a small Node server. Hugo, Eleventy or Astro export plain files.
 - **Comments, newsletters, members or several authors.** Ghost and WordPress do that.
 - **Zero maintenance.** A hosted service such as Bear is simpler.
 
@@ -179,7 +216,7 @@ A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3
 
 ## Keys
 
-`Alt+N` new post · `Ctrl+O` open · `Ctrl+M` note to the agent · `Ctrl+P` preview · `Ctrl+Enter` send to the agent · `Ctrl+Shift+Enter` publish · `Esc` then `?` cell keys
+`Alt+N` new post · `Ctrl+O` open · `Ctrl+M` note to the agent · `Ctrl+P` preview · `Ctrl+Enter` send to the agent · `Ctrl+Shift+Enter` publish · `Esc` then `?` cell keys · [all of them](belgeler/writing.md)
 
 ## Language
 
@@ -207,6 +244,7 @@ Your own content lives in `icerik/`, `kaynaklar/` and `veri/`. Git ignores all t
 | | |
 |---|---|
 | [Installation](belgeler/installation.md) | Server, remote access, public address, updates, troubleshooting |
+| [Writing on the desk](belgeler/writing.md) | Cells, every key, notes, photos, sentences to try |
 | [Agents](belgeler/agents.md) | Each tool, permissions, what has been tested |
 | [Editing everything](belgeler/editing.md) | Recipes, colours, menu, charts, page code |
 | [Drawing kits](KITS.md) | anatomy as an example, and how to connect your own |

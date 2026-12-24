@@ -23,7 +23,8 @@ npm run pdf         # belgeler/pdf/ klasörünü yeniden üretir (Chromium gerek
 | `src/dil.mjs`, `src/dil-tr.mjs` | Dil: kaynak cümleler İngilizce, sözlük Türkçe |
 | `web/` | Yazı masası (CodeMirror 6) |
 | `tohum/` | Yeni bahçenin ilk tarif ve kodları (İngilizce); `tohum/tr/` yalnız Türkçede farklı olan dosyalar |
-| `ornek/`, `ornek/tr/` | `npm run sample` içeriği, iki dilde |
+| `ornek/`, `ornek/tr/` | `npm run sample` içeriği, iki dilde; `ornek/demo/` canlı demonun ek sayfası |
+| `araclar/disa-aktar.mjs`, `araclar/demo.mjs` | Durağan dışa aktarma ve onunla kurulan canlı demo (`npm run demo`) |
 
 ## İlkeler
 

@@ -164,6 +164,18 @@ Then write the permanent address to `icerik/site.json`. Feeds and canonical link
 
 If you connect 8793 by mistake, the desk sees the tunnel's headers and answers 403. That is a seat belt, not a plan.
 
+### Or publish plain files
+
+If you do not want to run a public server, keep everything at home and upload static files:
+
+```bash
+npm run export -- --url https://blog.example.com
+```
+
+The result is in `site/` (`--out` picks another folder). The address may contain a path, such as `https://user.github.io/blog`. The command walks the readers' garden and writes what it finds, so drafts and notes are not included. It lists links that lead nowhere. Run it again after each publish.
+
+Two differences from the server: security headers become a `<meta>` tag, and your host must send `Access-Control-Allow-Origin` for fonts inside figures (GitHub Pages does). Without it figures use a system font.
+
 ## 9. Update
 
 ```bash

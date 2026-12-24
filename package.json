@@ -1,6 +1,6 @@
 {
   "name": "zen-bahce",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "A personal blog you write, and design, in plain sentences. Your coding agent writes the code, you make the call.",
   "license": "MIT",
@@ -15,6 +15,8 @@
     "ornek": "npm run -s sample",
     "agent": "node --env-file-if-exists=.env araclar/ajan-dene.mjs",
     "language": "node --env-file-if-exists=.env araclar/dil.mjs",
+    "export": "node build.mjs && node --env-file-if-exists=.env araclar/disa-aktar.mjs",
+    "demo": "node build.mjs && node araclar/demo.mjs",
     "ajan": "npm run -s agent",
     "pdf": "node araclar/pdf.mjs",
     "test": "node build.mjs && node --test test/*.test.mjs"

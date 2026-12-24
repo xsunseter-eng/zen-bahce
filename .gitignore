@@ -1,5 +1,7 @@
 node_modules/
 dist/
+/site/
+/.demo/
 .env
 .env.*
 !.env.example

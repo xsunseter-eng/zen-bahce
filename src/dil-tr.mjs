@@ -254,5 +254,11 @@ export default {
  "Sample posts added: {0}. Restart the server if it is running.": "{0} örnek yazı eklendi. Sunucu açıksa yeniden başlat.",
  "The sample posts are already there.": "Örnek yazılar zaten yerinde.",
  "The garden's language is now English. Refresh the desk.": "Bahçenin dili artık Türkçe. Masayı yenile.",
- "You designed these yourself, so their text was left alone; ask your agent to translate them: {0}": "Bunları kendin tasarladığın için yazılarına dokunulmadı; çevirmesini ajanından iste: {0}"
+ "You designed these yourself, so their text was left alone; ask your agent to translate them: {0}": "Bunları kendin tasarladığın için yazılarına dokunulmadı; çevirmesini ajanından iste: {0}",
+ "The address must start with http:// or https://": "Adres http:// ya da https:// ile başlamalı",
+ "{0} is not empty and was not made by this command. Pick another folder with --out.": "{0} boş değil ve bu komutla yapılmamış. --out ile başka bir klasör seç.",
+ "The garden did not start": "Bahçe açılmadı",
+ "Exported {0} pages, {1} MB: {2}": "{0} sayfa dışa aktarıldı, {1} MB: {2}",
+ "No address is known, so feeds have no full links. Add --url https://blog.example.com": "Adres bilinmiyor, bu yüzden beslemelerde tam bağlantı yok. --url https://blog.example.com ekle",
+ "Links that lead nowhere:": "Bir yere varmayan bağlantılar:"
 };

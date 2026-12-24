@@ -13,6 +13,8 @@ Sen anlatırsın, ajanın kodunu yazar, karar yine senin olur.</p>
 
 <p align="center"><img src="belgeler/gorsel/tr/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
 
+<p align="center"><b><a href="https://xsunseter-eng.github.io/zen-bahce/tr/">▶ Canlı demoyu aç</a></b><br><sub>Kayıt yok. Oku, figürleri oynat, kıyafeti değiştir. Yazı masası ve ajan kendi bilgisayarında çalışır.</sub></p>
+
 <p align="center">
 <a href="#beş-dakikada-kur">Kur</a> · <a href="#nasıl-çalışır">Nasıl çalışır</a> · <a href="#ajanını-seç">Ajanını seç</a> · <a href="#her-şeyi-düzenle">Düzenle</a> · <a href="PROMPT.tr.md">Hazır komutlar</a> · <a href="#pdf-rehberler">PDF rehberler</a>
 </p>
@@ -38,6 +40,23 @@ Cümleyi değiştirirsin, sayfa değişir.
 <td width="50%"><img src="belgeler/gorsel/tr/m-defter.jpg" alt="Yazı masası: başlık, formül ve yazarken çizilen grafik"><br><sub>Yazı masası. Ekranda yalnız metnin var.</sub></td>
 <td width="50%"><img src="belgeler/gorsel/tr/m-oneri1.jpg" alt="Notun altında canlı duran grafik önerisi, Kabul et ve Reddet düğmeleri"><br><sub>Öneri notun altında canlı durur. Kabul et ya da nedenini yazıp reddet.</sub></td>
 </tr></table>
+
+## Sekiz kıyafet, sekiz cümle
+
+Yazılar da HTML de aynı. Her kıyafet tarifte bir cümle olarak yazıldı. Tıkla, canlı gör:
+
+| Kıyafet | Tarifte |
+|---|---|
+| [Kum](https://xsunseter-eng.github.io/zen-bahce/tr/?look=varsayilan) | Soluk gri-yeşil kum, neredeyse siyah metin, yosun yeşili bağlantılar. |
+| [Gece](https://xsunseter-eng.github.io/zen-bahce/tr/?look=night) | Çok koyu yeşilimsi siyah zemin, kırık beyaz metin, açık yosun vurgu. |
+| [2006](https://xsunseter-eng.github.io/zen-bahce/tr/?look=2006) | Açık mavi gökyüzü, beyaz kâğıt, parlak mavi başlık şeridi, turuncu taşlar. |
+| [Yıldızlı 98](https://xsunseter-eng.github.io/zen-bahce/tr/?look=starry-98) | Yıldızlı siyah gök, ortada lacivert tablo, kabartma çerçeve, sarı başlık. |
+| [Terminal](https://xsunseter-eng.github.io/zen-bahce/tr/?look=terminal) | Siyah ekranda yeşil fosfor, eş aralıklı yazı, hafif tarama çizgileri. |
+| [Pencere 95](https://xsunseter-eng.github.io/zen-bahce/tr/?look=window-95) | Camgöbeği masaüstü, gri kabartma pencere, lacivert başlık çubuğu ve üç düğme. |
+| [Gazete](https://xsunseter-eng.github.io/zen-bahce/tr/?look=newspaper) | Krem kâğıt, ortalanmış büyük serifli ad, çift çizgi, iki sütun haber düzeni. |
+| [Şeker 2002](https://xsunseter-eng.github.io/zen-bahce/tr/?look=candy-2002) | Lila-pembe gökyüzü, yuvarlak beyaz baloncuklar, noktalı pembe çerçeve, hap biçimli menü. |
+
+Grafik ve figürler de uyar. Figür “kiremit” ya da “mavi” demez, “birinci seri rengi” der.
 
 ## Beş dakikada kur
 
@@ -68,6 +87,16 @@ Kurulumu da ajanına yaptırabilirsin: [PROMPT.tr.md](PROMPT.tr.md) içindeki il
 
 > [!WARNING]
 > İnternete yalnız okur kapısını (8791) aç. Masa (8793) yazma yetkilidir, tünele hiçbir zaman bağlanmaz. Ayrıntı: [GUVENLIK.md](GUVENLIK.md).
+
+### Düz dosya olarak yayınla
+
+Okurun sunucuya ihtiyacı yok. Bu komut bahçeyi GitHub Pages, Netlify ya da herhangi bir barındırma için durağan dosyalara yazar:
+
+```bash
+npm run export -- --url https://blog.example.com    # site/ klasörüne yazar
+```
+
+Yalnız okurun zaten gördükleri yazılır: taslak, not ve masa çıkmaz. Yeni yazı yayınlayınca yeniden çalıştır. [Canlı demo](https://xsunseter-eng.github.io/zen-bahce/tr/) böyle yapıldı.
 
 ### Dil
 
@@ -118,6 +147,13 @@ flowchart LR
 - Karşıtlık, dış kaynak, bozuk şablon ve hareket azaltma her adayda **otomatik denetlenir**.
 - Her derlemenin önceki hali durur; geri alabilirsin.
 
+Denetim kimseye acımaz. Pencere 95'in ilk halini şöyle geri çevirdi:
+
+```text
+Pencere 95: --metin / --zemin karşıtlığı 4.4, en az 7 olmalı
+Pencere 95: --vurgu / --zemin karşıtlığı 2.8, en az 4.5 olmalı
+```
+
 ## Ajanını seç
 
 Bahçıvan bir program değil, bir iş tanımıdır: kuralları [AGENTS.md](AGENTS.md), elleri `./bahce` komutu. Hangi aracı kullanırsan kullan aynı kurallarla çalışır.
@@ -143,14 +179,18 @@ Her aracın kuralları nereden okuduğu, dar izin dosyaları ve hangi bağlantı
 | “Taşlar bir tık iri, yosun biraz soluk olsun.” | 4 satır değişir |
 | “Menüde Arşiv yerine ‘Bütün yazılar’ yazsın.” | Yalnız menü ayarı değişir |
 | “/zaman diye bir sayfam olsun, yazılar çizgide dursun.” | Yeni sayfa, kendi tarifiyle |
+| “Biraz daha sıcak yap. Gece ve 2006'ya dokunma.” | Yalnız renk dosyası değişir; figürler kendiliğinden uyar |
+| Nedeniyle ret: “İtalik olmasın.” | Yeni adayda italik yoktu |
 
-Bunlar gerçek denemelerin sonucu. Sonuncusu:
+Bunlar gerçek denemelerin sonucu. Zaman sayfası:
 
 <p align="center"><img src="belgeler/gorsel/tr/a-zaman.jpg" width="640" alt="Zaman sayfası: yazılar yıllara göre dikey bir çizgide"></p>
 
 Renk değişkenleri, menü ayarı, şablon dili ve elle kod yazma yolu: [duzenleme.md](belgeler/duzenleme.md).
 
 ## Yazının içinde
+
+Bütün tuşlar, not türleri, fotoğraflar ve denemek için beş cümle: [Masada yazmak](belgeler/yazmak.md).
 
 <table><tr>
 <td width="50%"><img src="belgeler/gorsel/tr/kanat.gif" alt="Kanat akışı figürü: açı arttıkça üstteki hava hızlanıyor"><br><sub>Etkileşimli figür. Çizgiler elle çizilmedi, akış hesaplanıyor.</sub></td>
@@ -192,7 +232,6 @@ three.js, D3, p5.js ya da kendi takımını bağlamak, anatomy'yi kurmak veya t�
 
 **Büyük olasılıkla hayır**, şunlardan biri gerekiyorsa:
 
-- **Durağan site.** Bu, küçük bir Node sunucusu çalıştırır. Hugo, Eleventy ya da Astro düz dosya üretir.
 - **Yorum, bülten, üyelik ya da çok yazar.** Ghost ve WordPress bunları yapar.
 - **Hiç bakım istememek.** Bear gibi hazır bir hizmet daha kolaydır.
 

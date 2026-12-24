@@ -143,6 +143,18 @@ Sonra `icerik/site.json` dosyasına kalıcı adresini yaz; RSS ve kalıcı bağl
 
 Yanlışlıkla 8793'ü tünele bağlarsan masa, tünelin eklediği başlıkları görüp 403 döner. Bu yalnız emniyet kemeridir, güvenme.
 
+### Ya da düz dosya yayınla
+
+Dışarı açık sunucu istemiyorsan her şey evde kalsın, yalnız durağan dosyaları yükle:
+
+```bash
+npm run export -- --url https://blog.example.com
+```
+
+Sonuç `site/` klasöründedir (`--out` ile başka klasör seçilir). Adreste yol olabilir, örneğin `https://kullanici.github.io/blog`. Komut okurun bahçesini gezip bulduğunu yazar; bu yüzden taslak ve notlar çıkmaz. Bir yere varmayan bağlantıları listeler. Her yayından sonra yeniden çalıştır.
+
+Sunucudan iki farkı var: güvenlik başlıkları `<meta>` etiketine dönüşür ve figürlerdeki yazı tipi için barındırıcının `Access-Control-Allow-Origin` göndermesi gerekir (GitHub Pages gönderir). Göndermezse figürler sistem yazı tipini kullanır.
+
 ## 9. Güncelleme
 
 ```bash
