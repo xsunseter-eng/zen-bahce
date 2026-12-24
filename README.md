@@ -70,7 +70,7 @@ Kurulumu da ajanına yaptırabilirsin: [PROMPT.md](PROMPT.md) içindeki ilk komu
 
 ```mermaid
 flowchart LR
-  Y([Sen]) -->|yazı ve %% not %%| M[Yazı masası]
+  Y([Sen]) -->|yazı ve notlar| M[Yazı masası]
   Y -->|cümle| T[Tarif]
   M --> A{{Bahçıvan<br>senin ajanın}}
   T --> A
