@@ -1,99 +1,211 @@
 <h1 align="center">🪨 Zen Bahçe</h1>
 
 <p align="center"><b>A personal blog you write, and design, in plain sentences.</b><br>
-You describe it, your coding agent writes the code, and you make the call.</p>
+You describe it, your own coding agent writes the code, and you make the call.</p>
 
-<p align="center"><a href="README.md">Türkçe</a> · <b>English</b></p>
+<p align="center">
+<a href="https://github.com/xsunseter-eng/zen-bahce/actions/workflows/test.yml"><img src="https://github.com/xsunseter-eng/zen-bahce/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+<img src="https://img.shields.io/badge/node-%E2%89%A5%2022.13-3f6425" alt="Node 22.13 or newer">
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3f6425" alt="MIT licence"></a>
+</p>
 
-<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="The same home page in eight outfits, from sand and night to 1998, terminal and newspaper"></p>
+<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a></p>
 
-*Zen Bahçe* is Turkish for “Zen Garden”. Every stone on the home page is a post. Rake lines bend around the stones, and stones gather moss as posts mature. None of that is hard-coded; it comes from sentences like this one:
+<p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="The same home page in eight looks, from sand and night to 1998, terminal and newspaper"></p>
+
+<p align="center">
+<a href="#install">Install</a> · <a href="#your-first-ten-minutes">First ten minutes</a> · <a href="#how-it-works">How it works</a> · <a href="#pick-your-agent">Agents</a> · <a href="#limits">Limits</a> · <a href="CONTRIBUTING.md">Contribute</a>
+</p>
+
+---
+
+Zen Bahçe is Turkish for “Zen garden”. It is a self-hosted blog: your server, your Markdown files, no account. Every stone on the home page is a post. Rake lines bend around the stones, and stones gather moss as posts mature. The engine knows nothing about stones. The page comes from a text file with sentences like this one:
 
 > *“Each post is a stone: a flat, rounded, slightly irregular pebble. Longer posts have larger stones. A stone gathers moss as its post matures.”*
 
-Change the sentence and the page changes.
+Change the sentence, and your agent changes the page. You switch between the old and the new page, then decide. Nothing goes live before that.
 
 > [!NOTE]
-> The interface, commands and starter pages are in Turkish. Agents handle that well: write your notes and recipes in English and ask yours to translate the pages' visible text. The desk's own labels live in `web/`.
+> **The interface is in Turkish.** So are the commands, starter pages and post dates. You can write posts, notes and recipes in English, and your agent can translate the pages. The writing desk itself stays Turkish for now; [a short glossary](#turkish-you-will-meet) covers what you will meet.
 
 ## What you get
 
 | | |
 |---|---|
-| **Desk** | Calm, full-screen, keyboard-driven. Text splits into notebook cells; formulas and charts render as you type. |
-| **Garden** | A separate address for readers that only knows published copies. Atom and JSON feeds, backlinks and IndieWeb markup included. |
-| **Gardener** | Your own coding agent. It carries out notes you leave in drafts and compiles your sentences into page code. |
-| **Recipes** | Every look, including the menu, home page and colours, is a plain-language file. Code is compiled from it. |
+| **Desk** | A calm, full-screen writing page driven by the keyboard. Text splits into notebook cells; formulas and charts render as you type. |
+| **Garden** | A separate address for readers. It only knows published copies. Atom and JSON feeds, backlinks and IndieWeb markup are included. |
+| **Gardener** | Your own coding agent. It carries out the notes you leave in drafts and turns recipes into page code. |
+| **Recipes** | The menu, home page, colours and every other look are described in plain-language files. Code is compiled from them. |
 
 <table><tr>
-<td width="50%"><img src="belgeler/gorsel/m-defter.jpg" alt="The writing desk with a formula and a live chart"><br><sub>The desk: only your text on screen.</sub></td>
-<td width="50%"><img src="belgeler/gorsel/m-oneri1.jpg" alt="A live chart proposal under a note, with accept and reject buttons"><br><sub>Proposals appear live under your note.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/m-oneri1.jpg" alt="A chart proposal shown live under a note, with accept and reject buttons"><br><sub>You left a note asking for a chart. The proposal appears under it, live. Accept, or reject with a reason.</sub></td>
+<td width="50%"><img src="belgeler/gorsel/m-aday2.jpg" alt="The home page with recent posts as cards, and buttons that switch between the current page and the candidate"><br><sub>You asked for recent posts as cards. <i>Şimdiki</i> is the current page, <i>Aday</i> is the candidate.</sub></td>
 </tr></table>
 
 ## Install
 
-You need Node.js 22.13+ and git. Developed and tested on Linux; macOS and WSL are untested, and native Windows is not supported.
+You need Node.js 22.13 or newer and git. An agent is optional: writing and publishing work without one.
 
 ```bash
 git clone https://github.com/xsunseter-eng/zen-bahce.git
 cd zen-bahce
 npm install
-npm run ornek     # optional sample garden
+npm run ornek     # optional: a sample garden, six posts and a draft
 npm start
 ```
 
-Desk: `http://127.0.0.1:8793` · Garden: `http://127.0.0.1:8791`
+| Address | What |
+|---|---|
+| `http://127.0.0.1:8793` | The desk, only for you |
+| `http://127.0.0.1:8791` | The garden, what readers see |
 
-Connect your agent:
+Stop it with `Ctrl+C`. Developed and tested on Linux. macOS and WSL are untested; native Windows is not supported.
 
-```bash
-cp .env.example .env    # set BAHCE_AJAN=claude, codex, gemini, opencode, cursor or t3
-npm run ajan            # checks the connection, changes nothing
-```
-
-Any other tool works through `BAHCE_AJAN_KOMUT=["tool","flag","{mesaj}"]`, where `{mesaj}` becomes the request. Without it, the request goes to standard input. You can also connect nothing: open your agent in this folder and say “Read AGENTS.md and do the open notes.”
-
-Day-to-day use happened through T3 Code. For the other tools, tests confirm that the request arrives intact, but a full real job has not been run with each one.
+You can also let your agent install it: paste the first prompt in [PROMPT.md](PROMPT.md#english). Running on a server, remote access, a public address, updates and troubleshooting: [installation guide](belgeler/kurulum.en.md).
 
 > [!WARNING]
-> Expose only the reader port (8791) to the internet, never the desk (8793). See [GUVENLIK.md](GUVENLIK.md).
+> Expose only the garden (8791) to the internet, never the desk (8793). The desk can write. See [SECURITY.md](SECURITY.md).
+
+## Your first ten minutes
+
+1. **Connect your agent.** In a second terminal:
+   ```bash
+   cp .env.example .env    # set BAHCE_AJAN=claude, codex, gemini, opencode or cursor
+   npm run ajan            # checks the connection, changes nothing
+   ```
+   Then restart `npm start`, because `.env` is read at startup.
+2. **Try a note.** On the desk press `Ctrl+O` and open *Roket Neden Basamaklı*, a sample draft with three notes waiting. `Ctrl+Enter` sends them to your agent.
+3. **Decide.** Proposals appear under the notes. `Ctrl+J` jumps to the next one; accept or reject.
+4. **Change the design.** Press `Ctrl+Shift+O`, open *Ana sayfa* (home page), edit a sentence, press `Ctrl+Enter`.
+5. **Publish** a post with `Ctrl+Shift+Enter`.
 
 ## How it works
 
-1. Leave a note in a draft, such as `%% grafik: load ratio by number of stages %%`, or change a sentence in a recipe.
-2. Press `Ctrl+Enter`. Your agent opens in this folder and reads [AGENTS.md](AGENTS.md).
-3. It never writes into your text or live pages. Text changes arrive as **proposals**, page changes as **candidates** you compare side by side.
-4. Accept, or reject with a reason that the agent reads next time. Every compile can be undone.
-
-Small requests stay small: only changed recipes are compiled, and a candidate that rewrites most of a file for a one-sentence change is refused. Colours live in one file, so changing the palette restyles every chart and figure without redrawing any. Contrast, external resources and reduced motion are checked automatically.
-
-<p align="center"><img src="belgeler/gorsel/kanat.gif" width="560" alt="Interactive wing-flow figure: air over the wing speeds up as the angle grows"></p>
-
-## anatomy is only an example
-
-One sample figure was made with [anatomy](https://github.com/wheresryan22/anatomy), a separate MIT-licensed drawing skill. **This project does not depend on it.** It is not bundled, and the wing figure above uses plain canvas. A figure is just one self-contained HTML file, so you can use SVG, D3, p5.js, three.js or anything else you can inline. [TAKIMLAR.md](TAKIMLAR.md) (Turkish) shows how to add or remove a kit.
-
-To install it anyway:
-
-```bash
-git clone --depth 1 https://github.com/wheresryan22/anatomy.git .claude/skills/anatomy
+```mermaid
+flowchart LR
+  Y([You]) -->|text and notes| M[Desk]
+  Y -->|a sentence| T[Recipe]
+  M --> A{{Gardener<br>your agent}}
+  T --> A
+  A -->|proposal| K{Your decision}
+  A -->|page candidate| K
+  K -->|accept| C[(icerik/)]
+  K -->|reject, with a reason| A
+  C -->|published posts only| O[Readers' garden]
 ```
 
-## Where to edit things
+You leave a note where you do not want to stop writing:
 
-| You want to change | Say it to your agent, or open |
+```text
+%% grafik: load ratio by number of stages, roughly %%
+%% soru: what delta-v does a trip to the Moon need? %%
+```
+
+By its rules the agent never writes into your text or live pages. Text changes arrive as **proposals**, page changes as **candidates**. The ready-made permission files enforce this where the tool allows it.
+
+**Why a small request does not wreck the site**
+
+- The recipe behind each compiled page is kept, so only changed recipes are compiled.
+- If one sentence changed but most of the code was rewritten, the candidate is refused.
+- Colours live in one file. Charts and figures inherit them, so a new palette redraws nothing.
+- Contrast, external resources, broken templates and reduced motion are checked on every candidate.
+- The state before each compile is kept, so you can go back.
+
+These were real requests to the garden's agent:
+
+| Request (translated) | What changed |
+|---|---|
+| “Five recent posts are enough.” | 1 line of code |
+| “Make the stones a touch bigger and the moss a bit paler.” | 4 lines |
+| “In the menu, say ‘All posts’ instead of ‘Archive’.” | only the menu setting |
+| “I want a page at /zaman with my posts on a timeline.” | a new page with its own recipe |
+
+## Pick your agent
+
+The gardener is a job description, not a program: its rules are in [AGENTS.md](AGENTS.md) and its hands are the `./bahce` command.
+
+| Tool | Setting |
+|---|---|
+| Claude Code | `BAHCE_AJAN=claude` |
+| Codex CLI | `BAHCE_AJAN=codex` |
+| Gemini CLI | `BAHCE_AJAN=gemini` |
+| OpenCode | `BAHCE_AJAN=opencode` |
+| Cursor CLI | `BAHCE_AJAN=cursor` |
+| T3 Code | `BAHCE_AJAN=t3`, plus [one small file](belgeler/kurulum.en.md#t3-code) |
+| Any other tool | `BAHCE_AJAN_KOMUT=["tool","flag","{mesaj}"]` |
+| Not connected | Open your agent in this folder: “Read AGENTS.md and do the open notes.” |
+
+**How far this is tested:** daily use was with T3 Code. For the other tools, tests with stand-in commands confirm that the request arrives intact. A full real job has not been run with each of them. If you try one, [tell us how it went](https://github.com/xsunseter-eng/zen-bahce/issues/new/choose).
+
+Your agent runs with your own account and usage limits for that tool. Unless you use a local model, what it reads is sent to the model's provider.
+
+## Inside a post
+
+<p align="center"><img src="belgeler/gorsel/kanat.gif" width="560" alt="Interactive wing figure: air above the wing speeds up as the angle grows"><br><sub>An interactive figure. The lines are computed, not drawn by hand.</sub></p>
+
+Charts are written as plain text; colours, axes and a data table come with them. The keywords are Turkish (`başlık` title, `çizgi` line, `nokta` points, `sütun` columns, `referans` reference line):
+
+````text
+```grafik
+başlık: Where does theory really break?
+x: angle of attack (deg) 0..18
+y: C_L
+çizgi "thin airfoil theory": 0.1097x
+çizgi "illustrative real wing": 0 0; 4 0.42; 8 0.82; 14 1.2; 18 0.8
+```
+````
+
+Photos, video, iPhone HEIC files, KaTeX formulas, footnotes and `[[links between posts]]` work too. Location data is removed from photos.
+
+A figure is one self-contained HTML file, so it can be made with SVG, canvas, D3, p5.js, three.js or anything you can inline. One sample figure was made with [anatomy](https://github.com/wheresryan22/anatomy), a separate MIT-licensed drawing skill. **It is only an example.** This project does not depend on it or bundle it. [TAKIMLAR.md](TAKIMLAR.md) (Turkish) shows how to add or remove a drawing kit.
+
+## Is this for you?
+
+**Probably yes**, if you like owning your files, want a site that looks like nobody else's, and already use a coding agent.
+
+**Probably not**, if you need any of these:
+
+- **A static site.** This runs a small Node server. Hugo, Eleventy or Astro export plain files.
+- **Comments, newsletters, members or several authors.** Ghost and WordPress do that.
+- **Zero maintenance.** A hosted service such as Bear is simpler.
+- **An English interface today.**
+
+## Limits
+
+- Interface, commands, dates and feed language are Turkish and fixed in the code. Page text can be translated through recipes.
+- Notebook cells show code but do not run it. There are no comments or webmentions.
+- Post types (lesson, hobby, note) are fixed. Use tags for new sections.
+- The phone layout was checked at phone width in a browser, not on a real phone.
+- Results depend on your agent. That is why every change waits for your approval.
+
+## Turkish you will meet
+
+| Turkish | English | | Turkish | English |
+|---|---|---|---|---|
+| Yazı masası | Writing desk | | Kabul et / Reddet | Accept / Reject |
+| Bahçe | Garden | | Öneri / Aday | Proposal / Candidate |
+| Tarif | Recipe | | Yayınla | Publish |
+| Kıyafet | Look, theme | | Taslak | Draft |
+| Komutlar | Commands (`Ctrl+K`) | | Tohum, filiz, ağaç | Seed, sprout, tree: how mature a post is |
+
+`Alt+N` new post · `Ctrl+O` open · `Ctrl+M` note to the agent · `Ctrl+P` preview · `Ctrl+Enter` send to the agent · `Ctrl+Shift+Enter` publish · `Esc` then `?` cell keys
+
+## Where things live
+
+| You want to change | Ask your agent, or open |
 |---|---|
 | Name, tagline, menu | `icerik/kod/site/site.json` |
-| Colours, fonts, outfits | `icerik/kod/site/degiskenler.css` |
+| Colours, fonts, looks | `icerik/kod/site/degiskenler.css` |
 | Home page | `icerik/tarifler/ana.md`, then `icerik/kod/ana/` |
 | Agent rules | `AGENTS.md` |
-| Agent connectors | `src/ajan.mjs` |
 
-Your writing lives in `icerik/`, `kaynaklar/` and `veri/`, none of which enter this repository.
+Your own content lives in `icerik/`, `kaynaklar/` and `veri/`. Git ignores all three here, so updates do not touch your writing.
 
-## Ready-made prompts and guides
+More: [English prompts](PROMPT.md#english) · [Installation](belgeler/kurulum.en.md) · [Changelog](CHANGELOG.md). The [detailed documents](belgeler) and [PDF guides](belgeler/pdf) are in Turkish.
 
-[PROMPT.md](PROMPT.md#english) has English prompts for installing this garden and for building your own from scratch. The detailed documents and [PDF guides](belgeler/pdf) are in Turkish.
+## Contributing
+
+Contributions are welcome in English or Turkish. Real runs with different agents, macOS and WSL reports, and an English interface would help most. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Who made this?
 

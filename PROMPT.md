@@ -7,7 +7,7 @@
 ```text
 https://github.com/xsunseter-eng/zen-bahce deposunu bu bilgisayara kur.
 
-1. README.md, belgeler/kurulum.md ve belgeler/ajanlar.md dosyalarını oku.
+1. README.tr.md, belgeler/kurulum.md ve belgeler/ajanlar.md dosyalarını oku.
 2. Node sürümünü kontrol et, npm install çalıştır, npm test ile sına.
 3. .env dosyasını .env.example'dan oluştur. Ajan olarak [claude / codex / gemini / opencode / cursor] kullanacağım.
 4. npm run ajan ile bağlantıyı dene, npm start ile başlat, iki adresin de açıldığını doğrula.
@@ -75,7 +75,7 @@ tarayıcıda dene, gördüğün kusurları düzelt. Denemediğin şeyi denedim d
 ```text
 Install https://github.com/xsunseter-eng/zen-bahce on this computer.
 
-1. Read README.en.md, belgeler/kurulum.md and belgeler/ajanlar.md.
+1. Read README.md and belgeler/kurulum.en.md.
 2. Check the Node version, run npm install, then npm test.
 3. Create .env from .env.example. My agent is [claude / codex / gemini / opencode / cursor].
 4. Test the connection with npm run ajan, start with npm start, confirm both addresses open.

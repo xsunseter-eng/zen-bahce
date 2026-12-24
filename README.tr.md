@@ -9,7 +9,7 @@ Sen anlatırsın, ajanın kodunu yazar, karar yine senin olur.</p>
 <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-MIT-3f6425" alt="MIT lisansı"></a>
 </p>
 
-<p align="center"><b>Türkçe</b> · <a href="README.en.md">English</a></p>
+<p align="center"><a href="README.md">English</a> · <b>Türkçe</b></p>
 
 <p align="center"><img src="belgeler/gorsel/kiyafetler.gif" width="860" alt="Aynı ana sayfa sekiz ayrı kıyafetle: Kum, Gece, 2006, Yıldızlı 98, Terminal, Pencere 95, Gazete ve Şeker 2002"></p>
 
@@ -41,7 +41,7 @@ Cümleyi değiştirirsin, sayfa değişir.
 
 ## Beş dakikada kur
 
-Node.js 22.13+ ve git yeter.
+Node.js 22.13+ ve git yeter. Yazmak ve yayınlamak için ajan gerekmez.
 
 ```bash
 git clone https://github.com/xsunseter-eng/zen-bahce.git
@@ -54,12 +54,14 @@ npm start
 - Yazı masası: `http://127.0.0.1:8793`
 - Okurun gördüğü bahçe: `http://127.0.0.1:8791`
 
-Ajanını bağla:
+Durdurmak için `Ctrl+C`. Sonra ajanını ikinci bir uçbirimde bağla ve `npm start`ı yeniden başlat; `.env` açılışta okunur:
 
 ```bash
 cp .env.example .env    # içinde BAHCE_AJAN=claude (ya da codex, gemini, opencode, cursor)
 npm run ajan            # bağlantıyı sınar, hiçbir şeyi değiştirmez
 ```
+
+**İlk deneme:** masada `Ctrl+O` ile örnek taslak *Roket Neden Basamaklı*'yı aç. İçinde üç not bekliyor. `Ctrl+Enter` onları ajanına gönderir, `Ctrl+J` gelen öneriye götürür. Tasarım için `Ctrl+Shift+O` ile *Ana sayfa* tarifini aç, bir cümleyi değiştir, yine `Ctrl+Enter`.
 
 Kurulumu da ajanına yaptırabilirsin: [PROMPT.md](PROMPT.md) içindeki ilk komutu yapıştır. Sunucu, Tailscale, Cloudflare tüneli, güncelleme ve sorun giderme [kurulum belgesinde](belgeler/kurulum.md).
 
@@ -116,7 +118,7 @@ Bahçıvan bir program değil, bir iş tanımıdır: kuralları [AGENTS.md](AGEN
 | Gemini CLI | `BAHCE_AJAN=gemini` |
 | OpenCode | `BAHCE_AJAN=opencode` |
 | Cursor CLI | `BAHCE_AJAN=cursor` |
-| T3 Code | `BAHCE_AJAN=t3` |
+| T3 Code | `BAHCE_AJAN=t3` ve [küçük bir dosya](belgeler/ajanlar.md#t3-code) |
 | Başka bir araç | `BAHCE_AJAN_KOMUT=["araç","seçenek","{mesaj}"]` |
 | Bağlamadan | Ajanını bu klasörde aç: “AGENTS.md'yi oku, açık notları yap.” |
 
@@ -173,6 +175,16 @@ three.js, D3, p5.js ya da kendi takımını bağlamak, anatomy'yi kurmak veya t�
 | 📗 [Kurulum ve ajanlar](belgeler/pdf/2-kurulum-ve-ajanlar.pdf) | Kurulum, sunucu, güvenlik, her ajan aracı |
 | 📙 [Düzenleme ve çizim takımları](belgeler/pdf/3-duzenleme-ve-takimlar.pdf) | Tarifler, renkler, menü, anatomy ve kendi takımın, hazır komutlar |
 
+## Sana göre mi?
+
+**Büyük olasılıkla evet**, dosyaların sende dursun, siten kimseninkine benzemesin istiyorsan ve zaten bir kodlama ajanı kullanıyorsan.
+
+**Büyük olasılıkla hayır**, şunlardan biri gerekiyorsa:
+
+- **Durağan site.** Bu, küçük bir Node sunucusu çalıştırır. Hugo, Eleventy ya da Astro düz dosya üretir.
+- **Yorum, bülten, üyelik ya da çok yazar.** Ghost ve WordPress bunları yapar.
+- **Hiç bakım istememek.** Bear gibi hazır bir hizmet daha kolaydır.
+
 ## Sınırlar
 
 - Arayüz ve hazır sayfalar Türkçedir. Sayfa metinlerini ajanına çevirtebilirsin; masanın dili kodun içindedir.
@@ -190,4 +202,4 @@ Fikir, zevk ve kararlar deponun sahibinin. Kodun, örnek yazıların ve bu belge
 
 ## Katkı ve lisans
 
-Motoru değiştirmek istersen [GELISTIRME.md](GELISTIRME.md) ile başla. Kod [MIT](LICENSE) lisanslıdır; kullanılan paketler [UCUNCU_TARAF.md](UCUNCU_TARAF.md) içindedir.
+En çok işe yarayacaklar: farklı ajanlarla gerçek denemeler, macOS ve WSL denemeleri, İngilizce arayüz. [CONTRIBUTING.md](CONTRIBUTING.md#türkçe) ile başla; motorun haritası [GELISTIRME.md](GELISTIRME.md) içinde. Değişiklikler: [CHANGELOG.md](CHANGELOG.md). Kod [MIT](LICENSE) lisanslıdır; kullanılan paketler [UCUNCU_TARAF.md](UCUNCU_TARAF.md) içindedir.
